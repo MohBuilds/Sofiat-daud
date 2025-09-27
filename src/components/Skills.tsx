@@ -51,7 +51,8 @@ const skillCategories = [
     skills: [
       "English (Fluent)",
       "Yoruba (Native)",
-      "Hausa (Conversational)"
+      "Hausa (Conversational)",
+      "Cross-cultural Communication"
     ]
   }
 ];

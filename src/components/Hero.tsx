@@ -34,10 +34,14 @@ export default function Hero() {
                 >
                   View My Work
                 </button>
-                <button className="border-2 border-orange-400 text-orange-600 hover:bg-orange-400 hover:text-white px-8 py-4 rounded-lg font-semibold transition-all duration-300 flex items-center gap-2">
+                <a 
+                  href="/resume.pdf" 
+                  download
+                  className="border-2 border-orange-400 text-orange-600 hover:bg-orange-400 hover:text-white px-8 py-4 rounded-lg font-semibold transition-all duration-300 flex items-center gap-2 justify-center"
+                >
                   <Download size={20} />
                   Download Resume
-                </button>
+                </a>
               </div>
             </div>
 
@@ -49,7 +53,7 @@ export default function Hero() {
                   <img 
                     src="/Gemini_Generated_Image_mozv3ymozv3ymozv.png" 
                     alt="Sofiat Daud - Public Health Professional"
-                    className="w-full h-auto rounded-xl object-cover"
+                    className="w-full h-auto rounded-xl object-cover aspect-square"
                   />
                 </div>
               </div>

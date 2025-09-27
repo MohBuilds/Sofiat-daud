@@ -18,8 +18,11 @@ export default function Contact() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission here
-    console.log('Form submitted:', formData);
+    // Create mailto link with form data
+    const subject = encodeURIComponent(formData.subject);
+    const body = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`);
+    const mailtoLink = `mailto:sofiat.daud@email.com?subject=${subject}&body=${body}`;
+    window.location.href = mailtoLink;
   };
 
   return (
@@ -121,7 +124,9 @@ export default function Contact() {
                     </div>
                     <div>
                       <p className="font-semibold text-gray-900">Email</p>
-                      <p className="text-gray-600">sofiat.daud@email.com</p>
+                      <a href="mailto:sofiat.daud@email.com" className="text-teal-600 hover:text-teal-700 transition-colors">
+                        sofiat.daud@email.com
+                      </a>
                     </div>
                   </div>
 
@@ -131,7 +136,7 @@ export default function Contact() {
                     </div>
                     <div>
                       <p className="font-semibold text-gray-900">LinkedIn</p>
-                      <a href="#" className="text-teal-600 hover:text-teal-700 transition-colors">
+                      <a href="https://linkedin.com/in/sofiat-daud" target="_blank" rel="noopener noreferrer" className="text-teal-600 hover:text-teal-700 transition-colors">
                         Connect with me professionally
                       </a>
                     </div>
