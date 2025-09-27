@@ -55,8 +55,8 @@ export default function Contact() {
             </h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-8">
               Ready to collaborate on projects that advance health equity and
-              empower communities? I'm here to help create meaningful, lasting
-              change.
+              empower communities? I&apos;m here to help create meaningful,
+              lasting change.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button size="lg" className="h-12 px-8">
@@ -190,12 +190,12 @@ export default function Contact() {
                     <div>
                       <p className="font-semibold">LinkedIn</p>
                       <a
-                        href="https://linkedin.com/in/sofiat-daud"
+                        href="https://www.linkedin.com/in/soffiyah-daud-9baaa722b/"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-primary hover:underline"
                       >
-                        linkedin.com/in/sofiat-daud
+                        linkedin.com/in/soffiyah-daud-9baaa722b
                       </a>
                     </div>
                   </div>
@@ -224,9 +224,9 @@ export default function Contact() {
                       "Public Health Research",
                       "Youth Health Programs",
                       "Community Health Advocacy",
-                      "Health Education & Literacy",
-                      "Maternal & Child Health",
-                      "Health Policy Development",
+                      "Health Education",
+                      "Maternal Health",
+                      "Health Policy",
                     ].map((area) => (
                       <Badge key={area} variant="secondary" className="text-xs">
                         {area}

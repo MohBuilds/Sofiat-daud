@@ -89,7 +89,7 @@ export default function Footer() {
                   className="w-full justify-start"
                 >
                   <a
-                    href="https://linkedin.com/in/sofiat-daud"
+                    href="https://www.linkedin.com/in/soffiyah-daud-9baaa722b/"
                     target="_blank"
                     rel="noopener noreferrer"
                   >

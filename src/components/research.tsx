@@ -89,7 +89,7 @@ export default function Research() {
                 <div className="max-w-4xl mx-auto">
                   <p className="text-lg text-muted-foreground leading-relaxed mb-8">
                     This research investigates how educational interventions
-                    influence young people's attitudes toward HPV vaccination in
+                    influence young people&apos;s attitudes toward HPV vaccination in
                     Nigeria. Using mixed-methods research, the study examines
                     health literacy, cultural factors, and vaccination
                     acceptance among Nigerian youth aged 18-25.

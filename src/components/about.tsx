@@ -51,7 +51,7 @@ export default function About() {
                   My journey in public health began with a simple belief: every
                   individual, regardless of background, deserves access to
                   quality healthcare and health education. Growing up in Nigeria
-                  and working in London, I've witnessed health disparities
+                  and working in London, I&apos;ve witnessed health disparities
                   across different communities firsthand.
                 </p>
 
@@ -65,7 +65,7 @@ export default function About() {
 
                 <p>
                   Through my work with WAND UK, Healthwatch Greenwich, and the
-                  Young Mums Support Network, I've learned that sustainable
+                  Young Mums Support Network, I&apos;ve learned that sustainable
                   health improvements come from empowering communities with
                   knowledge, resources, and a voice in their own health
                   outcomes.
@@ -151,9 +151,7 @@ export default function About() {
                       "Community Outreach",
                       "Health Education",
                       "Research Methodology",
-                      "Data Analysis",
                       "Health Policy",
-                      "Maternal Health",
                       "Health Equity",
                     ].map((area, index) => (
                       <motion.div

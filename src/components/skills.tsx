@@ -19,55 +19,39 @@ import {
 
 const skillCategories = [
   {
-    title: "Research & Analysis",
+    title: "Research & Data",
     icon: Microscope,
     color: "text-blue-600",
     bgColor: "bg-blue-100 dark:bg-blue-900/20",
     skills: [
       { name: "Mixed-Methods Research", level: 95 },
-      { name: "Data Analysis & Statistics", level: 90 },
-      { name: "Qualitative Research", level: 95 },
+      { name: "Data Analysis", level: 90 },
       { name: "Survey Design", level: 85 },
       { name: "Literature Review", level: 90 },
     ],
   },
   {
-    title: "Community Engagement",
+    title: "Community Impact",
     icon: Users,
     color: "text-green-600",
     bgColor: "bg-green-100 dark:bg-green-900/20",
     skills: [
       { name: "Community Outreach", level: 95 },
-      { name: "Focus Group Facilitation", level: 90 },
-      { name: "Stakeholder Engagement", level: 85 },
-      { name: "Cultural Sensitivity", level: 95 },
+      { name: "Focus Groups", level: 90 },
+      { name: "Cultural Competency", level: 95 },
       { name: "Youth Engagement", level: 90 },
     ],
   },
   {
-    title: "Health Education",
-    icon: BookOpen,
-    color: "text-purple-600",
-    bgColor: "bg-purple-100 dark:bg-purple-900/20",
-    skills: [
-      { name: "Health Literacy Programs", level: 90 },
-      { name: "Workshop Development", level: 85 },
-      { name: "Educational Material Design", level: 80 },
-      { name: "Training Delivery", level: 90 },
-      { name: "Curriculum Development", level: 85 },
-    ],
-  },
-  {
-    title: "Public Health",
+    title: "Health Programs",
     icon: Heart,
     color: "text-red-600",
     bgColor: "bg-red-100 dark:bg-red-900/20",
     skills: [
-      { name: "Health Policy Analysis", level: 85 },
+      { name: "Health Education", level: 90 },
       { name: "Program Evaluation", level: 90 },
-      { name: "Health Equity Advocacy", level: 95 },
-      { name: "Maternal & Child Health", level: 90 },
-      { name: "Vaccination Programs", level: 95 },
+      { name: "Health Equity", level: 95 },
+      { name: "Maternal Health", level: 90 },
     ],
   },
 ];
@@ -76,7 +60,6 @@ const softSkills = [
   { name: "Leadership", icon: Target, level: 90 },
   { name: "Communication", icon: MessageSquare, level: 95 },
   { name: "Problem Solving", icon: Lightbulb, level: 90 },
-  { name: "Cultural Competency", icon: Globe, level: 95 },
   { name: "Project Management", icon: BarChart3, level: 85 },
   { name: "Ethical Practice", icon: Shield, level: 95 },
 ];
@@ -99,17 +82,15 @@ export default function Skills() {
             <Badge variant="outline" className="mb-4">
               Skills & Expertise
             </Badge>
-            <h2 className="text-4xl font-bold mb-4">
-              Professional Competencies
-            </h2>
+            <h2 className="text-4xl font-bold mb-4">Core Competencies</h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              Comprehensive skills developed through research, community work,
-              and hands-on experience in public health and health equity
+              Skills developed through research, community work, and public
+              health practice
             </p>
           </motion.div>
 
           {/* Technical Skills */}
-          <div className="grid md:grid-cols-2 gap-8 mb-16">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
             {skillCategories.map((category, index) => (
               <motion.div
                 key={category.title}
@@ -150,17 +131,12 @@ export default function Skills() {
                         whileInView={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.4, delay: skillIndex * 0.1 }}
                         viewport={{ once: true }}
-                        className="space-y-2"
+                        className="flex items-center gap-2"
                       >
-                        <div className="flex justify-between items-center">
-                          <span className="text-sm font-medium">
-                            {skill.name}
-                          </span>
-                          <span className="text-xs text-muted-foreground">
-                            {skill.level}%
-                          </span>
-                        </div>
-                        <Progress value={skill.level} className="h-2" />
+                        <div className="w-2 h-2 bg-primary rounded-full" />
+                        <span className="text-sm font-medium">
+                          {skill.name}
+                        </span>
                       </motion.div>
                     ))}
                   </CardContent>
@@ -177,9 +153,9 @@ export default function Skills() {
             viewport={{ once: true }}
           >
             <div className="text-center mb-12">
-              <h3 className="text-3xl font-bold mb-4">Core Competencies</h3>
+              <h3 className="text-3xl font-bold mb-4">Key Strengths</h3>
               <p className="text-lg text-muted-foreground">
-                Essential skills that drive effective public health practice
+                Essential skills for effective practice
               </p>
             </div>
 
@@ -202,12 +178,7 @@ export default function Skills() {
                       >
                         <skill.icon className="h-6 w-6" />
                       </motion.div>
-                      <h4 className="font-semibold text-sm mb-2">
-                        {skill.name}
-                      </h4>
-                      <div className="text-xs text-muted-foreground">
-                        {skill.level}% Proficiency
-                      </div>
+                      <h4 className="font-semibold text-sm">{skill.name}</h4>
                     </CardContent>
                   </Card>
                 </motion.div>
@@ -227,24 +198,21 @@ export default function Skills() {
               <CardContent className="p-8">
                 <div className="text-center mb-6">
                   <h3 className="text-2xl font-bold mb-4">
-                    Additional Expertise
+                    Specialized Knowledge
                   </h3>
                   <p className="text-muted-foreground">
-                    Specialized knowledge and certifications that enhance my
-                    practice
+                    Areas of focused expertise
                   </p>
                 </div>
 
                 <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
                   {[
                     "Health Equity Research",
-                    "Community-Based Participatory Research",
-                    "Qualitative Data Analysis",
+                    "Community-Based Research",
                     "Health Policy Development",
-                    "Program Planning & Evaluation",
-                    "Cross-Cultural Communication",
                     "Youth Health Advocacy",
                     "Maternal Health Programs",
+                    "Cross-Cultural Communication",
                   ].map((expertise, index) => (
                     <motion.div
                       key={expertise}
