@@ -77,7 +77,7 @@ export default function Footer() {
                   asChild
                   className="w-full justify-start"
                 >
-                  <a href="mailto:sofiat.daud@gmail.com">
+                  <a href="mailto:daudsoffiyah808@gmail.com">
                     <Mail className="mr-2 h-4 w-4" />
                     Email
                   </a>

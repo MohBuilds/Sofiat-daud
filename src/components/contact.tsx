@@ -32,7 +32,7 @@ export default function Contact() {
     const body = encodeURIComponent(
       `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
     );
-    const mailtoLink = `mailto:sofiat.daud@gmail.com?subject=${subject}&body=${body}`;
+    const mailtoLink = `mailto:daudsoffiyah808@gmail.com?subject=${subject}&body=${body}`;
     window.location.href = mailtoLink;
   };
 
@@ -175,10 +175,10 @@ export default function Contact() {
                     <div>
                       <p className="font-semibold">Email</p>
                       <a
-                        href="mailto:sofiat.daud@gmail.com"
+                        href="mailto:daudsoffiyah808@gmail.com"
                         className="text-primary hover:underline"
                       >
-                        sofiat.daud@gmail.com
+                        daudsoffiyah808@gmail.com
                       </a>
                     </div>
                   </div>
