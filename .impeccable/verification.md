@@ -1,11 +1,11 @@
-# Redesign verification
+# Notion-inspired redesign verification — October 9, 2026
 
-Production build completed successfully. Final TypeScript check and ESLint check of changed routes/components passed. The mechanical design scan of rendered sources returned no findings.
+Production build, full ESLint and TypeScript checks passed. Final homepage first-load JavaScript: 160 kB (previous portfolio: 197 kB). Exact package-lock dependencies were restored with npm ci; package.json and package-lock.json remain unchanged.
 
-Headless Chrome production checks passed at 1440x1000 and 390x844: screenshots captured; no horizontal overflow; contribution disclosures expand and collapse; mobile navigation opens and Escape closes it; reduced-motion scrolling is native; no browser runtime errors.
+Headless Chrome production checks passed at widths 360, 390, 768, 1024 and 1440: no horizontal overflow; project disclosures open and close; closed regions are inert; mobile navigation opens, Escape closes and restores toggle focus; destination selection closes navigation; CV and video URLs return HTTP 200; reduced-motion scrolling is native; no browser page errors. The progress indicator remains in server/client markup to avoid a reduced-motion hydration mismatch and is hidden by CSS in reduced-motion mode.
 
-A development-only disclosure failure after running a build against the active development server was reproduced, then resolved by stopping development, making a fresh production build, and verifying against next start. Production is running at http://127.0.0.1:3000.
+Production desktop/mobile and readable hero/work captures are in ignored .impeccable/review/. Independent finish reviewer disposition: ship, bounded to inspected layout/source. No exact-comp fidelity, commercial valuation or exhaustive accessibility certification is claimed. The detector ran once against the new source and returned only advisory font-ramp mismatches with the superseded DESIGN.md; the documentation and sidecar were subsequently refreshed to record intentional sizes.
 
-Independent finish reviewer disposition: ship for the scored correction batch. Topics moved below project descriptions; unconfirmed photograph attribution removed; direction provenance explicitly records user-approved direct implementation. No whole-surface quality-bar comparison was claimed.
+Local servers started for verification were stopped. No deployment or push was performed for this redesign. Earlier push remains blocked by automatic approval review pending explicit authorization to publish the CV/contact payload to origin/main.
 
-Before deployment set NEXT_PUBLIC_SITE_URL to the final HTTPS domain. Existing video has no supplied transcript/caption track. Existing assets and career facts remain supplied repository material rather than independently verified evidence.
+Known content limitations: the supplied video has no caption track or transcript, and the original CV has older contact/education information. NEXT_PUBLIC_SITE_URL must be set to the actual final HTTPS domain for absolute social previews and sitemap URLs; the local build emitted the corresponding metadataBase warning.

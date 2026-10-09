@@ -78,7 +78,6 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={manrope.variable}>
-        <div hidden dangerouslySetInnerHTML={{ __html: "<!-- THESIS: Public health, in person. OWN-WORLD: Forest green, paper white, lime, documentary photography, Manrope. STORY: Meet Sofiat, inspect her contribution, read research, contact her. FIRST VIEWPORT: Oversized listening headline beside a tall speaking photograph, direct work link. FORM: Code-led documentary portfolio; user approved the proposal and instructed direct implementation. No concept roll or generated comp was used. FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance -->" }} />
         {children}
       </body>
     </html>

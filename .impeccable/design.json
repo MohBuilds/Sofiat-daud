@@ -1,237 +1,69 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-09T13:33:32.430Z",
-  "title": "Design System: Sofiat Daud portfolio",
+  "generatedAt": "2026-10-09T00:00:00Z",
+  "title": "Design System: Sofiat Daud Portfolio",
   "extensions": {
     "colorMeta": {
-      "paper": {
-        "displayName": "Paper",
-        "role": "neutral",
-        "tonalRamp": [
-          "oklch(15% 0.008 120)",
-          "oklch(26% 0.008 120)",
-          "oklch(38% 0.008 120)",
-          "oklch(49% 0.008 120)",
-          "oklch(61% 0.008 120)",
-          "oklch(72% 0.008 120)",
-          "oklch(84% 0.008 120)",
-          "oklch(95% 0.008 120)"
-        ]
-      },
-      "ink": {
-        "displayName": "Deep ink",
-        "role": "neutral",
-        "tonalRamp": [
-          "oklch(15% 0.027 165)",
-          "oklch(26% 0.027 165)",
-          "oklch(38% 0.027 165)",
-          "oklch(49% 0.027 165)",
-          "oklch(61% 0.027 165)",
-          "oklch(72% 0.027 165)",
-          "oklch(84% 0.027 165)",
-          "oklch(95% 0.027 165)"
-        ]
-      },
-      "green": {
-        "displayName": "Forest green",
-        "role": "primary",
-        "tonalRamp": [
-          "oklch(15% 0.044 165)",
-          "oklch(26% 0.044 165)",
-          "oklch(38% 0.044 165)",
-          "oklch(49% 0.044 165)",
-          "oklch(61% 0.044 165)",
-          "oklch(72% 0.044 165)",
-          "oklch(84% 0.044 165)",
-          "oklch(95% 0.044 165)"
-        ]
-      },
-      "lime": {
-        "displayName": "Pale lime",
-        "role": "primary",
-        "tonalRamp": [
-          "oklch(15% 0.09 120)",
-          "oklch(26% 0.09 120)",
-          "oklch(38% 0.09 120)",
-          "oklch(49% 0.09 120)",
-          "oklch(61% 0.09 120)",
-          "oklch(72% 0.09 120)",
-          "oklch(84% 0.09 120)",
-          "oklch(95% 0.09 120)"
-        ]
-      },
-      "muted": {
-        "displayName": "Muted green-gray",
-        "role": "neutral",
-        "tonalRamp": [
-          "oklch(15% 0.022 155)",
-          "oklch(26% 0.022 155)",
-          "oklch(38% 0.022 155)",
-          "oklch(49% 0.022 155)",
-          "oklch(61% 0.022 155)",
-          "oklch(72% 0.022 155)",
-          "oklch(84% 0.022 155)",
-          "oklch(95% 0.022 155)"
-        ]
-      },
-      "line": {
-        "displayName": "Soft rule",
-        "role": "neutral",
-        "tonalRamp": [
-          "oklch(15% 0.013 140)",
-          "oklch(26% 0.013 140)",
-          "oklch(38% 0.013 140)",
-          "oklch(49% 0.013 140)",
-          "oklch(61% 0.013 140)",
-          "oklch(72% 0.013 140)",
-          "oklch(84% 0.013 140)",
-          "oklch(95% 0.013 140)"
-        ]
-      }
+      "notion-blue": { "role": "primary", "displayName": "Notion Blue" },
+      "paper-warmth": { "role": "neutral", "displayName": "Paper Warmth" },
+      "sky-tint": { "role": "primary", "displayName": "Sky Tint" },
+      "marigold": { "role": "secondary", "displayName": "Marigold" },
+      "midnight-ink": { "role": "secondary", "displayName": "Midnight Ink" },
+      "graphite": { "role": "neutral", "displayName": "Graphite" }
     },
     "typographyMeta": {
-      "display": {
-        "displayName": "Display",
-        "purpose": "Hero headline"
-      },
-      "headline": {
-        "displayName": "Headline",
-        "purpose": "Section headings"
-      },
-      "title": {
-        "displayName": "Title",
-        "purpose": "Case headings"
-      },
-      "body": {
-        "displayName": "Body",
-        "purpose": "Descriptions"
-      },
-      "label": {
-        "displayName": "Label",
-        "purpose": "Actions"
-      }
+      "display": { "displayName": "Hero Display", "purpose": "Responsive hero heading; 52px tablet, 40–62px mobile, 72px wide desktop; highlight uses .84em." },
+      "headline": { "displayName": "Section Heading", "purpose": "Section hierarchy; 36px mobile. Contact uses a separate 36–52px fluid ramp." },
+      "title": { "displayName": "Project Title", "purpose": "28px cards; featured 30–40px. Publication 24/22px, dissertation 20px." },
+      "body": { "displayName": "Reading Copy", "purpose": "16px body; hero intro 18px desktop/16px tablet and mobile." },
+      "label": { "displayName": "UI Label", "purpose": "14px action/navigation/supporting detail; 12px compact mobile header action." },
+      "caption": { "displayName": "Metadata", "purpose": "12px minimum: dates, captions, method tags, counts labels and access notes." },
+      "editorial": { "displayName": "Editorial Quotation", "purpose": "Georgia substitute, 28px desktop/26px mobile. Proprietary Lyon Text is not supplied." }
     },
-    "shadows": [
-      {
-        "name": "mobile-nav-overlay",
-        "value": "0 14px 24px #1c302a14",
-        "purpose": "Mobile navigation only"
-      }
-    ],
+    "shadows": [],
     "motion": [
-      {
-        "name": "arrow-hover",
-        "value": "0.25s",
-        "purpose": "Directional arrow hover"
-      },
-      {
-        "name": "image-hover",
-        "value": "0.7s cubic-bezier(.16,1,.3,1)",
-        "purpose": "Case-image hover scale"
-      },
-      {
-        "name": "reveal",
-        "value": "0.65s cubic-bezier(.16,1,.3,1)",
-        "purpose": "Once-only reveal; disabled for reduced motion"
-      }
+      { "name": "state-duration", "value": "0.2s", "purpose": "Shared action color/icon feedback and publication hover." },
+      { "name": "reveal-ease", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Hero, reveal and disclosure easing." },
+      { "name": "reveal-duration", "value": "0.65s", "purpose": "18px rise or .985-to-1 settling reveal, once in view." },
+      { "name": "hero-duration", "value": "0.8s", "purpose": "16px settle and 5%-to-zero inset clip reveal." },
+      { "name": "disclosure-duration", "value": "0.25s", "purpose": "Height and opacity; zero duration with reduced motion." },
+      { "name": "press-scale", "value": "0.98", "purpose": "ActionLink tap feedback via Framer Motion." },
+      { "name": "publication-hover", "value": "translateY(-4px)", "purpose": "Publication card hover without shadow." },
+      { "name": "reading-progress-spring", "value": "stiffness:180; damping:35", "purpose": "Scroll progress; hidden with reduced motion." }
     ],
     "breakpoints": [
-      {
-        "name": "wide-hero",
-        "value": "1500px"
-      },
-      {
-        "name": "tablet",
-        "value": "1050px"
-      },
-      {
-        "name": "mobile",
-        "value": "760px"
-      },
-      {
-        "name": "scroll-effects-min",
-        "value": "900px"
-      }
+      { "name": "mobile-max", "value": "760px" },
+      { "name": "tablet-max", "value": "1050px" },
+      { "name": "wide-min", "value": "1440px" }
     ]
   },
   "components": [
     {
-      "name": "Text link",
-      "kind": "button",
-      "refersTo": "text-link",
-      "description": "Shared direct link with SVG arrow.",
-      "html": "<a class=\"ds-sample ds-link\" href=\"#work\">Read the research<svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></a>",
-      "css": ".ds-sample{font-family:var(--font-manrope,Manrope),sans-serif;color:var(--ink,#1c302a)}.ds-sample:focus-visible{outline:3px solid #6d8547;outline-offset:6px}.ds-link{display:inline-flex;align-items:center;gap:16px;font-size:12px;font-weight:600;padding:12px 0;text-decoration:none}.ds-link svg{transition:transform .25s}.ds-link:hover svg{transform:translate(2px,-2px)}@media(prefers-reduced-motion:reduce){.ds-sample,.ds-sample *{transition:none!important}}"
+      "name": "Primary Action", "kind": "button", "refersTo": "button-primary", "description": "Blue link action with 44px minimum target.",
+      "html": "<a class=\"ds-primary\" href=\"#work\">Explore my work <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M12 5v14m-7-7 7 7 7-7\"/></svg></a>",
+      "css": ".ds-primary{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:44px;padding:13px 20px;background:var(--color-notion-blue);color:var(--color-pure-white);border-radius:8px;font-family:var(--font-notioninter);font-size:14px;font-weight:700;text-decoration:none;transition:background .2s,color .2s}.ds-primary:hover{background:var(--color-midnight-ink)}.ds-primary svg{transition:transform .2s}.ds-primary:hover svg{transform:translate(2px,-2px)}.ds-primary:focus-visible{outline:3px solid var(--color-notion-blue);outline-offset:5px}.ds-primary:active{transform:scale(.98)}@media(prefers-reduced-motion:reduce){.ds-primary,.ds-primary svg{transition:none}}"
     },
     {
-      "name": "Contribution disclosure",
-      "kind": "button",
-      "refersTo": "detail-toggle",
-      "description": "Application code owns disclosure state.",
-      "html": "<button class=\"ds-sample ds-detail\" aria-expanded=\"false\">My contribution<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg></button>",
-      "css": ".ds-sample{font-family:var(--font-manrope,Manrope),sans-serif;color:var(--ink,#1c302a)}.ds-sample:focus-visible{outline:3px solid #6d8547;outline-offset:6px}.ds-detail{background:none;border:0;border-bottom:1px solid var(--line,#d7ded5);display:flex;align-items:center;gap:24px;font-size:12px;padding:12px 0;cursor:pointer}.ds-detail:hover{color:#526d36}@media(prefers-reduced-motion:reduce){.ds-sample,.ds-sample *{transition:none!important}}"
+      "name": "Project Card", "kind": "card", "refersTo": "project-card", "description": "Flat white evidence container with hairline border.",
+      "html": "<article class=\"ds-card\"><h3>Selected work</h3><p>Community research and health education.</p></article>",
+      "css": ".ds-card{padding:32px;background:var(--color-pure-white);color:var(--color-charcoal);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-family:var(--font-notioninter)}.ds-card h3{margin:0 0 16px;font-size:28px;line-height:1.25;letter-spacing:-.03em;font-weight:700}.ds-card p{margin:0;color:var(--color-graphite);font-size:16px;line-height:1.6}"
     },
     {
-      "name": "Contact navigation",
-      "kind": "nav",
-      "refersTo": "nav-contact",
-      "description": "Bordered desktop contact link.",
-      "html": "<a class=\"ds-sample ds-contact\" href=\"#contact\">Let’s talk<svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></a>",
-      "css": ".ds-sample{font-family:var(--font-manrope,Manrope),sans-serif;color:var(--ink,#1c302a)}.ds-sample:focus-visible{outline:3px solid #6d8547;outline-offset:6px}.ds-contact{display:inline-flex;align-items:center;gap:16px;border:1px solid var(--line,#d7ded5);border-radius:30px;padding:12px 20px;font-size:13px;font-weight:600;text-decoration:none}.ds-contact:hover{color:#617d45}@media(prefers-reduced-motion:reduce){.ds-sample,.ds-sample *{transition:none!important}}"
-    },
-    {
-      "name": "Image label",
-      "kind": "chip",
-      "refersTo": "image-label",
-      "description": "Documentary image context.",
-      "html": "<span class=\"ds-sample ds-label\">Community work</span>",
-      "css": ".ds-sample{font-family:var(--font-manrope,Manrope),sans-serif;color:var(--ink,#1c302a)}.ds-sample:focus-visible{outline:3px solid #6d8547;outline-offset:6px}.ds-label{display:inline-block;background:var(--paper,#f7f8f4);padding:8px 12px;font-size:10px}@media(prefers-reduced-motion:reduce){.ds-sample,.ds-sample *{transition:none!important}}"
-    },
-    {
-      "name": "Publication row",
-      "kind": "custom",
-      "refersTo": "text-link",
-      "description": "Whole linked ruled research row.",
-      "html": "<a class=\"ds-sample ds-publication\" href=\"#research\"><span>Research report</span><h3>Closing the gap: young people’s ideas for HPV vaccination</h3><span>August 2025</span><svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></a>",
-      "css": ".ds-sample{font-family:var(--font-manrope,Manrope),sans-serif;color:var(--ink,#1c302a)}.ds-sample:focus-visible{outline:3px solid #6d8547;outline-offset:6px}.ds-publication{display:grid;grid-template-columns:175px 1fr 100px 25px;gap:28px;align-items:center;padding:30px 0;border-top:1px solid var(--line,#d7ded5);text-decoration:none;font-size:12px}.ds-publication h3{font-size:22px;font-weight:500;line-height:1.4;letter-spacing:-.02em;margin:0}.ds-publication:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}.ds-publication svg{transition:transform .25s}.ds-publication:hover svg{transform:translate(3px,-3px)}@media(max-width:760px){.ds-publication{grid-template-columns:1fr 25px;gap:14px}.ds-publication h3{grid-column:1;font-size:21px}.ds-publication>svg{grid-column:2;grid-row:2}}@media(prefers-reduced-motion:reduce){.ds-sample,.ds-sample *{transition:none!important}}"
+      "name": "Blue Metadata Tag", "kind": "chip", "refersTo": "tag-blue", "description": "Noninteractive status or method metadata.",
+      "html": "<span class=\"ds-tag\">In progress</span>",
+      "css": ".ds-tag{display:inline-flex;align-items:center;padding:4px 10px;border-radius:9999px;background:var(--color-sky-tint);color:var(--color-midnight-ink);font-family:var(--font-notioninter);font-size:12px;line-height:1.5}"
     }
   ],
   "narrative": {
-    "northStar": "Public health, in person",
-    "overview": "The approved documentary direction pairs community photography with a restrained paper-and-green interface. Large, plainspoken headlines establish the subject; photographs, readable descriptions and contribution disclosures supply the detail. This document records the implemented code, not a pre-build concept or generated composition.\n\nThe visual system stays close to people and their work. It uses open editorial rows, fine rules and a single self-hosted type family rather than ornamental containers. Preserve the product's commitment to keyboard access, mobile layouts and reduced motion.",
-    "keyCharacteristics": [
-      "Documentary photographs with restrained captions.",
-      "Paper surfaces, forest-green anchors and selective lime emphasis.",
-      "Manrope throughout, with large medium-weight headings.",
-      "Flat editorial rows and direct text actions."
-    ],
+    "northStar": "The Community Notebook",
+    "overview": "The accepted Notion-inspired direction uses warm paper, clear ink typography, documentary photography and useful evidence. It feels approachable, orderly and editorial: quiet surfaces let Sofiat’s contribution and community voices lead. Explicit replacement authorization supersedes the previous forest-green direction. Self-hosted Manrope and Georgia provide the font pairing; proprietary NotionInter and Lyon Text assets were not supplied.",
+    "keyCharacteristics": ["Warm paper canvas", "White hairline cards", "Blue actions", "Restrained amber highlights", "Midnight research panel", "Shared components", "Purposeful Framer Motion"],
     "rules": [
-      {
-        "name": "The Anchor Rule",
-        "body": "Use green for the major framing surfaces and lime for selected emphasis within them; keep reading sections on paper.",
-        "section": "colors"
-      },
-      {
-        "name": "The Shared Voice Rule",
-        "body": "Keep Manrope across headings, prose and controls; establish hierarchy through size, weight, spacing and color.",
-        "section": "typography"
-      },
-      {
-        "name": "The Flat Reading Rule",
-        "body": "Keep case studies and publication rows on the page ground, separated by fine rules rather than raised cards.",
-        "section": "elevation"
-      }
+      { "name": "Flat surfaces", "body": "Use tonal layering and hairline borders; no shadows or gradients.", "section": "elevation" },
+      { "name": "Readable hierarchy", "body": "16px body and metadata at least 12px. The complete intentional rendered type ramp and responsive exceptions are recorded in DESIGN.md.", "section": "typography" },
+      { "name": "Active versus reference colors", "body": "Unused supplied palette colors remain available CSS reference tokens without invented active semantic roles.", "section": "colors" }
     ],
-    "dos": [
-      "- **Do** preserve the paper, green and lime roles and the shared Manrope hierarchy.",
-      "- **Do** reuse editorial rows, section headings, text links and contribution disclosures.",
-      "- **Do** keep case-topic metadata below its description and photograph captions grounded in known context.",
-      "- **Do** preserve visible focus, mobile stacking and reduced-motion behavior."
-    ],
-    "donts": [
-      "- **Don't** turn the isolated rotated hero photograph into a universal card treatment.",
-      "- **Don't** hide initial content behind an animation or enable desktop scroll effects for reduced-motion users.",
-      "- **Don't** introduce claims, image attribution or outcome statistics unsupported by the supplied material."
-    ]
+    "dos": ["Do reuse the accepted portfolio primitives.", "Do preserve product facts, documentary photographs and source links.", "Do maintain keyboard focus, mobile reflow and reduced motion.", "Do retain the explicit unavailable captions/transcript disclosure and distinguish the older CV PDF from updated website facts."],
+    "donts": ["Don't reintroduce forest-green styling, shadows or gradients.", "Don't claim proprietary reference fonts are installed.", "Don't invent qualifications, endorsements, outcomes or captions.", "Don't reduce body below 16px or metadata below 12px."]
   }
 }

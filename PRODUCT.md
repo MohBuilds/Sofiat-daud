@@ -16,4 +16,4 @@ Hiring managers and research partners (delegated implementation assumption). Und
 Do not invent endorsements, outcome statistics, availability or qualifications. Preserve email, LinkedIn, CV, publication links, video and photographs. Keyboard access, mobile layouts and reduced motion are required.
 
 ## Direction
-User authorized implementation after the documentary proposal: Public health, in person; cinematic restraint, Notion-like clarity, shared components and deliberate scroll motion. Build directly in code under the delegated direction.
+User authorized a replacement visual direction on October 9, 2026 using supplied Notion style reference and tokens: warm paper canvas, ink typography, blue actions, white hairline cards, restrained amber and midnight panels. Preserve real documentary photographs and product facts. Build directly in code with shared components and Framer Motion; prioritize visible contribution evidence and a modern responsive interface. NotionInter and Lyon Text are not supplied font assets; use the existing self-hosted Manrope and an explicitly documented editorial serif substitute.

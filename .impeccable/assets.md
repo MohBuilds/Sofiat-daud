@@ -2,7 +2,7 @@
 
 All shipping photographs, the CV and feedback video predate this redesign and were supplied in the repository. No generated imagery is used by the replacement page.
 
-- public/sofiat_speaking.jpg: existing speaking/community event photograph; used in the opening, field section and video poster.
+- public/sofiat_speaking.jpg: existing speaking/community event photograph; used once in the redesigned opening. No new portrait or generated imagery is introduced.
 - public/healthwatch_team_sofiat.jpg: existing Healthwatch team photograph.
 - public/sofiat_group_work.jpg: existing community workshop photograph.
 - public/sofiat_group_work_two.jpg: existing community discussion photograph; exact organisation context remains unconfirmed.
