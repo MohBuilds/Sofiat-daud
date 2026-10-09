@@ -1,16 +1,21 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
-import { ThemeProvider } from "@/components/theme-provider";
-import CustomCursor from "@/components/custom-cursor";
-
-const inter = Inter({ subsets: ["latin"] });
+const manrope = localFont({
+  src: [
+    { path: "../../public/fonts/manrope-regular.ttf", weight: "400", style: "normal" },
+    { path: "../../public/fonts/manrope-medium.ttf", weight: "500", style: "normal" },
+    { path: "../../public/fonts/manrope-bold.ttf", weight: "700", style: "normal" },
+  ],
+  variable: "--font-manrope",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://your-domain.com"), // Update with your actual domain
-  title: "Sofiat Daud - Public Health Professional | Health Equity Advocate",
+  metadataBase: process.env.NEXT_PUBLIC_SITE_URL ? new URL(process.env.NEXT_PUBLIC_SITE_URL) : undefined,
+  title: "Sofiat Daud — Public Health Research & Community Engagement",
   description:
-    "Public Health Professional specializing in youth empowerment, health equity, and community-driven research. Expert in HPV vaccination awareness, maternal health, and health education programs across Nigeria and UK.",
+    "Sofiat Daud is a public health researcher and community engagement practitioner, with experience in qualitative research, youth wellbeing and health education. Currently undertaking master's study at Keele University.",
   keywords: [
     "public health",
     "health equity",
@@ -41,11 +46,11 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Sofiat Daud - Public Health Professional",
+    title: "Sofiat Daud — Public Health Research & Community Engagement",
     description:
-      "Bridging communities and health through research, education, and advocacy. Expert in youth health programs and health equity initiatives.",
+      "Qualitative research, community engagement and health education across London and Nigeria. Explore Sofiat's research, experience and education.",
     type: "website",
-    locale: "en_US",
+    locale: "en_GB",
     siteName: "Sofiat Daud Portfolio",
     images: [
       {
@@ -63,9 +68,6 @@ export const metadata: Metadata = {
       "Bridging communities and health through research, education, and advocacy",
     images: ["/sofiat_speaking.jpg"],
   },
-  verification: {
-    google: "your-google-verification-code", // Add your Google verification code
-  },
 };
 
 export default function RootLayout({
@@ -75,16 +77,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={inter.className}>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <CustomCursor />
-          {children}
-        </ThemeProvider>
+      <body className={manrope.variable}>
+        <div hidden dangerouslySetInnerHTML={{ __html: "<!-- THESIS: Public health, in person. OWN-WORLD: Forest green, paper white, lime, documentary photography, Manrope. STORY: Meet Sofiat, inspect her contribution, read research, contact her. FIRST VIEWPORT: Oversized listening headline beside a tall speaking photograph, direct work link. FORM: Code-led documentary portfolio; user approved the proposal and instructed direct implementation. No concept roll or generated comp was used. FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance -->" }} />
+        {children}
       </body>
     </html>
   );

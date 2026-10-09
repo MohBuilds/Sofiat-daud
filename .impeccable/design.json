@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-09T13:33:32.430Z",
+  "title": "Design System: Sofiat Daud portfolio",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "displayName": "Paper",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.008 120)",
+          "oklch(26% 0.008 120)",
+          "oklch(38% 0.008 120)",
+          "oklch(49% 0.008 120)",
+          "oklch(61% 0.008 120)",
+          "oklch(72% 0.008 120)",
+          "oklch(84% 0.008 120)",
+          "oklch(95% 0.008 120)"
+        ]
+      },
+      "ink": {
+        "displayName": "Deep ink",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.027 165)",
+          "oklch(26% 0.027 165)",
+          "oklch(38% 0.027 165)",
+          "oklch(49% 0.027 165)",
+          "oklch(61% 0.027 165)",
+          "oklch(72% 0.027 165)",
+          "oklch(84% 0.027 165)",
+          "oklch(95% 0.027 165)"
+        ]
+      },
+      "green": {
+        "displayName": "Forest green",
+        "role": "primary",
+        "tonalRamp": [
+          "oklch(15% 0.044 165)",
+          "oklch(26% 0.044 165)",
+          "oklch(38% 0.044 165)",
+          "oklch(49% 0.044 165)",
+          "oklch(61% 0.044 165)",
+          "oklch(72% 0.044 165)",
+          "oklch(84% 0.044 165)",
+          "oklch(95% 0.044 165)"
+        ]
+      },
+      "lime": {
+        "displayName": "Pale lime",
+        "role": "primary",
+        "tonalRamp": [
+          "oklch(15% 0.09 120)",
+          "oklch(26% 0.09 120)",
+          "oklch(38% 0.09 120)",
+          "oklch(49% 0.09 120)",
+          "oklch(61% 0.09 120)",
+          "oklch(72% 0.09 120)",
+          "oklch(84% 0.09 120)",
+          "oklch(95% 0.09 120)"
+        ]
+      },
+      "muted": {
+        "displayName": "Muted green-gray",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.022 155)",
+          "oklch(26% 0.022 155)",
+          "oklch(38% 0.022 155)",
+          "oklch(49% 0.022 155)",
+          "oklch(61% 0.022 155)",
+          "oklch(72% 0.022 155)",
+          "oklch(84% 0.022 155)",
+          "oklch(95% 0.022 155)"
+        ]
+      },
+      "line": {
+        "displayName": "Soft rule",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.013 140)",
+          "oklch(26% 0.013 140)",
+          "oklch(38% 0.013 140)",
+          "oklch(49% 0.013 140)",
+          "oklch(61% 0.013 140)",
+          "oklch(72% 0.013 140)",
+          "oklch(84% 0.013 140)",
+          "oklch(95% 0.013 140)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline"
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings"
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Case headings"
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descriptions"
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Actions"
+      }
+    },
+    "shadows": [
+      {
+        "name": "mobile-nav-overlay",
+        "value": "0 14px 24px #1c302a14",
+        "purpose": "Mobile navigation only"
+      }
+    ],
+    "motion": [
+      {
+        "name": "arrow-hover",
+        "value": "0.25s",
+        "purpose": "Directional arrow hover"
+      },
+      {
+        "name": "image-hover",
+        "value": "0.7s cubic-bezier(.16,1,.3,1)",
+        "purpose": "Case-image hover scale"
+      },
+      {
+        "name": "reveal",
+        "value": "0.65s cubic-bezier(.16,1,.3,1)",
+        "purpose": "Once-only reveal; disabled for reduced motion"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide-hero",
+        "value": "1500px"
+      },
+      {
+        "name": "tablet",
+        "value": "1050px"
+      },
+      {
+        "name": "mobile",
+        "value": "760px"
+      },
+      {
+        "name": "scroll-effects-min",
+        "value": "900px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Text link",
+      "kind": "button",
+      "refersTo": "text-link",
+      "description": "Shared direct link with SVG arrow.",
+      "html": "<a class=\"ds-sample ds-link\" href=\"#work\">Read the research<svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></a>",
+      "css": ".ds-sample{font-family:var(--font-manrope,Manrope),sans-serif;color:var(--ink,#1c302a)}.ds-sample:focus-visible{outline:3px solid #6d8547;outline-offset:6px}.ds-link{display:inline-flex;align-items:center;gap:16px;font-size:12px;font-weight:600;padding:12px 0;text-decoration:none}.ds-link svg{transition:transform .25s}.ds-link:hover svg{transform:translate(2px,-2px)}@media(prefers-reduced-motion:reduce){.ds-sample,.ds-sample *{transition:none!important}}"
+    },
+    {
+      "name": "Contribution disclosure",
+      "kind": "button",
+      "refersTo": "detail-toggle",
+      "description": "Application code owns disclosure state.",
+      "html": "<button class=\"ds-sample ds-detail\" aria-expanded=\"false\">My contribution<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg></button>",
+      "css": ".ds-sample{font-family:var(--font-manrope,Manrope),sans-serif;color:var(--ink,#1c302a)}.ds-sample:focus-visible{outline:3px solid #6d8547;outline-offset:6px}.ds-detail{background:none;border:0;border-bottom:1px solid var(--line,#d7ded5);display:flex;align-items:center;gap:24px;font-size:12px;padding:12px 0;cursor:pointer}.ds-detail:hover{color:#526d36}@media(prefers-reduced-motion:reduce){.ds-sample,.ds-sample *{transition:none!important}}"
+    },
+    {
+      "name": "Contact navigation",
+      "kind": "nav",
+      "refersTo": "nav-contact",
+      "description": "Bordered desktop contact link.",
+      "html": "<a class=\"ds-sample ds-contact\" href=\"#contact\">Let’s talk<svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></a>",
+      "css": ".ds-sample{font-family:var(--font-manrope,Manrope),sans-serif;color:var(--ink,#1c302a)}.ds-sample:focus-visible{outline:3px solid #6d8547;outline-offset:6px}.ds-contact{display:inline-flex;align-items:center;gap:16px;border:1px solid var(--line,#d7ded5);border-radius:30px;padding:12px 20px;font-size:13px;font-weight:600;text-decoration:none}.ds-contact:hover{color:#617d45}@media(prefers-reduced-motion:reduce){.ds-sample,.ds-sample *{transition:none!important}}"
+    },
+    {
+      "name": "Image label",
+      "kind": "chip",
+      "refersTo": "image-label",
+      "description": "Documentary image context.",
+      "html": "<span class=\"ds-sample ds-label\">Community work</span>",
+      "css": ".ds-sample{font-family:var(--font-manrope,Manrope),sans-serif;color:var(--ink,#1c302a)}.ds-sample:focus-visible{outline:3px solid #6d8547;outline-offset:6px}.ds-label{display:inline-block;background:var(--paper,#f7f8f4);padding:8px 12px;font-size:10px}@media(prefers-reduced-motion:reduce){.ds-sample,.ds-sample *{transition:none!important}}"
+    },
+    {
+      "name": "Publication row",
+      "kind": "custom",
+      "refersTo": "text-link",
+      "description": "Whole linked ruled research row.",
+      "html": "<a class=\"ds-sample ds-publication\" href=\"#research\"><span>Research report</span><h3>Closing the gap: young people’s ideas for HPV vaccination</h3><span>August 2025</span><svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></a>",
+      "css": ".ds-sample{font-family:var(--font-manrope,Manrope),sans-serif;color:var(--ink,#1c302a)}.ds-sample:focus-visible{outline:3px solid #6d8547;outline-offset:6px}.ds-publication{display:grid;grid-template-columns:175px 1fr 100px 25px;gap:28px;align-items:center;padding:30px 0;border-top:1px solid var(--line,#d7ded5);text-decoration:none;font-size:12px}.ds-publication h3{font-size:22px;font-weight:500;line-height:1.4;letter-spacing:-.02em;margin:0}.ds-publication:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}.ds-publication svg{transition:transform .25s}.ds-publication:hover svg{transform:translate(3px,-3px)}@media(max-width:760px){.ds-publication{grid-template-columns:1fr 25px;gap:14px}.ds-publication h3{grid-column:1;font-size:21px}.ds-publication>svg{grid-column:2;grid-row:2}}@media(prefers-reduced-motion:reduce){.ds-sample,.ds-sample *{transition:none!important}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Public health, in person",
+    "overview": "The approved documentary direction pairs community photography with a restrained paper-and-green interface. Large, plainspoken headlines establish the subject; photographs, readable descriptions and contribution disclosures supply the detail. This document records the implemented code, not a pre-build concept or generated composition.\n\nThe visual system stays close to people and their work. It uses open editorial rows, fine rules and a single self-hosted type family rather than ornamental containers. Preserve the product's commitment to keyboard access, mobile layouts and reduced motion.",
+    "keyCharacteristics": [
+      "Documentary photographs with restrained captions.",
+      "Paper surfaces, forest-green anchors and selective lime emphasis.",
+      "Manrope throughout, with large medium-weight headings.",
+      "Flat editorial rows and direct text actions."
+    ],
+    "rules": [
+      {
+        "name": "The Anchor Rule",
+        "body": "Use green for the major framing surfaces and lime for selected emphasis within them; keep reading sections on paper.",
+        "section": "colors"
+      },
+      {
+        "name": "The Shared Voice Rule",
+        "body": "Keep Manrope across headings, prose and controls; establish hierarchy through size, weight, spacing and color.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Reading Rule",
+        "body": "Keep case studies and publication rows on the page ground, separated by fine rules rather than raised cards.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "- **Do** preserve the paper, green and lime roles and the shared Manrope hierarchy.",
+      "- **Do** reuse editorial rows, section headings, text links and contribution disclosures.",
+      "- **Do** keep case-topic metadata below its description and photograph captions grounded in known context.",
+      "- **Do** preserve visible focus, mobile stacking and reduced-motion behavior."
+    ],
+    "donts": [
+      "- **Don't** turn the isolated rotated hero photograph into a universal card treatment.",
+      "- **Don't** hide initial content behind an animation or enable desktop scroll effects for reduced-motion users.",
+      "- **Don't** introduce claims, image attribution or outcome statistics unsupported by the supplied material."
+    ]
+  }
+}

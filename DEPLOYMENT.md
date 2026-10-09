@@ -90,3 +90,7 @@ git push origin main
 3. Verify SEO meta tags
 4. Test contact form functionality
 5. Validate all external links
+# Portfolio domain
+
+Set `NEXT_PUBLIC_SITE_URL` to the final HTTPS domain in your hosting environment before deploying. It supplies absolute social-image URLs and the sitemap/robots sitemap location. Without it, local preview works and no placeholder domain is advertised in the sitemap.
+

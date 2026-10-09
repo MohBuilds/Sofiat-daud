@@ -2,6 +2,12 @@
 
 # dependencies
 /node_modules
+/.npm-cache/
+/.impeccable/review/
+/.impeccable/pdf-runtime/
+/.impeccable/pdf-parser/
+/.impeccable/resume-review/
+/.impeccable/resume-text.txt
 /.pnp
 .pnp.*
 .yarn/*
