@@ -9,6 +9,7 @@
   --ink: #0c1330;
   --ink-2: #48526f;
   --turmeric: #f0b429;
+  --on-turmeric: #0c1330;
   --line: rgb(12 19 48 / 14%);
   --line-indigo: rgb(238 241 248 / 20%);
 
@@ -19,6 +20,16 @@
   --space-section: clamp(96px, 10vw, 152px);
   --ease: cubic-bezier(.16, 1, .3, 1);
   --bar: 72px;
+  color-scheme: light;
+}
+
+/* Subtle dark: only the pale reading pages and the bar deepen. Indigo bands and the turmeric contact block are unchanged. */
+:root[data-theme="dark"] {
+  --cotton: #0b1230;
+  --ink: #e8ecf8;
+  --ink-2: #a9b3d3;
+  --line: rgb(238 241 248 / 16%);
+  color-scheme: dark;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -28,13 +39,13 @@ body { margin: 0; background: var(--cotton); color: var(--ink); font-family: var
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
 img, video, svg { display: block; max-width: 100%; }
 a { color: inherit; text-underline-offset: .18em; }
-::selection { background: var(--turmeric); color: var(--ink); }
+::selection { background: var(--turmeric); color: var(--on-turmeric); }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 [data-field="indigo"] :focus-visible, .bar-on-indigo :focus-visible, .menu :focus-visible { outline-color: var(--turmeric); }
 main:focus { outline: none; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.skip-link { position: fixed; left: 16px; top: -80px; z-index: 100; padding: 12px 18px; background: var(--turmeric); color: var(--ink); font-weight: 700; text-decoration: none; }
+.skip-link { position: fixed; left: 16px; top: -80px; z-index: 100; padding: 12px 18px; background: var(--turmeric); color: var(--on-turmeric); font-weight: 700; text-decoration: none; }
 .skip-link:focus { top: 16px; }
 
 /* ---------- Actions ---------- */
@@ -42,7 +53,7 @@ main:focus { outline: none; }
 .action svg { flex: none; transition: transform .25s var(--ease); }
 .action:hover svg { transform: translate(2px, 2px); }
 .action[target="_blank"]:hover svg { transform: translate(2px, -2px); }
-.action-solid { background: var(--turmeric); border-color: var(--turmeric); color: var(--ink); }
+.action-solid { background: var(--turmeric); border-color: var(--turmeric); color: var(--on-turmeric); }
 .action-solid:hover { background: var(--chalk); border-color: var(--chalk); }
 .action-line:hover { background: var(--chalk); border-color: var(--chalk); color: var(--indigo); }
 .action-text { min-height: 44px; padding: 0; border: 0; text-decoration: underline 2px; text-underline-offset: 6px; }
@@ -67,9 +78,11 @@ mark.code { color: inherit; background: linear-gradient(var(--turmeric), var(--t
 .bar-links { display: flex; gap: 28px; }
 .bar-links a { font-size: 15px; font-weight: 500; text-decoration: none; padding: 10px 0; }
 .bar-links a:hover, .bar-links a[aria-current] { text-decoration: underline 2px var(--turmeric); text-underline-offset: 8px; }
-.bar-cv { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; background: var(--turmeric); color: var(--ink); font-size: 15px; font-weight: 700; text-decoration: none; }
-.bar-cv:hover { background: var(--ink); color: var(--chalk); }
+.bar-cv { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; background: var(--turmeric); color: var(--on-turmeric); font-size: 15px; font-weight: 700; text-decoration: none; }
+.bar-cv:hover { background: var(--on-turmeric); color: var(--chalk); }
 .bar-on-indigo .bar-cv:hover { background: var(--chalk); color: var(--indigo); }
+.theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin-left: -12px; border: 0; background: none; color: inherit; opacity: .7; cursor: pointer; transition: opacity .2s; }
+.theme-toggle:hover { opacity: 1; }
 .bar-toggle { display: none; width: 44px; height: 44px; margin-right: -10px; align-items: center; justify-content: center; border: 0; background: none; color: inherit; cursor: pointer; }
 .menu { display: none; }
 
@@ -159,8 +172,8 @@ mark.code { color: inherit; background: linear-gradient(var(--turmeric), var(--t
 .chapter-with-clip { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 56px; align-items: start; }
 .clip-player { position: relative; }
 .clip video { width: 100%; aspect-ratio: 342 / 584; background: var(--indigo); object-fit: cover; }
-.clip-play { position: absolute; top: 12px; left: 12px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 0; background: var(--turmeric); color: var(--ink); font: 700 15px/1 var(--text); cursor: pointer; }
-.clip-play:hover { background: var(--ink); color: var(--chalk); }
+.clip-play { position: absolute; top: 12px; left: 12px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 0; background: var(--turmeric); color: var(--on-turmeric); font: 700 15px/1 var(--text); cursor: pointer; }
+.clip-play:hover { background: var(--on-turmeric); color: var(--chalk); }
 .clip figcaption { margin-top: 10px; color: var(--ink-2); font-size: 14px; line-height: 1.5; }
 
 /* ---------- Writing ---------- */
@@ -306,3 +319,14 @@ mark.code { color: inherit; background: linear-gradient(var(--turmeric), var(--t
   .chapter-supporting .chapter-photo { grid-column: 1; grid-row: auto; }
   .chapter-points { font-size: 17px; }
 }
+
+/* ---------- Dark theme refinements ---------- */
+[data-theme="dark"] { scrollbar-color: var(--chalk-2) var(--cotton); }
+/* The turmeric contact block keeps its dark ink in both themes. */
+[data-theme="dark"] .contact { --ink: var(--on-turmeric); }
+/* Chalk text must not sit on the turmeric band, so the highlighter becomes an underline. */
+[data-theme="dark"] mark.code { background-size: 100% .2em; background-position: 0 100%; }
+[data-theme="dark"].motion mark.code[data-reveal]:not([data-in]) { background-size: 0% .2em; }
+[data-theme="dark"] :is(.opener-frame, .chapter-photo-frame, .contact-portrait) img { filter: brightness(.9) contrast(1.02); }
+[data-theme="dark"] .bar:not(.bar-on-indigo) .bar-cv:hover { background: var(--chalk); color: var(--indigo); }
+[data-theme="dark"] .clip-play:hover { background: var(--chalk); color: var(--indigo); }

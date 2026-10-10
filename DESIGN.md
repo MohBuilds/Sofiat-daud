@@ -244,6 +244,12 @@ Every photograph is a `<figure>` with a figcaption naming the setting and, where
 
 All motion uses `--ease: cubic-bezier(.16, 1, .3, 1)` and is gated on `html.motion`, which the initial head script enables for `prefers-reduced-motion: no-preference`; RevealObserver listens for preference changes and dynamically toggles the class. Without it, everything is visible and static; under `reduce`, transitions are zeroed and smooth scrolling is off. Reveal-on-scroll uses `[data-reveal]` + `data-in` set by an IntersectionObserver (threshold .2, bottom margin -12%), which also reveals anything already scrolled past so nothing stays hidden above the reader. Grammar: hero name lines rise from below a clip (1.1s, second line +.12s); supporting hero copy settles up 12px (.9s, .45s delay); chapter photographs open from a 6% inset clip (1.3s) and, where `animation-timeline: view()` is supported, drift subtly with scroll.
 
+## Theme
+
+Light is the designed default. A quiet sun/moon button in the bar (`ThemeToggle`, 18px icon, 70% opacity until hover, `aria-pressed`, label "Dark mode") switches to a subtle dark theme by setting `data-theme="dark"` on `<html>`. The choice is stored in `localStorage` (`theme`) and applied by an inline head script before first paint, so there is no flash. It never follows `prefers-color-scheme` on its own.
+
+Dark deepens only the pale reading pages and the bar over them: `cotton` becomes `#0b1230`, `ink` `#e8ecf8`, `ink-2` `#a9b3d3`, `line` 16% chalk. The indigo fields (hero, Writing, footer, menu) and the turmeric Contact block are identical in both themes; Contact re-pins `ink` to `on-turmeric` (`#0c1330`) so its text stays dark. Anything printed on turmeric (primary action, bar CV button, Play clip, skip link, text selection) uses `on-turmeric`, never `ink`. In dark the highlighter band becomes a thin underline so chalk text never sits on turmeric, photographs dim slightly (`brightness(.9)`), and `color-scheme: dark` themes native controls and the scrollbar. Measured text contrast in dark passes 4.5:1 (3:1 large) on every text node.
+
 ## Do's and Don'ts
 
 ### Do:
@@ -263,4 +269,4 @@ All motion uses `--ease: cubic-bezier(.16, 1, .3, 1)` and is gated on `html.moti
 - **Don't** publish the AI-generated portrait or any generated image of Sofiat; real photographs only.
 - **Don't** add uppercase kickers or eyebrow labels above headings.
 - **Don't** let native video controls or overlays cover the clip's own on-screen text before play.
-- **Don't** add a dark colour scheme. The site is already two fields (indigo and cotton) plus turmeric; inverting cotton would flatten that rhythm. `colorScheme: "light"` is set in the viewport so browsers don't auto-darken it.
+- **Don't** let the dark theme touch the indigo bands or the turmeric contact block, and don't follow the system setting automatically: light is the designed default.

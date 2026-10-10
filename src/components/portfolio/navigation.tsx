@@ -3,6 +3,7 @@
 import { Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { cvs } from "./content";
+import { ThemeToggle } from "./theme-toggle";
 
 const links = [
   { label: "Fieldwork", href: "#fieldwork" },
@@ -69,6 +70,7 @@ export function Navigation() {
       <nav className="bar-links" aria-label="Sections">
         {links.map(l => <a key={l.href} href={l.href} aria-current={active === l.href ? "location" : undefined}>{l.label}</a>)}
       </nav>
+      <ThemeToggle />
       <a className="bar-cv" href={cvs[0].href} download="">CV<span className="sr-only"> (PDF download)</span></a>
       <button ref={toggle} className="bar-toggle" aria-label={open ? "Close menu" : "Open menu"} aria-controls="menu" aria-expanded={open} onClick={() => setOpen(o => !o)}>
         {open ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
