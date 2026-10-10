@@ -6,7 +6,6 @@ export function SiteFooter() {
     <Adire cols={16} rows={1} seed={1} className="footer-band" />
     <div className="footer-inner">
       <span>© {new Date().getFullYear()} {site.name}</span>
-      <span>London · Nigeria</span>
       <a href="#top">Back to top</a>
     </div>
   </footer>;

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { contact, cvs } from "@/content/site";
+import { contact } from "@/content/site";
 import { ActionLink } from "@/components/ui/action-link";
 import { CopyButton } from "@/components/ui/copy-button";
 
@@ -18,7 +18,6 @@ export function Contact() {
       <div><p className="contact-label">Phone</p><div className="contact-phone"><a href={contact.phone.href}>{contact.phone.label}</a><CopyButton value={contact.phone.label} label="phone number" /></div></div>
       <div><p className="contact-label">Based in</p><p>{contact.location}</p></div>
       <div><p className="contact-label">Online</p><ActionLink href={contact.linkedin} kind="external" variant="text">LinkedIn</ActionLink></div>
-      <div><p className="contact-label">CVs</p>{cvs.map(cv => <ActionLink key={cv.href} href={cv.href} kind="download" variant="text">{cv.label}</ActionLink>)}</div>
     </div>
   </section>;
 }

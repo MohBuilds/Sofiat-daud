@@ -29,7 +29,6 @@
   .col-rail, .col-main, .chapter-meta { grid-column: 1; }
   .section-title.col-rail { margin-bottom: 28px; }
   .writing .section-title { position: static; }
-  .section-lede { margin-top: -8px; }
   .opener-frame { aspect-ratio: 4 / 3; }
   .chapter-meta { position: static; margin-bottom: 20px; }
   .chapter h3 { margin-bottom: 24px; }

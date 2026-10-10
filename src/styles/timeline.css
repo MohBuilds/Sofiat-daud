@@ -6,9 +6,8 @@
 .timeline-scale span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
 .timeline-scale span:first-child { transform: none; }
 .timeline-scale span:last-child { transform: translateX(-100%); }
-.timeline { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-.timeline li { border-bottom: 1px solid var(--line); }
-.timeline a { align-items: center; padding: 10px 0; text-decoration: none; }
+.timeline { margin: 0; padding: 0; list-style: none; }
+.timeline a { align-items: center; padding: 9px 0; text-decoration: none; }
 .timeline-label { display: grid; gap: 2px; min-width: 0; }
 .timeline-role { font-size: 15px; font-weight: 700; line-height: 1.25; }
 .timeline-meta { color: var(--ink-2); font-size: 13px; font-variant-numeric: tabular-nums; }

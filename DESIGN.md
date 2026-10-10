@@ -149,7 +149,7 @@ A two-field palette, deep adire indigo against cool washed cotton, with a single
 - **Chalk** (`chalk`): primary text on indigo; hover fill for actions on indigo.
 - **Chalk Line** (`chalk-line`): the stroke colour of every rendered adire motif (hero, writing band, footer band), with hero opacity .36 desktop/.2 mobile and established reduced opacity in Writing/footer.
 - **Faded Chalk** (`chalk-2`): secondary text on indigo: role line, "now" line, figcaptions on indigo, writing kind/source, footer text.
-- **Indigo Ink** (`ink`): body text on cotton and turmeric; 2px structural rules (ledger, study list, chapter meta, contact grid); bullet dashes; focus ring on light fields.
+- **Indigo Ink** (`ink`): body text on cotton; the 1px rule above each sub-title; bullet squares; focus ring on light fields.
 - **Faded Ink** (`ink-2`): secondary text on cotton: captions, dates, notes.
 - **Cotton Rule** (`line`): 1px hairlines between rows and under the bar on cotton.
 - **Indigo Rule** (`line-indigo`): 1px hairlines on indigo (writing list, menu items, bar border).
@@ -170,10 +170,10 @@ A two-field palette, deep adire indigo against cool washed cotton, with a single
 - **Display** (800, 96px / .92, -.035em, `opsz` 96): the hero name in two lines, and "Write to me." in Contact. Narrow screens: hero `clamp(52px, 15vw, 72px)`, contact `clamp(56px, 17vw, 96px)`.
 - **Headline** (700, clamp(40px, 5vw, 68px) / 1, -.035em): every section title (Fieldwork, Writing & research, Education & skills).
 - **Contact email:** 600, clamp(26px, 5vw, 76px) / 1.05, -.03em. The former Voice statement is not rendered.
-- **Title** (600, clamp(30px, 3.4vw, 50px) / 1.06, -.03em, balanced): featured chapter line. Supporting headings use 600 clamp(28px, 2.5vw, 36px)/1.12, -.025em.
+- **Title** (600, clamp(28px, 2.8vw, 40px) / 1.08, -.03em, balanced): the chapter heading, which is the role itself.
 - **Title Small** (600, clamp(24px, 2.4vw, 34px) / 1.12, -.025em): education awards and the clip report title (capped at 32px). Writing-list titles sit at 500, clamp(24px, 2.5vw, 36px) / 1.15.
 - **Lede** (400 display, clamp(22px, 1.9vw, 28px) / 1.3, max 30ch): the hero mission line; 19px on narrow screens.
-- **Body** (400, 18px / 1.6; 17px under 860px): reading copy. Chapter bullets 19px (17px narrow), max 62ch; contact lede 20px, max 46ch.
+- **Body** (400, 18px / 1.6; 17px under 860px): reading copy. Chapter bullets 18px (17px narrow), max 60ch; contact lede 20px, max 46ch.
 - **Label** (700 or 500, 15–16px): action text (700 16px), bar links (500 15px), CV button, contact labels, ledger terms (700 16px), metadata lines (15px).
 - **Caption** (400, 14px / 1.45–1.5, `ink-2` or `chalk-2`): figcaptions under every photograph and the clip.
 
@@ -187,12 +187,12 @@ A two-field palette, deep adire indigo against cool washed cotton, with a single
 One spine runs down the page. A 12-column grid (`gap 24px`) sits inside a fluid gutter (`clamp(20px, 5vw, 72px)`), and every section below the hero uses the same two zones, `.split`: a **title rail** (columns 1-4) and a **reading column** (columns 5-12). Titles, labels and metadata live in the rail; all reading text starts at the same x position in every section. Sections are separated by `clamp(96px, 10vw, 152px)` of space or by a change of field. The fixed bar is 72px (64px under 860px).
 
 - **Hero:** type-led, `max(88svh, 680px)`, outside the spine. Full-bleed adire cloth (16×9) at .36 opacity, softened by a radial mask only behind the copy; the name in two lines at 96px, a 20px bold role line ("Public health researcher · MPH student at Keele University"), the mission lede and two actions at bottom-left. No photograph.
-- **Fieldwork:** the title in the rail with a one-sentence lede in the column. The opener photograph (Sofiat speaking, cropped 16:9, 4:3 on narrow screens, caption beneath) sits in the reading column. Each of the four chapters repeats one pattern: role, organisation and dates in the rail (sticky), then the line, the contribution bullets and any media in the column, separated by 1px hairlines. The Healthwatch bullets sit beside the outreach clip (220px); WAND shows its two workshop photographs under the bullets; Young Mums, the internship and Lewisham are text only.
+- **Fieldwork:** the title in the rail, then the opener photograph (Sofiat speaking, cropped 16:9, 4:3 on narrow screens, caption beneath) in the reading column, then the full-width timeline. Each of the five chapters repeats one pattern: organisation (bold) and dates in the rail (sticky), then the **role as the heading**, the contribution bullets and any media in the column, separated by one 1px hairline. The Healthwatch bullets sit beside the outreach clip (220px); WAND shows its two workshop photographs under the bullets; the other chapters are text only. There is deliberately no slogan line: it repeated the first bullet.
 - **Writing & research (indigo):** the sticky title in the rail; each item is a title with one metadata line beneath and an icon at the right, separated by hairlines. The dissertation is the last item and opens as a native disclosure in place.
 - **Education & skills:** one compact section outside the rail: the title on its own line, then two balanced columns. Left: the three study entries (award, then institution and period, then the MPH modules). Right: Skills (a 96px label column and the items), then Certifications & memberships as a hairline-separated list with the detail inline. Sub-titles are 22px with a 1px ink rule above. The columns stack below 860px.
-- **Contact (indigo):** a full-width indigo field that mirrors the hero. The display title in chalk, the lede in `chalk-2`, the email in turmeric at display size with a copy button, and a four-column detail grid under a 1px chalk hairline. The portrait is a **circle** (200px, 104px on narrow screens) with a 3px turmeric ring offset 8px.
+- **Contact (indigo):** a full-width indigo field that mirrors the hero. The display title in chalk, the lede in `chalk-2`, the email in turmeric at display size with a copy button, and a three-column detail grid (Phone with copy button, Based in, LinkedIn) under a 1px chalk hairline. The CVs are not repeated here: the bar and hero already offer them. The portrait is a **circle** (200px, 104px on narrow screens) with a 3px turmeric ring offset 8px.
 
-**Type scale:** 68px section titles, 40px chapter lines, 28px item titles (writing, study), 18px body and bullets, 16px meta, 14px captions.
+**Type scale:** 68px section titles, 40px chapter headings, 28px item titles (writing), 20px study titles, 18px body and bullets, 16px meta, 14px captions.
 
 **Breakpoints:** 1100px (bar links tighten), 860px (the spine collapses to a single column with the title above its content; the bar becomes the menu toggle; the clip stacks under the bullets; body 17px; contact grid to two columns), 520px (contact grid to one column).
 
@@ -223,7 +223,7 @@ The main part downloads the default CV; the chevron opens a list of every CV wit
 A 44px square outline button (56px beside the email) with a copy icon. It wipes to ink and shows a tick for 2s after copying. Used for the email address and phone number in Contact.
 
 ### Timeline
-Roles over time under the lead photograph, **full width** (not in the reading column): a label column (26% of the width, 300-360px; role bold, organisation and short period beneath) and a track, with a year axis (first month, each January, "now"). Bars are 10px high ink rectangles (16px on hover); the current role ends in a 6px turmeric tip. Rows link to their chapters. Stacked on narrow screens.
+Roles over time under the lead photograph, **full width** (not in the reading column): a label column (26% of the width, 300-360px; role bold, organisation beneath) and a track, with a year axis (first month, each January, "now"). The period is carried by the bar and the axis, and by screen-reader-only text, so it is not repeated as visible words. Bars are 10px high ink rectangles (16px on hover); the current role ends in a 6px turmeric tip. Rows have no rules; rows link to their chapters. Stacked on narrow screens.
 
 ### Scroll progress
 A 2px turmeric line under the top bar that scales with page scroll. CSS only (`animation-timeline: scroll()`), enabled only with `html.motion`, so it disappears for reduced motion and in browsers without support.
@@ -243,7 +243,7 @@ An SVG of framed squares (`cols × rows`, each cell a 92-unit square with one mo
 A clean poster with one turmeric "Play clip" button (Manrope 700 15px, 44px, top-left inset 12px). Native controls appear only after play starts, so they never cover the reel's own on-screen text; focus moves to the video. Video is 342:584 on an indigo background, `preload="none"`, labelled and described by its figcaption, which states that the spoken audio is not captioned. Max 260px wide under 860px.
 
 ### Ledger rows and lists
-Definition-list rows (`dt` 700 16px in a 180px column, `dd` items wrapped with 28px gaps) between 1px hairlines; chapter bullets use a 14×2px ink dash instead of a dot.
+Definition-list rows (`dt` 700 15px in a 96px column, `dd` items wrapped with 20px gaps) separated by spacing, not rules. Bullets are a 6px solid square (the cloth's own shape) hung 22px from the text; they replaced a 14px dash that read heavy and ate the measure. Certifications follow the CV's three groups (membership, Johns Hopkins, certificates): a bold lead line and a muted detail line, no rules.
 
 ### Figures
 Every photograph is a `<figure>` with a figcaption naming the setting and, where people appear, where Sofiat is in the frame. Alt text describes the scene concretely.

@@ -28,6 +28,9 @@ A fill wipes in on hover, the icon sits in a square cap and a click presses 1px.
 **Education, skills and certifications are one section.**
 They were three stacked sections, each with a big title in the left rail and a short list on the right, which left a third of the page empty. They are now one "Education & skills" block in two balanced columns, and the whole page's vertical rhythm was tightened (the page is about 650px shorter). The timeline is full width for the same reason.
 
+**One last pass for duplication and lines.**
+A text audit found the same thing said twice in several places: each chapter had a slogan line that repeated its first bullet (and the role title in the rail), the Fieldwork lede repeated the hero sentence, the timeline repeated every date, the CV list was offered three times (bar, hero, contact), the footer repeated "London · Nigeria", and WAND captions repeated "WAND". All were removed or shortened, and the role is now the chapter heading. The page also had 35 hairline rules, which made it feel ruled like a form; it now has 18, used only for chapter breaks, the writing index and sub-title starts. Bullets moved from long dashes to small squares, and certifications follow the CV's own three groups.
+
 **Contact is indigo, and the portrait is a circle.**
 The Contact section used to be a full-bleed turmeric field. It was bright against the indigo hero and the cotton pages and fought both. It is now the same indigo as the hero, so the page opens and closes in the same cloth, and turmeric becomes an accent (the email, the copy buttons, a ring round the portrait). The portrait is a circle, the one round shape on a page of squares, so it reads as a person rather than another photo frame.
 

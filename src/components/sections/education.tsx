@@ -22,7 +22,7 @@ export function Education() {
         </dl>
         <h3 className="sub-title">Certifications &amp; memberships</h3>
         <ul className="credentials">
-          {credentials.map(c => <li key={c.name}><span className="credential-name">{c.name}</span>{c.detail && <span className="credential-detail"> · {c.detail}</span>}</li>)}
+          {credentials.map(c => <li key={c.name}><span className="credential-name">{c.name}</span><span className="credential-detail">{c.detail}</span></li>)}
         </ul>
       </div>
     </div>

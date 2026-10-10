@@ -31,7 +31,7 @@ export function Timeline() {
             <a href={`#role-${role.id}`}>
               <span className="timeline-label">
                 <span className="timeline-role">{role.role}</span>
-                <span className="timeline-meta">{role.organisationShort} · {formatPeriodShort(role.start, role.end)}</span>
+                <span className="timeline-meta">{role.organisationShort}<span className="sr-only">, {formatPeriodShort(role.start, role.end)}</span></span>
               </span>
               <span className="timeline-track" aria-hidden="true">
                 {years.map(year => <i key={year.label} style={{ left: `${year.left}%` }} />)}

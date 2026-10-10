@@ -11,7 +11,7 @@ function DissertationSummary() {
   return <details className="dissertation">
     <summary>
       <span className="writing-title">{dissertation.title}</span>
-      <span className="writing-meta">Dissertation · BSc, University of Greenwich · 2025</span>
+      <span className="writing-meta">Dissertation · 2025</span>
       <ChevronDown className="writing-icon" size={20} aria-hidden="true" />
     </summary>
     <div className="dissertation-inner">

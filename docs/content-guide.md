@@ -33,13 +33,12 @@ Add an object to `chapters` in `src/content/fieldwork.ts`:
 ```ts
 {
   id: "short-slug",                  // used for the CSS class and aria-labelledby
-  role: "Job title",
+  role: "Job title",                 // shown as the chapter heading
   organisation: "Organisation name",
   organisationShort: "Short name",   // used in the timeline
   start: "YYYY-MM",                  // copy the CV dates exactly
   end: "YYYY-MM",                    // leave this line out only for a role that is current
   place: "London",
-  line: "One plain, CV-true line under the title.",
   points: ["Three bullets, from the CV. Wrap [figures] in brackets."],
   photos: [{                         // optional; add more objects for more photos
     src: "/photos/your-file.jpg",

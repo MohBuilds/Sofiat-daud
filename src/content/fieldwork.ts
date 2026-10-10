@@ -11,6 +11,7 @@ export type ChapterPhoto = {
 
 export type Chapter = {
   id: string;
+  /** Shown as the chapter heading. */
   role: string;
   organisation: string;
   /** Short name for the timeline. */
@@ -20,8 +21,6 @@ export type Chapter = {
   /** Last month, "YYYY-MM"; leave out for a role that is current. */
   end?: string;
   place: string;
-  /** One plain, CV-true line under the role. */
-  line: string;
   points: string[];
   /** Zero or more photographs, shown under the bullets. */
   photos?: ChapterPhoto[];
@@ -36,7 +35,6 @@ export const chapters: Chapter[] = [
     start: "2025-02",
     end: "2025-09",
     place: "London",
-    line: "Listening for the barriers to HPV vaccination.",
     points: [
       "Conducted a qualitative study into barriers to HPV vaccination, running [12 focus groups] and [30+ individual interviews] with people from diverse communities.",
       "Analysed focus group and interview data using [thematic analysis] to inform public health strategy and intervention design.",
@@ -51,7 +49,6 @@ export const chapters: Chapter[] = [
     start: "2024-06",
     end: "2024-10",
     place: "Abuja, Nigeria",
-    line: "Immunisation data for 10,000+ children.",
     points: [
       "Maintained and analysed data from an immunisation tracking system covering [10,000+ children], within a programme that saw a 5% rise in regional vaccination rates.",
       "Prepared data analysis and reports for [3 national rural health campaigns] on preventive care and disease surveillance.",
@@ -65,7 +62,6 @@ export const chapters: Chapter[] = [
     start: "2025-05",
     end: "2025-09",
     place: "London",
-    line: "Weekly safeguarding and wellbeing workshops for young women.",
     points: [
       "Designed and delivered weekly safeguarding and wellbeing workshops for groups of [25+ young women], with a [15% improvement in safety outcomes].",
       "Managed a monthly caseload of [10+ vulnerable young people], referring them to mental health and social care services.",
@@ -75,7 +71,7 @@ export const chapters: Chapter[] = [
       {
         src: "/photos/workshop-flipchart.jpg",
         alt: "Young women writing ideas on a large sheet of paper during a workshop",
-        caption: "A WAND UK workshop: writing up the group’s ideas.",
+        caption: "Writing up the group’s ideas.",
         width: 1170,
         height: 760,
         position: "50% 45%",
@@ -83,7 +79,7 @@ export const chapters: Chapter[] = [
       {
         src: "/photos/workshop-table.jpg",
         alt: "Four people around a table writing notes during a community discussion",
-        caption: "A WAND UK workshop: discussion around the table.",
+        caption: "Discussion around the table.",
         width: 1170,
         height: 478,
         position: "50% 50%",
@@ -98,7 +94,6 @@ export const chapters: Chapter[] = [
     start: "2024-09",
     end: "2025-06",
     place: "London",
-    line: "Maternal and child health content for young mothers.",
     points: [
       "Created evidence-based maternal and child health content reaching [2,000+ people] on social media.",
       "Ran fortnightly workshops for [40+ young mothers] on pregnancy, postnatal care and early childhood development.",
@@ -111,7 +106,6 @@ export const chapters: Chapter[] = [
     organisationShort: "Lewisham College",
     start: "2026-02",
     place: "London",
-    line: "One-to-one and small-group support for students with additional learning needs.",
     points: [
       "Provide one-to-one and small-group support to students with additional learning needs, helping them access the curriculum and work more independently in lessons.",
       "Adapt learning materials and support strategies with teaching staff to match each student’s individual needs and support plan.",

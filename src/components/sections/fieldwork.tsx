@@ -38,10 +38,10 @@ function ChapterClip() {
 }
 
 function ChapterEntry({ chapter }: { chapter: Chapter }) {
-  return <article id={`role-${chapter.id}`} className={`split chapter chapter-${chapter.id}`} aria-labelledby={`${chapter.id}-line`}>
-    <div className="chapter-meta"><p className="chapter-role">{chapter.role}</p><p>{chapter.organisation}</p><p className="chapter-when">{formatPeriod(chapter.start, chapter.end)} · {chapter.place}</p></div>
+  return <article id={`role-${chapter.id}`} className={`split chapter chapter-${chapter.id}`} aria-labelledby={`${chapter.id}-role`}>
+    <div className="chapter-meta"><p className="chapter-org">{chapter.organisation}</p><p className="chapter-when">{formatPeriod(chapter.start, chapter.end)} · {chapter.place}</p></div>
     <div className="col-main">
-      <h3 id={`${chapter.id}-line`}>{chapter.line}</h3>
+      <h3 id={`${chapter.id}-role`}>{chapter.role}</h3>
       {chapter.id === "healthwatch"
         ? <div className="chapter-with-clip"><ChapterPoints chapter={chapter} /><ChapterClip /></div>
         : <ChapterPoints chapter={chapter} />}
@@ -54,7 +54,6 @@ export function Fieldwork() {
   return <section id="fieldwork" className="fieldwork" aria-labelledby="fieldwork-heading">
     <div className="split fieldwork-head">
       <h2 id="fieldwork-heading" className="section-title col-rail">Fieldwork</h2>
-      <p className="section-lede col-main">Community research, health education and support across London and Nigeria.</p>
     </div>
     <Opener />
     <Timeline />

@@ -34,7 +34,7 @@ export const writing: WritingItem[] = [
 // Every statement below is taken from the dissertation itself (May 2025): abstract, 1.6, 2.2-2.6, 3.1-3.3, 5.1 and 6.
 export const dissertation = {
   title: "The Role of Education in Shaping Attitudes towards HPV Vaccination among Nigerian Youths",
-  context: "A literature review, so no new data were collected. The full text is available on request.",
+  context: "BSc dissertation, University of Greenwich. A literature review, so no new data were collected. The full text is available on request.",
   question: "How does the level of formal education influence Nigerian young adults’ perceptions of HPV vaccination?",
   method:
     "Peer-reviewed studies from 2018 to 2024, drawn from five databases and by snowballing. Sixteen articles were appraised with the CASP and JBI checklists and analysed thematically through the Health Belief Model.",

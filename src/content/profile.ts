@@ -31,12 +31,9 @@ export const education: EducationEntry[] = [
 
 export type Credential = { name: string; detail: string };
 
+/** Grouped as on the CV: one membership, one university, then the short certificates. */
 export const credentials: Credential[] = [
   { name: "Student Member, Faculty of Public Health", detail: "Royal Colleges of Physicians, UK · September 2025" },
-  { name: "Essential Epidemiologic Tools for Public Health Practice", detail: "Johns Hopkins University" },
-  { name: "COVID-19 Contact Tracing", detail: "Johns Hopkins University" },
-  { name: "Safeguarding Level 3", detail: "" },
-  { name: "Youth Work Essentials", detail: "" },
-  { name: "Mental Health Awareness for Professionals", detail: "" },
-  { name: "Phlebotomy Competence", detail: "" },
+  { name: "Johns Hopkins University", detail: "Essential Epidemiologic Tools for Public Health Practice · COVID-19 Contact Tracing" },
+  { name: "Certifications", detail: "Safeguarding Level 3 · Youth Work Essentials · Mental Health Awareness for Professionals · Phlebotomy Competence" },
 ];
