@@ -182,19 +182,17 @@ A two-field palette, deep adire indigo against cool washed cotton, with a single
 
 ## Layout
 
-This refresh records the authorized polish. Final production build and browser checks passed; the evidence is recorded in .impeccable/verification.md.
+One spine runs down the page. A 12-column grid (`gap 24px`) sits inside a fluid gutter (`clamp(20px, 5vw, 72px)`), and every section below the hero uses the same two zones, `.split`: a **title rail** (columns 1-4) and a **reading column** (columns 5-12). Titles, labels and metadata live in the rail; all reading text starts at the same x position in every section. Sections are separated by `clamp(96px, 10vw, 152px)` of space or by a change of field. The fixed bar is 72px (64px under 860px).
 
-A 12-column grid (`gap 24px`) inside a fluid gutter (`clamp(20px, 5vw, 72px)`); sections are separated by `clamp(96px, 10vw, 152px)` of vertical space or by a change of field. The fixed bar is 72px (64px under 860px) and `scroll-padding-top` is bar + 16px.
+- **Hero:** type-led, `max(88svh, 680px)`, outside the spine. Full-bleed adire cloth (16×9) at .36 opacity, softened by a radial mask only behind the copy; the name in two lines at 96px, a 20px bold role line ("Public health researcher · MPH student at Keele University"), the mission lede and two actions at bottom-left. No photograph.
+- **Fieldwork:** the title in the rail with a one-sentence lede in the column. The opener photograph (Sofiat speaking, cropped 16:9, 4:3 on narrow screens, caption beneath) sits in the reading column. Each of the four chapters repeats one pattern: role, organisation and dates in the rail (sticky), then the line, the contribution bullets and any media in the column, separated by 1px hairlines. The Healthwatch bullets sit beside the outreach clip (220px); WAND and Young Mums show their photograph under the bullets; the internship is text only.
+- **Writing & research (indigo):** the sticky title in the rail; each item is a title with one metadata line beneath and an icon at the right, separated by hairlines. The dissertation is the last item and opens as a native disclosure in place.
+- **Skills / Education:** the title in the rail; a 180px label column and a content column in the reading column, 1px hairlines between rows. Certifications sit under the study rows in two columns.
+- **Contact (turmeric):** a full-width field with the display title, lede, email and a four-column detail grid under a 1px rule. The portrait sits at the right of the title.
 
-- **Hero:** type-led, `max(88svh, 680px)`. Full-bleed adire cloth (16×9) at .36 opacity, softened by a radial mask only behind the copy; the name in two lines at 96px, a 20px bold role line ("Public health researcher · MPH student at Keele University"), the mission lede and two actions at bottom-left. The hero holds no photograph: the name and the cloth carry it.
-- **Opener:** inside Fieldwork, directly under its heading, the first photograph of the work: Sofiat speaking, cropped 16:9 to the three speakers (910px max, 4:3 on narrow screens), with its caption beside it. It clips open from a 6% inset on reveal.
-- **Skills:** follows Writing; a three-row ledger (Methods, Tools, Languages). Degree and study rows live only in Education, and the CV summary is not repeated.
-- **Ledger / Study:** definition rows on a `3fr / 9fr` split under a 2px ink rule, 1px hairlines between rows.
-- **Fieldwork:** directly follows the hero. Featured Healthwatch identity, title and report link precede the contribution bullets, set beside the outreach clip (240px). Its group photograph is not shown, because the opener photograph already covers Healthwatch. Introduction metadata is static. The other three roles share compact .85fr/1.15fr entries, 64px gap, 48px vertical padding and hairline separators, with photo left and identity/contribution right. The internship is text-only in one column. Media height is capped at 560px. Mobile supporting entries stack, use 28px gaps and 36px vertical padding.
-- **Writing:** rows on a `3fr / 7fr / 2fr` grid (kind, title, source).
-- **Contact:** four-column detail grid under a 2px ink rule.
+**Type scale:** 68px section titles, 40px chapter lines, 28px item titles (writing, study), 18px body and bullets, 16px meta, 14px captions.
 
-**Breakpoints:** 1100px (bar links tighten to 20px, chapter meta widens), 860px (single column everywhere; bar collapses to the menu toggle; the opener photograph goes 4:3 with its caption below and the clip stacks under the bullets; body to 17px; contact grid to two columns), 520px (contact grid to one column).
+**Breakpoints:** 1100px (bar links tighten), 860px (the spine collapses to a single column with the title above its content; the bar becomes the menu toggle; the clip stacks under the bullets; body 17px; contact grid to two columns), 520px (contact grid to one column).
 
 ## Elevation & Depth
 
@@ -231,7 +229,7 @@ An SVG of framed squares (`cols × rows`, each cell a 92-unit square with one mo
 A clean poster with one turmeric "Play clip" button (Manrope 700 15px, 44px, top-left inset 12px). Native controls appear only after play starts, so they never cover the reel's own on-screen text; focus moves to the video. Video is 342:584 on an indigo background, `preload="none"`, labelled and described by its figcaption, which states that the spoken audio is not captioned. Max 260px wide under 860px.
 
 ### Ledger rows and lists
-Definition-list rows (`dt` 700 16px, `dd` items wrapped with 32px gaps) under a 2px ink rule with 1px hairlines; chapter bullets use a 16×2px ink dash instead of a dot.
+Definition-list rows (`dt` 700 16px in a 180px column, `dd` items wrapped with 28px gaps) between 1px hairlines; chapter bullets use a 14×2px ink dash instead of a dot.
 
 ### Figures
 Every photograph is a `<figure>` with a figcaption naming the setting and, where people appear, where Sofiat is in the frame. Alt text describes the scene concretely.
@@ -260,7 +258,8 @@ Dark deepens only the pale reading pages and the bar over them: `cotton` becomes
 - **Do** gate every animation on `.motion` and keep content visible by default.
 - **Do** keep focus visible: 3px outline offset 3px, `ink` on light fields, `turmeric` on indigo and in the menu; keep touch targets at least 44px.
 - **Do** keep photo-less roles text-only and share compact supporting entries.
-- **Do** lead mobile with identity and role before photography and expose the featured report link before its image.
+- **Do** keep the hero free of photographs; the first photograph opens the Fieldwork section.
+- **Do** keep the dissertation as a native `<details>` disclosure inside Writing: the row stays visible (kind, title, "Summary"), the body holds question, method, findings, recommendation and limits taken from the dissertation itself, and the full text is offered on request rather than hosted.
 
 ### Don't:
 - **Don't** use shadows, rounded corners, cards or tiled grids of projects.

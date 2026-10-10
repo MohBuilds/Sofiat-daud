@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { Navigation } from "./portfolio/navigation";
 import { RevealObserver } from "./portfolio/reveal";
 import { Clip } from "./portfolio/clip";
@@ -24,69 +24,52 @@ function Hero() {
 }
 
 function Opener() {
-  return <div className="opener">
-    <figure className="opener-figure" data-reveal>
-      <div className="opener-frame"><Image src="/photos/speaking.jpg" alt="Sofiat, centre, speaking into a microphone beside two colleagues at an outdoor community event" fill sizes="(max-width: 860px) 100vw, 910px" /></div>
-      <figcaption>Speaking for Healthwatch Greenwich at a community event in London. Sofiat is in the centre.</figcaption>
+  return <div className="split opener">
+    <figure className="col-main" data-reveal>
+      <div className="opener-frame"><Image src="/photos/speaking.jpg" alt="Sofiat, centre, speaking into a microphone beside two colleagues at an outdoor community event" fill sizes="(max-width: 860px) 100vw, 856px" /></div>
+      <figcaption>Speaking at a Healthwatch Greenwich community event in London (centre).</figcaption>
     </figure>
   </div>;
-}
-
-function Glance() {
-  return <section id="skills" className="glance" aria-labelledby="skills-heading">
-    <h2 id="skills-heading" className="section-title">Skills</h2>
-    <dl className="ledger">
-      {glance.map(row => <div key={row.term} className="ledger-row"><dt>{row.term}</dt><dd>{row.detail.map(d => <span key={d}>{d}</span>)}</dd></div>)}
-    </dl>
-  </section>;
 }
 
 function ChapterMedia({ chapter }: { chapter: Chapter }) {
   if (!chapter.photo) return null;
   const { src, alt, caption, width, height, position } = chapter.photo;
   return <figure className="chapter-photo" data-reveal>
-    <div className="chapter-photo-frame" style={{ aspectRatio: `${width} / ${height}` }}><Image src={src} alt={alt} fill sizes="(max-width: 860px) 100vw, 90vw" style={{ objectPosition: position }} /></div>
+    <div className="chapter-photo-frame" style={{ aspectRatio: `${width} / ${height}` }}><Image src={src} alt={alt} fill sizes="(max-width: 860px) 100vw, 856px" style={{ objectPosition: position }} /></div>
     <figcaption>{caption}</figcaption>
   </figure>;
-}
-
-function ChapterIdentity({ chapter }: { chapter: Chapter }) {
-  return <div className="chapter-meta"><p className="chapter-role">{chapter.role}</p><p>{chapter.organisation}</p><p className="chapter-when">{chapter.period} · {chapter.place}</p></div>;
 }
 
 function ChapterPoints({ chapter }: { chapter: Chapter }) {
   return <ul className="chapter-points">{chapter.points.map(point => <li key={point}><Coded text={point} /></li>)}</ul>;
 }
 
-function Chapter({ chapter }: { chapter: Chapter }) {
-  if (chapter.id !== "healthwatch") return <article className={`chapter chapter-supporting chapter-${chapter.id}`} aria-labelledby={`${chapter.id}-line`}>
-    <div className="chapter-supporting-content"><ChapterIdentity chapter={chapter} /><h3 id={`${chapter.id}-line`}>{chapter.line}</h3><ChapterPoints chapter={chapter} /></div>
-    <ChapterMedia chapter={chapter} />
-  </article>;
+function ChapterClip() {
+  return <figure className="clip">
+    <Clip src="/photos/hpv-outreach.mp4" poster="/photos/hpv-outreach-poster.jpg" label="HPV street-outreach clip" describedBy="clip-note" />
+    <figcaption id="clip-note">Street outreach clip from Healthwatch Greenwich’s Instagram. The spoken audio isn’t captioned.</figcaption>
+  </figure>;
+}
 
-  return <article className={`chapter chapter-${chapter.id}`} aria-labelledby={`${chapter.id}-line`}>
-    <div className="chapter-body chapter-introduction">
-      <ChapterIdentity chapter={chapter} />
-      <div className="chapter-text"><h3 id={`${chapter.id}-line`}>{chapter.line}</h3><ActionLink href={writing[0].href} kind="external" variant="text">Read the Healthwatch report</ActionLink></div>
-    </div>
-    <ChapterMedia chapter={chapter} />
-    <div className="chapter-body">
-      <div className="chapter-text chapter-with-clip">
-        <ChapterPoints chapter={chapter} />
-        <figure className="clip">
-          <Clip src="/photos/hpv-outreach.mp4" poster="/photos/hpv-outreach-poster.jpg" label="HPV street-outreach clip" describedBy="clip-note" />
-          <figcaption id="clip-note">Street outreach, from Healthwatch Greenwich’s Instagram. The on-screen text carries the message; the spoken audio isn’t captioned.</figcaption>
-        </figure>
-      </div>
+function Chapter({ chapter }: { chapter: Chapter }) {
+  return <article className={`split chapter chapter-${chapter.id}`} aria-labelledby={`${chapter.id}-line`}>
+    <div className="chapter-meta"><p className="chapter-role">{chapter.role}</p><p>{chapter.organisation}</p><p className="chapter-when">{chapter.period} · {chapter.place}</p></div>
+    <div className="col-main">
+      <h3 id={`${chapter.id}-line`}>{chapter.line}</h3>
+      {chapter.id === "healthwatch"
+        ? <div className="chapter-with-clip"><ChapterPoints chapter={chapter} /><ChapterClip /></div>
+        : <ChapterPoints chapter={chapter} />}
+      <ChapterMedia chapter={chapter} />
     </div>
   </article>;
 }
 
 function Fieldwork() {
   return <section id="fieldwork" className="fieldwork" aria-labelledby="fieldwork-heading">
-    <div className="fieldwork-head">
-      <h2 id="fieldwork-heading" className="section-title">Fieldwork</h2>
-      <p>Community research, health education and support across London and Nigeria. Figures are as reported in my CV.</p>
+    <div className="split fieldwork-head">
+      <h2 id="fieldwork-heading" className="section-title col-rail">Fieldwork</h2>
+      <p className="section-lede col-main">Community research, health education and support across London and Nigeria.</p>
     </div>
     <Opener />
     {chapters.map(c => <Chapter key={c.id} chapter={c} />)}
@@ -94,39 +77,68 @@ function Fieldwork() {
 }
 
 function Writing() {
+  const meta = (w: (typeof writing)[number]) => [w.kind, w.date, w.source].filter(Boolean).join(" · ");
   return <section id="writing" className="writing" data-field="indigo" aria-labelledby="writing-heading">
     <Adire cols={14} rows={1} seed={4} className="writing-band" />
-    <div className="writing-inner">
-      <h2 id="writing-heading" className="section-title">Writing &amp; research</h2>
-      <ul className="writing-list">
+    <div className="split writing-inner">
+      <h2 id="writing-heading" className="section-title col-rail">Writing &amp; research</h2>
+      <ul className="writing-list col-main">
         {writing.map(w => <li key={w.href}><a href={w.href} target="_blank" rel="noopener noreferrer">
-          <span className="writing-kind">{w.kind}{w.date && ` · ${w.date}`}</span>
           <span className="writing-title">{w.title}</span>
-          <span className="writing-source">{w.source}<ArrowUpRight size={20} aria-hidden="true" /></span>
+          <span className="writing-meta">{meta(w)}</span>
+          <ArrowUpRight className="writing-icon" size={20} aria-hidden="true" />
           <span className="sr-only"> (opens in a new tab)</span>
         </a></li>)}
-        <li><div className="writing-row">
-          <span className="writing-kind">Dissertation · 2025</span>
-          <span className="writing-title">{dissertation.title}</span>
-          <span className="writing-source">{dissertation.context}</span>
-        </div></li>
+        <li><details className="dissertation">
+          <summary>
+            <span className="writing-title">{dissertation.title}</span>
+            <span className="writing-meta">Dissertation · BSc, University of Greenwich · 2025</span>
+            <ChevronDown className="writing-icon" size={20} aria-hidden="true" />
+          </summary>
+          <div className="dissertation-inner">
+            <p className="dissertation-context">{dissertation.context}</p>
+            <dl className="dissertation-facts">
+              <div><dt>Question</dt><dd>{dissertation.question}</dd></div>
+              <div><dt>Method</dt><dd>{dissertation.method}</dd></div>
+              <div><dt>What the literature showed</dt><dd><ul>{dissertation.findings.map(f => <li key={f}>{f}</li>)}</ul></dd></div>
+              <div><dt>Recommended</dt><dd>{dissertation.recommendation}</dd></div>
+              <div><dt>Limits I noted</dt><dd>{dissertation.limits}</dd></div>
+            </dl>
+            <ActionLink href={`mailto:${contact.email}?subject=Dissertation%20request`} kind="mail" variant="text">Request the full text</ActionLink>
+          </div>
+        </details></li>
       </ul>
+    </div>
+  </section>;
+}
+
+function Skills() {
+  return <section id="skills" className="skills" aria-labelledby="skills-heading">
+    <div className="split">
+      <h2 id="skills-heading" className="section-title col-rail">Skills</h2>
+      <dl className="ledger col-main">
+        {glance.map(row => <div key={row.term} className="ledger-row"><dt>{row.term}</dt><dd>{row.detail.map(d => <span key={d}>{d}</span>)}</dd></div>)}
+      </dl>
     </div>
   </section>;
 }
 
 function Education() {
   return <section id="education" className="education" aria-labelledby="education-heading">
-    <h2 id="education-heading" className="section-title">Education</h2>
-    <ol className="study">
-      {education.map(e => <li key={e.award}>
-        <p className="study-when">{e.period}</p>
-        <div><h3>{e.award}</h3><p className="study-place">{e.place}</p>{e.note && <p className="study-note">{e.note}</p>}</div>
-      </li>)}
-    </ol>
-    <div className="credentials">
-      <h3>Certifications &amp; memberships</h3>
-      <ul>{credentials.map(c => <li key={c.name}><span>{c.name}</span>{c.detail && <span className="credential-detail">{c.detail}</span>}</li>)}</ul>
+    <div className="split">
+      <h2 id="education-heading" className="section-title col-rail">Education</h2>
+      <div className="col-main">
+        <ol className="study">
+          {education.map(e => <li key={e.award}>
+            <p className="study-when">{e.period}</p>
+            <div><h3>{e.award}</h3><p className="study-place">{e.place}</p>{e.note && <p className="study-note">{e.note}</p>}</div>
+          </li>)}
+        </ol>
+        <div className="credentials">
+          <h3>Certifications &amp; memberships</h3>
+          <ul>{credentials.map(c => <li key={c.name}><span>{c.name}</span>{c.detail && <span className="credential-detail">{c.detail}</span>}</li>)}</ul>
+        </div>
+      </div>
     </div>
   </section>;
 }
@@ -156,7 +168,7 @@ export default function Portfolio() {
       <Hero />
       <Fieldwork />
       <Writing />
-      <Glance />
+      <Skills />
       <Education />
       <Contact />
     </main>
