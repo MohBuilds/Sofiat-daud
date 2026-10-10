@@ -25,7 +25,7 @@ const contract = `<!--
 THESIS: Sofiat's work is listening, so the page is her field notebook dyed in adire indigo: evidence coded out of community voices. It refuses the card-grid portfolio and the Notion paper look.
 OWN-WORLD: adire indigo fields with chalk resist motifs in framed squares; cool washed-cotton reading pages; turmeric highlighter codes on her figures; Bricolage Grotesque display over Manrope text; flat layered colour, no shadows, square corners.
 STORY: a recruiter knows who she is and what she does in one viewport, reads four coded fieldwork chapters, then downloads a CV or writes to her.
-FIRST VIEWPORT: indigo field with adire squares drawing in; name in two lines at 6rem on the left; role line, one-sentence mission, turmeric "See the fieldwork" and "Download CV"; the speaking photograph full height on the right, bleeding off the edge, captioned.
+FIRST VIEWPORT: full-bleed adire cloth drawing in on indigo; name in two lines at 6rem; role line, one-sentence mission, turmeric "See the fieldwork" and "Download CV"; her portrait pinned at the right. The first photograph, Sofiat speaking, opens the story directly below.
 FORM: Field Notes, user-pinned over the roll (own list position 1); seed 6a322ac2.
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 -->`;

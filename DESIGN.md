@@ -120,7 +120,7 @@ components:
 
 Sofiat's work is listening, so the page is her field notebook: adire eleko indigo fields carrying chalk resist motifs in framed squares, alternating with cool washed-cotton reading pages where her fieldwork is set out as evidence. The figures she reports in her CV are coded the way a transcript is coded in thematic analysis: a turmeric highlighter band laid under the phrase. The world refuses the card-grid portfolio and the Notion paper look; there are no cards, no tiles, no shadows and no rounded corners anywhere in the build.
 
-Density is editorial and generous. Fields are full-bleed bands of flat colour (indigo, cotton, turmeric) that the reader moves through in sequence: indigo hero, cotton fieldwork, indigo writing, cotton Research practice, cotton education, turmeric contact, indigo footer. Real documentary photographs are captioned. Roles without photographs remain text-only; the internship has no placeholder cloth or invented image.
+Density is editorial and generous. Fields are full-bleed bands of flat colour (indigo, cotton, turmeric) that the reader moves through in sequence: indigo hero, cotton opener photograph and fieldwork, indigo writing, cotton Research practice, cotton education, turmeric contact, indigo footer. Real documentary photographs are captioned. Roles without photographs remain text-only; the internship has no placeholder cloth or invented image.
 
 Motion is a reveal grammar, not decoration: the adire squares draw themselves in, the name rises line by line, photographs unmask, highlighter codes sweep under their phrases as they enter view. All of it is gated on `html.motion` (set only when the reader has no reduced-motion preference), and content is fully visible without it.
 
@@ -137,7 +137,7 @@ Motion is a reveal grammar, not decoration: the adire squares draw themselves in
 A two-field palette, deep adire indigo against cool washed cotton, with a single turmeric accent and indigo-tinted inks.
 
 ### Primary
-- **Adire Indigo** (`indigo`): the dyed field. Hero, the Writing section, the footer, the open mobile menu, the bar while it sits over any `[data-field="indigo"]` region, video backgrounds and the hero figcaption plate. Also the browser `theme-color`.
+- **Adire Indigo** (`indigo`): the dyed field. Hero, the Writing section, the footer, the open mobile menu, the bar while it sits over any `[data-field="indigo"]` region, and video backgrounds. Also the browser `theme-color`.
 
 ### Secondary
 - **Turmeric** (`turmeric`): the code colour. The highlighter band under coded phrases (`mark.code`), the solid primary action, the bar's CV button, the clip play button, the skip link, text selection, the active/hover underline in the bar, the mobile menu's CV link, and the whole Contact field. Also the focus-ring colour on indigo.
@@ -145,12 +145,12 @@ A two-field palette, deep adire indigo against cool washed cotton, with a single
 ### Neutral
 - **Washed Cotton** (`cotton`): the reading page; `body` background and the bar over light fields.
 - **Chalk** (`chalk`): primary text on indigo; hover fill for actions on indigo.
-- **Chalk Line** (`chalk-line`): the stroke colour of every rendered adire motif (hero, writing band, footer band), with hero opacity .1 desktop/.06 mobile and established reduced opacity in Writing/footer.
+- **Chalk Line** (`chalk-line`): the stroke colour of every rendered adire motif (hero, writing band, footer band), with hero opacity .36 desktop/.2 mobile and established reduced opacity in Writing/footer.
 - **Faded Chalk** (`chalk-2`): secondary text on indigo: role line, "now" line, figcaptions on indigo, writing kind/source, footer text.
 - **Indigo Ink** (`ink`): body text on cotton and turmeric; 2px structural rules (ledger, study list, chapter meta, contact grid); bullet dashes; focus ring on light fields.
 - **Faded Ink** (`ink-2`): secondary text on cotton: summaries, captions, methods lines, dates, notes.
 - **Cotton Rule** (`line`): 1px hairlines between rows and under the bar on cotton.
-- **Indigo Rule** (`line-indigo`): 1px hairlines on indigo (writing list, hero "now" rule, menu items, bar border).
+- **Indigo Rule** (`line-indigo`): 1px hairlines on indigo (writing list, hero portrait outline, menu items, bar border).
 
 ### Named Rules
 **The One Code Rule.** Turmeric marks only two things: the reader's next action and the figures coded from her CV. It never becomes a background tint, a tag colour or a decorative stripe; the Contact field is the single place it fills a section.
@@ -186,18 +186,19 @@ This refresh records the authorized polish. Final production build and browser c
 
 A 12-column grid (`gap 24px`) inside a fluid gutter (`clamp(20px, 5vw, 72px)`); sections are separated by `clamp(96px, 10vw, 152px)` of vertical space or by a change of field. The fixed bar is 72px (64px under 860px) and `scroll-padding-top` is bar + 16px.
 
-- **Hero:** full-viewport (`max(100svh, 720px)`) two-column field, 56fr copy / 44fr photograph. Copy is bottom-aligned; the photograph fills the right column full height, bleeding off the edge, with its caption on an indigo plate at bottom-left. The adire covers the copy column at .1 opacity desktop/.06 mobile. The prominent role is 20px bold chalk (18px mobile), followed by 15px specialties. The hero contains one documentary image.
+- **Hero:** type-led, `max(88svh, 680px)`. Full-bleed adire cloth (16×9) at .36 opacity, softened by a radial mask only behind the copy; the name in two lines at 96px, a 20px bold role line ("Public health researcher · MPH student at Keele University"), the mission lede and two actions at bottom-left, and her 260px portrait at bottom-right (96px at top-right on narrow screens). The hero contains no documentary photograph.
+- **Opener:** directly below the hero, the first photograph of the story: Sofiat speaking, cropped 16:9 to the three speakers (910px max, 4:3 on narrow screens), with its caption beside it. It clips open from a 6% inset on reveal.
 - **Research practice:** follows Writing; a concise summary and methods/interests/languages ledger omit duplicate degree and study rows from Education.
 - **Ledger / Study:** definition rows on a `3fr / 9fr` split under a 2px ink rule, 1px hairlines between rows.
 - **Fieldwork:** directly follows the hero. Featured Healthwatch identity, title and immediate report link precede its photograph, then contribution bullets, methods and the outreach clip/report. Introduction metadata is static. The other three roles share compact .85fr/1.15fr entries, 64px gap, 48px vertical padding and hairline separators, with photo left and identity/contribution right. The internship is text-only in one column. Media height is capped at 560px. Mobile supporting entries stack, use 28px gaps and 36px vertical padding.
 - **Writing:** rows on a `3fr / 7fr / 2fr` grid (kind, title, source).
 - **Contact:** four-column detail grid under a 2px ink rule.
 
-**Breakpoints:** 1100px (bar links tighten to 20px, chapter meta widens), 860px (single column everywhere; bar collapses to the menu toggle; hero identity and actions precede the photograph at 16:9 with its caption static below; body to 17px; contact grid to two columns), 520px (contact grid to one column).
+**Breakpoints:** 1100px (bar links tighten to 20px, chapter meta widens), 860px (single column everywhere; bar collapses to the menu toggle; hero copy stacks with the portrait at top-right and the opener photograph goes 4:3 with its caption below; body to 17px; contact grid to two columns), 520px (contact grid to one column).
 
 ## Elevation & Depth
 
-Flat. There is no `box-shadow` anywhere in the build. Depth is conveyed by layered fields of flat colour (indigo over cotton over turmeric), by the photograph sitting above the hero cloth (`z-index: 1`), and by rules: a 2px `ink` rule opens a structured list, 1px `line` / `line-indigo` hairlines divide its rows.
+Flat. There is no `box-shadow` anywhere in the build. Depth is conveyed by layered fields of flat colour (indigo over cotton over turmeric), and by rules: a 2px `ink` rule opens a structured list, 1px `line` / `line-indigo` hairlines divide its rows.
 
 ### Named Rules
 **The Flat Cloth Rule.** No shadows, glows, blurs or gradients-as-depth. The only gradients in the system are the hero cloth's mask and the highlighter band, both functional.
@@ -219,7 +220,7 @@ Tactile and plain-spoken: one link component whose icon always tells the truth a
 Content strings in `content.ts` wrap CV figures in square brackets, e.g. `"[12 focus groups]"`; `Coded` renders each bracketed span as `<mark class="code" data-reveal>`. The mark is a turmeric band covering the lower half-em of the phrase (`background-position 0 92%`, size `100% .5em`, clone across line breaks), text colour inherited. With motion, the band sweeps from 0% to full width over 1s when the phrase enters view. Only figures and phrases that appear in the CV are coded.
 
 ### Adire cloth (signature)
-An SVG of framed squares (`cols × rows`, each cell a 92-unit square with one motif) rotating through six motifs: olókun rings, stitched dots, ladder, river waves, crossed square with a seed, leaf spine. Motif choice is `(col*2 + row*3 + seed) % 6`. Stroke 1.25 non-scaling, squares at 55% stroke opacity, dots filled. Always `aria-hidden`, coloured `chalk-line` on indigo at role-specific opacity. Used as: hero field (9×10, .1 desktop/.06 mobile), Writing band (14×1) and footer band (16×1). No placeholder is rendered for the internship. With motion, hero strokes draw in (`stroke-dashoffset` 1 → 0 over 1.8s, staggered 14ms per cell) and dots settle.
+An SVG of framed squares (`cols × rows`, each cell a 92-unit square with one motif) rotating through six motifs: olókun rings, stitched dots, ladder, river waves, crossed square with a seed, leaf spine. Motif choice is `(col*2 + row*3 + seed) % 6`. Stroke 1.25 non-scaling, squares at 55% stroke opacity, dots filled. Always `aria-hidden`, coloured `chalk-line` on indigo at role-specific opacity. Used as: hero field (16×9, .36 desktop/.2 mobile), Writing band (14×1) and footer band (16×1). No placeholder is rendered for the internship. With motion, hero strokes draw in (`stroke-dashoffset` 1 → 0 over 1.8s, staggered 14ms per cell) and dots settle.
 
 ### Navigation
 - **Bar:** fixed, 72px, name in display 700 21px at left, four section links (Manrope 500 15px), turmeric CV download button (40px). Over cotton it is cotton/ink with a 1px `line` border; over any indigo field it switches to indigo/chalk (probe 36px from the top), with a .3s colour transition.
@@ -237,11 +238,11 @@ Every photograph is a `<figure>` with a figcaption naming the setting and, where
 
 ### Portrait
 
-`public/photos/portrait.jpg` is the user-supplied 400×400 portrait. It appears only beside “Write to me.” at 200px desktop/104px mobile, with decorative `alt=""`. The hero retains one documentary photograph.
+`public/photos/portrait.jpg` is the user-supplied 400×400 portrait. It appears in the hero at 260px desktop/96px mobile (descriptive alt text) and again beside “Write to me.” at 200px desktop/104px mobile (decorative `alt=""`). Because the source is only 400px it is never shown larger.
 
 ### Motion grammar
 
-All motion uses `--ease: cubic-bezier(.16, 1, .3, 1)` and is gated on `html.motion`, which the initial head script enables for `prefers-reduced-motion: no-preference`; RevealObserver listens for preference changes and dynamically toggles the class. Without it, everything is visible and static; under `reduce`, transitions are zeroed and smooth scrolling is off. Reveal-on-scroll uses `[data-reveal]` + `data-in` set by an IntersectionObserver (threshold .2, bottom margin -12%), which also reveals anything already scrolled past so nothing stays hidden above the reader. Grammar: hero name lines rise from below a clip (1.1s, second line +.12s); supporting hero copy settles up 12px (.9s, .45s delay); the hero photograph unmasks right-to-left (1.5s) while scaling from 1.14; chapter photographs open from a 6% inset clip (1.3s) and, where `animation-timeline: view()` is supported, drift subtly with scroll.
+All motion uses `--ease: cubic-bezier(.16, 1, .3, 1)` and is gated on `html.motion`, which the initial head script enables for `prefers-reduced-motion: no-preference`; RevealObserver listens for preference changes and dynamically toggles the class. Without it, everything is visible and static; under `reduce`, transitions are zeroed and smooth scrolling is off. Reveal-on-scroll uses `[data-reveal]` + `data-in` set by an IntersectionObserver (threshold .2, bottom margin -12%), which also reveals anything already scrolled past so nothing stays hidden above the reader. Grammar: hero name lines rise from below a clip (1.1s, second line +.12s); supporting hero copy settles up 12px (.9s, .45s delay); the hero portrait unmasks right-to-left (1.4s); chapter photographs open from a 6% inset clip (1.3s) and, where `animation-timeline: view()` is supported, drift subtly with scroll.
 
 ## Do's and Don'ts
 

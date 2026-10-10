@@ -8,21 +8,27 @@ import { chapters, contact, credentials, cvs, dissertation, education, glance, s
 
 function Hero() {
   return <section id="top" className="hero" data-field="indigo" aria-labelledby="hero-name">
-    <Adire cols={9} rows={10} className="hero-adire" />
-    <div className="hero-copy">
-      <h1 id="hero-name" className="hero-name"><span className="line"><span>Sofiat</span></span><span className="line"><span>Daud</span></span></h1>
-      <p className="hero-role">Public health researcher</p>
-      <p className="hero-specialties">Qualitative research · Health inequalities · Community engagement</p>
-      <p className="hero-line">I listen to communities in London and Nigeria, and turn what they tell me into research and culturally tailored health education.</p>
-      <div className="actions">
-        <ActionLink href="#fieldwork" variant="solid">See the fieldwork</ActionLink>
-        <ActionLink href={cvs[0].href} kind="download">Download CV</ActionLink>
+    <Adire cols={16} rows={9} className="hero-adire" />
+    <div className="hero-inner">
+      <div className="hero-copy">
+        <h1 id="hero-name" className="hero-name"><span className="line"><span>Sofiat</span></span><span className="line"><span>Daud</span></span></h1>
+        <p className="hero-role">Public health researcher <span aria-hidden="true">·</span> MPH student at Keele University</p>
+        <p className="hero-line">I listen to communities in London and Nigeria, and turn what they tell me into research and culturally tailored health education.</p>
+        <div className="actions">
+          <ActionLink href="#fieldwork" variant="solid">See the fieldwork</ActionLink>
+          <ActionLink href={cvs[0].href} kind="download">Download CV</ActionLink>
+        </div>
       </div>
-      <p className="hero-now">Now studying for a Master of Public Health at Keele University.</p>
+      <div className="hero-portrait"><Image src="/photos/portrait.jpg" alt="Portrait of Sofiat Daud" width={400} height={400} priority sizes="(max-width: 860px) 96px, 260px" /></div>
     </div>
-    <figure className="hero-photo">
-      <div className="hero-photo-frame"><Image src="/photos/speaking.jpg" alt="Sofiat, centre, speaking into a microphone at an outdoor community event with Healthwatch Greenwich" fill priority sizes="(max-width: 860px) 100vw, 44vw" /></div>
-      <figcaption>Speaking for Healthwatch Greenwich at a community event in London.</figcaption>
+  </section>;
+}
+
+function Opener() {
+  return <section className="opener" aria-label="Sofiat at work">
+    <figure className="opener-figure" data-reveal>
+      <div className="opener-frame"><Image src="/photos/speaking.jpg" alt="Sofiat, centre, speaking into a microphone beside two colleagues at an outdoor community event" fill sizes="(max-width: 860px) 100vw, 910px" /></div>
+      <figcaption>Speaking for Healthwatch Greenwich at a community event in London. Sofiat is in the centre.</figcaption>
     </figure>
   </section>;
 }
@@ -160,6 +166,7 @@ export default function Portfolio() {
     <Navigation />
     <main id="main" tabIndex={-1}>
       <Hero />
+      <Opener />
       <Fieldwork />
       <Writing />
       <Glance />
