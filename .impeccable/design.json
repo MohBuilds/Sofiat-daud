@@ -270,7 +270,7 @@
     {
       "name": "Coded Mark",
       "kind": "chip",
-      "description": "A CV figure written as [bracketed phrase] in content.ts, rendered as a turmeric highlighter band under the lower half-em.",
+      "description": "A CV figure written as [bracketed phrase] in src/content/fieldwork.ts, rendered as a turmeric highlighter band under the lower half-em.",
       "html": "<p class=\"ds-copy\">Conducted a qualitative study, running <mark class=\"ds-code\">12 focus groups</mark> and <mark class=\"ds-code\">30+ individual interviews</mark>.</p>",
       "css": ".ds-copy { color: var(--ink, #0c1330); font: 400 19px/1.6 var(--text, Manrope, system-ui, sans-serif); max-width: 62ch; } .ds-code { color: inherit; background: linear-gradient(var(--turmeric, #f0b429), var(--turmeric, #f0b429)) no-repeat 0 92% / 100% .5em; padding: 0 .06em; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-size 1s cubic-bezier(.16,1,.3,1); } .ds-copy:hover .ds-code { background-size: 100% .9em; }"
     },

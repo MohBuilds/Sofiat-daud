@@ -2,13 +2,15 @@ import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
+import { site } from "@/content/site";
 import { getSiteUrl } from "@/lib/site-url";
 
+// Manrope is self-hosted (src/fonts, OFL licence alongside); Bricolage Grotesque is fetched and self-hosted at build time.
 const manrope = localFont({
   src: [
-    { path: "../../public/fonts/manrope-regular.ttf", weight: "400", style: "normal" },
-    { path: "../../public/fonts/manrope-medium.ttf", weight: "500", style: "normal" },
-    { path: "../../public/fonts/manrope-bold.ttf", weight: "700", style: "normal" },
+    { path: "../fonts/manrope-regular.ttf", weight: "400", style: "normal" },
+    { path: "../fonts/manrope-medium.ttf", weight: "500", style: "normal" },
+    { path: "../fonts/manrope-bold.ttf", weight: "700", style: "normal" },
   ],
   variable: "--font-text",
   display: "swap",
@@ -21,54 +23,46 @@ const bricolage = Bricolage_Grotesque({
   display: "swap",
 });
 
-const contract = `<!--
-THESIS: Sofiat's work is listening, so the page is her field notebook dyed in adire indigo: evidence coded out of community voices. It refuses the card-grid portfolio and the Notion paper look.
-OWN-WORLD: adire indigo fields with chalk resist motifs in framed squares; cool washed-cotton reading pages; turmeric highlighter codes on her figures; Bricolage Grotesque display over Manrope text; flat layered colour, no shadows, square corners.
-STORY: a recruiter knows who she is and what she does in one viewport, reads four coded fieldwork chapters, then downloads a CV or writes to her.
-FIRST VIEWPORT: full-bleed adire cloth drawing in on indigo; name in two lines at 6rem; role line, one-sentence mission, turmeric "See the fieldwork" and "Download CV"; nothing else competes with the name. The first photograph, Sofiat speaking, opens the Fieldwork section.
-FORM: Field Notes, user-pinned over the roll (own list position 1); seed 6a322ac2.
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
--->`;
-
-const description = "Sofiat Daud is a public health researcher working in qualitative research, health inequalities and community engagement across London and Nigeria. Master of Public Health student at Keele University.";
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  // Vercel sets VERCEL_PROJECT_PRODUCTION_URL on every build, so social images resolve to the live domain.
+  // One origin (lib/site-url.ts) drives absolute social-image URLs, the canonical link, robots and the sitemap.
   metadataBase: siteUrl ?? new URL("http://localhost:3000"),
   ...(siteUrl ? { alternates: { canonical: siteUrl.href } } : {}),
-  title: "Sofiat Daud — Public Health Researcher",
-  description,
-  keywords: ["public health", "qualitative research", "health inequalities", "community engagement", "HPV vaccination", "thematic analysis", "Healthwatch Greenwich", "Keele University", "London", "Nigeria"],
-  authors: [{ name: "Sofiat Daud" }],
+  title: site.title,
+  description: site.description,
+  keywords: [...site.keywords],
+  authors: [{ name: site.name }],
   openGraph: {
-    title: "Sofiat Daud — Public Health Researcher",
-    description,
+    title: site.title,
+    description: site.description,
     type: "profile",
-    locale: "en_GB",
-    siteName: "Sofiat Daud",
-    images: [{ url: "/photos/speaking.jpg", width: 1096, height: 1462, alt: "Sofiat Daud speaking at a Healthwatch Greenwich community event" }],
+    locale: site.locale,
+    siteName: site.name,
+    images: [{ ...site.shareImage }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sofiat Daud — Public Health Researcher",
-    description,
-    images: ["/photos/speaking.jpg"],
+    title: site.title,
+    description: site.description,
+    images: [site.shareImage.url],
   },
 };
 
-export const viewport: Viewport = { themeColor: "#172a6e", colorScheme: "light dark" };
+export const viewport: Viewport = { themeColor: site.themeColor, colorScheme: "light dark" };
+
+/** Runs before first paint: enables motion unless the visitor prefers reduced motion, and restores a saved dark theme without a flash. */
+const earlyScript =
+  "if(matchMedia('(prefers-reduced-motion: no-preference)').matches)document.documentElement.classList.add('motion');" +
+  "try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}";
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en-GB" className={`${manrope.variable} ${bricolage.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: "if(matchMedia('(prefers-reduced-motion: no-preference)').matches)document.documentElement.classList.add('motion');try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}" }} />
+        <script dangerouslySetInnerHTML={{ __html: earlyScript }} />
       </head>
-      <body>
-        <div hidden dangerouslySetInnerHTML={{ __html: contract }} />
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

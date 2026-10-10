@@ -132,6 +132,8 @@ Motion is a reveal grammar, not decoration: the adire squares draw themselves in
 - Adire cloth as the recurring signature, drawn as SVG line work in chalk on indigo.
 - Every fact is CV-sourced; captions name who is in each photograph.
 
+**Source map.** Tokens: `src/styles/tokens.css`. Cascade: `src/app/globals.css` imports `src/styles/*.css` in order. Components: `src/components/{layout,sections,ui}/`. Copy and facts: `src/content/`. How it fits together: [docs/architecture.md](docs/architecture.md).
+
 ## Colors
 
 A two-field palette, deep adire indigo against cool washed cotton, with a single turmeric accent and indigo-tinted inks.
@@ -215,7 +217,7 @@ Tactile and plain-spoken: one link component whose icon always tells the truth a
 - **Hover motion:** the icon nudges 2px toward its destination (down-right for in-page and downloads, up-right for external links).
 
 ### Coded marks (signature)
-Content strings in `content.ts` wrap CV figures in square brackets, e.g. `"[12 focus groups]"`; `Coded` renders each bracketed span as `<mark class="code" data-reveal>`. The mark is a turmeric band covering the lower half-em of the phrase (`background-position 0 92%`, size `100% .5em`, clone across line breaks), text colour inherited. With motion, the band sweeps from 0% to full width over 1s when the phrase enters view. Only figures and phrases that appear in the CV are coded.
+Content strings in `src/content/fieldwork.ts` wrap CV figures in square brackets, e.g. `"[12 focus groups]"`; `Coded` renders each bracketed span as `<mark class="code" data-reveal>`. The mark is a turmeric band covering the lower half-em of the phrase (`background-position 0 92%`, size `100% .5em`, clone across line breaks), text colour inherited. With motion, the band sweeps from 0% to full width over 1s when the phrase enters view. Only figures and phrases that appear in the CV are coded.
 
 ### Adire cloth (signature)
 An SVG of framed squares (`cols × rows`, each cell a 92-unit square with one motif) rotating through six motifs: olókun rings, stitched dots, ladder, river waves, crossed square with a seed, leaf spine. Motif choice is `(col*2 + row*3 + seed) % 6`. Stroke 1.25 non-scaling, squares at 55% stroke opacity, dots filled. Always `aria-hidden`, coloured `chalk-line` on indigo at role-specific opacity. Used as: hero field (16×9, .36 desktop/.2 mobile), Writing band (14×1) and footer band (16×1). No placeholder is rendered for the internship. With motion, hero strokes draw in (`stroke-dashoffset` 1 → 0 over 1.8s, staggered 14ms per cell) and dots settle.
@@ -236,7 +238,7 @@ Every photograph is a `<figure>` with a figcaption naming the setting and, where
 
 ### Portrait
 
-`public/photos/portrait.jpg` is the user-supplied 400×400 portrait. It appears only beside “Write to me.” at 200px desktop/104px mobile (decorative `alt=""`). It was taken out of the hero by choice; because the source is only 400px it is never shown larger.
+`public/photos/sofiat-portrait.jpg` is Sofiat's own portrait photograph (800×800), enhanced by her with Gemini and cropped square to remove Gemini's corner mark; provenance is embedded in the file. It appears only beside “Write to me.” at 200px desktop/104px mobile, with descriptive alt text. It was kept out of the hero by choice.
 
 ### Motion grammar
 
@@ -265,7 +267,7 @@ Dark deepens only the pale reading pages and the bar over them: `cotton` becomes
 - **Don't** use shadows, rounded corners, cards or tiled grids of projects.
 - **Don't** spread turmeric beyond codes, primary actions and the Contact field.
 - **Don't** invent quotations, endorsements, statistics or qualifications; first-person words shown as hers must come from the CV, and the MPH is in progress, not completed.
-- **Don't** publish the AI-generated portrait or any generated image of Sofiat; real photographs only.
+- **Don't** publish an image of Sofiat generated from scratch; portraits must be her own photograph (an enhanced version is acceptable, with its provenance recorded).
 - **Don't** add uppercase kickers or eyebrow labels above headings.
 - **Don't** let native video controls or overlays cover the clip's own on-screen text before play.
 - **Don't** let the dark theme touch the indigo bands or the turmeric contact block, and don't follow the system setting automatically: light is the designed default.

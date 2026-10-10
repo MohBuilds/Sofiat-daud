@@ -1,100 +1,93 @@
-# Sofiat Daud - Modern Portfolio
+# Sofiat Daud · Portfolio
 
-A modern, premium portfolio website built with Next.js 14, shadcn/ui, and Tailwind CSS featuring light/dark mode support.
+The portfolio website of **Sofiat Daud**, public health researcher (qualitative research, health inequalities, community engagement; MPH student at Keele University).
 
-## ✨ Features
+Live site: **[www.sofiatdaud.online](https://www.sofiatdaud.online)**
 
-- **Modern Design**: Clean, sleek, and professional layout
-- **Light/Dark Mode**: Automatic system preference detection with manual toggle
-- **Responsive**: Fully responsive design that works on all devices
-- **Animations**: Smooth animations using Framer Motion
-- **Performance**: Built with Next.js 14 for optimal performance and SEO
-- **Accessibility**: WCAG compliant with proper semantic HTML
-- **Type Safety**: Full TypeScript support
+The design idea is a field notebook dyed in adire indigo: her fieldwork is set out as evidence, and the figures she reports in her CV are highlighted the way a transcript is coded in thematic analysis. See [DESIGN.md](DESIGN.md).
 
-## 🚀 Tech Stack
+## Stack
 
-- **Framework**: Next.js 14 (App Router)
-- **Styling**: Tailwind CSS
-- **Components**: shadcn/ui
-- **Animations**: Framer Motion
-- **Icons**: Lucide React
-- **Theme**: next-themes
-- **Language**: TypeScript
+| | |
+| --- | --- |
+| Framework | Next.js 15 (App Router), React 19, TypeScript |
+| Styling | Plain CSS with custom properties, split by concern in `src/styles/` (no CSS framework) |
+| Icons | `lucide-react` |
+| Fonts | Manrope (self-hosted, `src/fonts/`) and Bricolage Grotesque (`next/font/google`, self-hosted at build time) |
+| Hosting | Vercel |
+| Runtime | Node 24 (`.nvmrc`, `engines`) |
 
-## 🎨 Design Highlights
+The page is statically rendered. Only four small components run in the browser: the navigation, the theme toggle, the video player and the scroll-reveal observer.
 
-- **Premium Color Scheme**: Custom teal-based color palette
-- **Modern Typography**: Inter font family for clean readability
-- **Card-based Layout**: Clean card components for content organization
-- **Smooth Transitions**: Elegant hover effects and page transitions
-- **Professional Imagery**: High-quality images with modern layouts
-
-## 📱 Sections
-
-1. **Hero**: Eye-catching introduction with call-to-action buttons
-2. **About**: Personal story and impact statistics
-3. **Work**: Project showcase with detailed case studies
-4. **Research**: Academic work and dissertation highlights
-5. **Skills**: Comprehensive skill categories with visual icons
-6. **Contact**: Professional contact form and information
-7. **Footer**: Additional links and social connections
-
-## 🛠️ Getting Started
-
-### Prerequisites
-
-- Node.js 18+
-- npm or yarn
-
-### Installation
-
-1. Clone the repository:
+## Getting started
 
 ```bash
-git clone <repository-url>
-cd sofiat-portfolio-nextjs
+nvm use            # Node 24, or install it from nodejs.org
+npm ci             # install exact dependencies
+npm run dev        # http://localhost:3000
 ```
 
-2. Install dependencies:
+| Script | What it does |
+| --- | --- |
+| `npm run dev` | Development server (Turbopack) |
+| `npm run build` | Production build |
+| `npm start` | Serve the production build |
+| `npm run lint` | ESLint |
+| `npm run type-check` | TypeScript, no emit |
+| `npm run check` | Lint, type-check and build in one go (what CI runs) |
 
-```bash
-npm install
+Optional environment variables are described in [`.env.example`](.env.example).
+
+## Project structure
+
+```text
+.
+├── src/
+│   ├── app/               # Routes and metadata: layout, page, robots, sitemap, icon, globals.css
+│   ├── components/
+│   │   ├── layout/        # Navigation, theme toggle, footer
+│   │   ├── sections/      # Hero, Fieldwork, Writing, Skills, Education, Contact
+│   │   └── ui/            # ActionLink, Adire cloth, Coded marks, Clip player, reveal observer
+│   ├── content/           # All words and facts: site, fieldwork, writing, profile
+│   ├── fonts/             # Self-hosted Manrope + its licence
+│   ├── lib/               # site-url.ts: the one place the public origin is resolved
+│   └── styles/            # tokens, base, components, hero, layout, sections, responsive, dark
+├── public/                # Only what ships: cv/ (PDFs) and photos/ (web-ready images, video)
+├── assets/source/         # Original, unprocessed photos and video (not served)
+├── docs/                  # Architecture, content guide, deployment, assets, accessibility, decisions
+├── DESIGN.md              # The visual system (read by the design tooling, so it stays at the root)
+├── PRODUCT.md             # Product truth: audience, constraints, what must never be invented
+└── .github/workflows/     # CI: lint, type-check, build
 ```
 
-3. Run the development server:
+## Updating the site
 
-```bash
-npm run dev
-```
+Almost everything is a text edit in `src/content/`. See the **[content guide](docs/content-guide.md)** for how to:
 
-4. Open [http://localhost:3000](http://localhost:3000) in your browser.
+- change a figure, a role or a caption (figures in `[square brackets]` become highlighted codes)
+- add a fieldwork chapter or a photograph
+- replace a CV PDF
+- edit the dissertation summary
 
-### Build for Production
+Rule of thumb from [PRODUCT.md](PRODUCT.md): every fact must follow her CV. Nothing is invented, no quotations are made up, and the MPH is shown as in progress.
 
-```bash
-npm run build
-npm start
-```
+## Deploying
 
-## 🎯 Key Improvements Over Original
+Pushing to `main` deploys to Vercel. Setup, the domain and DNS records, the one environment variable and a post-deploy checklist are in **[docs/deployment.md](docs/deployment.md)**.
 
-- **Technology Upgrade**: Vite → Next.js for better SEO and performance
-- **Design System**: Custom components → shadcn/ui for consistency
-- **Dark Mode**: Added comprehensive light/dark theme support
-- **Animations**: Smooth micro-interactions and page transitions
-- **Typography**: Modern Inter font for better readability
-- **Performance**: Optimized images and code splitting
-- **Accessibility**: Better semantic HTML and ARIA labels
+## Documentation
 
-## 📄 License
+| | |
+| --- | --- |
+| [docs/architecture.md](docs/architecture.md) | How the code is organised and why |
+| [docs/content-guide.md](docs/content-guide.md) | How to edit content and swap files |
+| [docs/deployment.md](docs/deployment.md) | Vercel, domain, environment, release checklist |
+| [docs/assets.md](docs/assets.md) | Every shipped photo, video and PDF, where it came from, and how it was processed |
+| [docs/accessibility.md](docs/accessibility.md) | What is implemented, how it was checked, known gaps |
+| [docs/decisions.md](docs/decisions.md) | Why the site is the way it is |
+| [docs/design/direction.md](docs/design/direction.md) | The original design brief for the Field Notes direction |
+| [DESIGN.md](DESIGN.md) · [PRODUCT.md](PRODUCT.md) | Design system and product context |
 
-This project is private and proprietary to Sofiat Daud.
+## Licence and usage
 
-## 🤝 Contributing
-
-This is a personal portfolio website. For any suggestions or feedback, please contact Sofiat Daud directly.
-
----
-
-Built with ❤️ for public health advocacy
+The code is the property of the site owner. The photographs, CVs, dissertation summary and written content are © Sofiat Daud and are not licensed for reuse. Fonts are open source under the SIL Open Font License (Manrope: `src/fonts/OFL.txt`; Bricolage Grotesque via Google Fonts).

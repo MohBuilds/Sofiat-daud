@@ -13,7 +13,7 @@ Two user-supplied CVs (public/cv/): Public Health Researcher (site positioning a
 Hiring managers and research partners (delegated implementation assumption). Understand Sofiat's role, inspect relevant work and contact her easily.
 
 ## Constraints
-Do not invent endorsements, outcome statistics, availability or qualifications. Preserve email, LinkedIn, CVs, publication links, the HPV outreach clip and photographs. Never publish the AI-generated Gemini portrait. Keyboard access, mobile layouts and reduced motion are required.
+Do not invent endorsements, outcome statistics, availability or qualifications. Preserve email, LinkedIn, CVs, publication links, the HPV outreach clip and photographs. Portraits must be her own photograph; the current one is her real photo enhanced by her with Gemini and cropped square to remove Gemini's corner mark (provenance is embedded in the file). Never publish an image of her generated from scratch, and never the old `Gemini_Generated_Image_*.png`. Keyboard access, mobile layouts and reduced motion are required.
 
 ## Direction
 On October 9, 2026 the user rejected the Notion-style direction and chose "Field Notes", a cinematic documentary-editorial world: adire indigo fields, washed-cotton reading pages, turmeric highlighter codes on CV figures, Bricolage Grotesque display over self-hosted Manrope, real photographs only. DESIGN.md records the built system.

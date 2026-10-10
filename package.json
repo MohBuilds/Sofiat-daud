@@ -1,7 +1,8 @@
 {
-  "name": "sofiat-portfolio-nextjs",
-  "version": "0.1.0",
+  "name": "sofiat-portfolio",
+  "version": "1.0.0",
   "private": true,
+  "description": "Portfolio website for Sofiat Daud, public health researcher.",
   "engines": {
     "node": "24.x"
   },
@@ -9,11 +10,10 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint . --ext .ts,.tsx,.js,.jsx",
-    "lint:fix": "eslint . --ext .ts,.tsx,.js,.jsx --fix",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
     "type-check": "tsc --noEmit",
-    "analyze": "ANALYZE=true next build",
-    "preview": "next build && next start"
+    "check": "npm run lint && npm run type-check && npm run build"
   },
   "dependencies": {
     "lucide-react": "^0.544.0",

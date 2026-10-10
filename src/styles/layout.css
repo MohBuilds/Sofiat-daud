@@ -1,0 +1,6 @@
+/* ---------- Page grid: a title rail and a reading column, shared by every section ---------- */
+.split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; padding-inline: var(--gutter); }
+.col-rail { grid-column: 1 / span 4; }
+.col-main { grid-column: 5 / span 8; min-width: 0; }
+.section-title { font: 700 clamp(40px, 5vw, 68px)/1 var(--display); letter-spacing: -.035em; text-wrap: balance; }
+.section-lede { align-self: end; max-width: 30ch; color: var(--ink-2); font: 400 clamp(20px, 1.8vw, 24px)/1.4 var(--display); letter-spacing: -.01em; }
