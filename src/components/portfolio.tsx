@@ -4,7 +4,7 @@ import { Navigation } from "./portfolio/navigation";
 import { RevealObserver } from "./portfolio/reveal";
 import { Clip } from "./portfolio/clip";
 import { ActionLink, Adire, Coded } from "./portfolio/primitives";
-import { chapters, contact, credentials, cvs, dissertation, education, glance, summary, writing, type Chapter } from "./portfolio/content";
+import { chapters, contact, credentials, cvs, dissertation, education, glance, writing, type Chapter } from "./portfolio/content";
 
 function Hero() {
   return <section id="top" className="hero" data-field="indigo" aria-labelledby="hero-name">
@@ -19,26 +19,24 @@ function Hero() {
           <ActionLink href={cvs[0].href} kind="download">Download CV</ActionLink>
         </div>
       </div>
-      <div className="hero-portrait"><Image src="/photos/portrait.jpg" alt="Portrait of Sofiat Daud" width={400} height={400} priority sizes="(max-width: 860px) 96px, 260px" /></div>
     </div>
   </section>;
 }
 
 function Opener() {
-  return <section className="opener" aria-label="Sofiat at work">
+  return <div className="opener">
     <figure className="opener-figure" data-reveal>
       <div className="opener-frame"><Image src="/photos/speaking.jpg" alt="Sofiat, centre, speaking into a microphone beside two colleagues at an outdoor community event" fill sizes="(max-width: 860px) 100vw, 910px" /></div>
       <figcaption>Speaking for Healthwatch Greenwich at a community event in London. Sofiat is in the centre.</figcaption>
     </figure>
-  </section>;
+  </div>;
 }
 
 function Glance() {
-  return <section id="glance" className="glance" aria-labelledby="glance-heading">
-    <h2 id="glance-heading" className="section-title">Research practice</h2>
-    <p className="glance-summary"><Coded text={summary} /></p>
+  return <section id="skills" className="glance" aria-labelledby="skills-heading">
+    <h2 id="skills-heading" className="section-title">Skills</h2>
     <dl className="ledger">
-      {glance.filter(row => row.term !== "Studying" && row.term !== "Degree").map(row => <div key={row.term} className="ledger-row"><dt>{row.term}</dt><dd>{row.detail.map(d => <span key={d}>{d}</span>)}</dd></div>)}
+      {glance.map(row => <div key={row.term} className="ledger-row"><dt>{row.term}</dt><dd>{row.detail.map(d => <span key={d}>{d}</span>)}</dd></div>)}
     </dl>
   </section>;
 }
@@ -69,26 +67,16 @@ function Chapter({ chapter }: { chapter: Chapter }) {
   return <article className={`chapter chapter-${chapter.id}`} aria-labelledby={`${chapter.id}-line`}>
     <div className="chapter-body chapter-introduction">
       <ChapterIdentity chapter={chapter} />
-      <div className="chapter-text"><h3 id={`${chapter.id}-line`}>{chapter.line}</h3><ActionLink href={writing[0].href} kind="external" variant="text">Read the research report</ActionLink></div>
+      <div className="chapter-text"><h3 id={`${chapter.id}-line`}>{chapter.line}</h3><ActionLink href={writing[0].href} kind="external" variant="text">Read the Healthwatch report</ActionLink></div>
     </div>
     <ChapterMedia chapter={chapter} />
     <div className="chapter-body">
-      <div className="chapter-text">
-        <h4>My contribution</h4>
+      <div className="chapter-text chapter-with-clip">
         <ChapterPoints chapter={chapter} />
-        <p className="chapter-methods">{chapter.methods.join(" · ")}</p>
-        {chapter.id === "healthwatch" && <div className="chapter-extra">
-          <figure className="clip">
-            <Clip src="/photos/hpv-outreach.mp4" poster="/photos/hpv-outreach-poster.jpg" label="HPV street-outreach clip" describedBy="clip-note" />
-            <figcaption id="clip-note">“Who can get HPV?” A six-second street-outreach clip shared on Healthwatch Greenwich’s Instagram. The on-screen text carries the message; the spoken audio is not captioned.</figcaption>
-          </figure>
-          <div className="clip-report">
-            <p className="clip-report-kind">{writing[0].kind} · {writing[0].source} · {writing[0].date}</p>
-            <p className="clip-report-title">{writing[0].title}</p>
-            <p>The published findings from this study, with young people’s own ideas for closing the gap in HPV vaccination.</p>
-            <ActionLink href={writing[0].href} kind="external" variant="text">Read the report</ActionLink>
-          </div>
-        </div>}
+        <figure className="clip">
+          <Clip src="/photos/hpv-outreach.mp4" poster="/photos/hpv-outreach-poster.jpg" label="HPV street-outreach clip" describedBy="clip-note" />
+          <figcaption id="clip-note">Street outreach, from Healthwatch Greenwich’s Instagram. The on-screen text carries the message; the spoken audio isn’t captioned.</figcaption>
+        </figure>
       </div>
     </div>
   </article>;
@@ -98,10 +86,10 @@ function Fieldwork() {
   return <section id="fieldwork" className="fieldwork" aria-labelledby="fieldwork-heading">
     <div className="fieldwork-head">
       <h2 id="fieldwork-heading" className="section-title">Fieldwork</h2>
-      <p>Community research, health education and support across London and Nigeria.</p>
+      <p>Community research, health education and support across London and Nigeria. Figures are as reported in my CV.</p>
     </div>
+    <Opener />
     {chapters.map(c => <Chapter key={c.id} chapter={c} />)}
-    <p className="fieldwork-source">Project figures are reported in my CV.</p>
   </section>;
 }
 
@@ -166,7 +154,6 @@ export default function Portfolio() {
     <Navigation />
     <main id="main" tabIndex={-1}>
       <Hero />
-      <Opener />
       <Fieldwork />
       <Writing />
       <Glance />

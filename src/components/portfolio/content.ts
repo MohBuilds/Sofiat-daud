@@ -13,13 +13,7 @@ export const cvs = [
   { label: "Community engagement CV", href: "/cv/sofiat-daud-cv-community-engagement.pdf" },
 ];
 
-export const summary =
-  "Public health researcher with a BSc in Public Health and a Master of Public Health under way at Keele University. Over two years of hands-on qualitative research, including [12 focus groups], [30+ in-depth interviews] and thematic analysis of community data on HPV vaccination barriers. I work with diverse and underserved communities, and turn what I hear into [culturally tailored health education].";
-
 export const glance: { term: string; detail: string[] }[] = [
-  { term: "Focus", detail: ["Qualitative research", "Health inequalities", "Community engagement"] },
-  { term: "Studying", detail: ["Master of Public Health (MPH)", "Keele University, from September 2026"] },
-  { term: "Degree", detail: ["BSc (Hons) Public Health, Upper Second-Class (2:1)", "University of Greenwich, 2025"] },
   { term: "Methods", detail: ["Focus group facilitation", "Interviewing", "Thematic analysis", "Survey development", "Epidemiology"] },
   { term: "Tools", detail: ["SPSS", "Microsoft Excel (Advanced)", "PowerPoint", "Word"] },
   { term: "Languages", detail: ["English (fluent)", "Yoruba (native)"] },
@@ -33,7 +27,6 @@ export type Chapter = {
   place: string;
   line: string;
   points: string[];
-  methods: string[];
   photo?: { src: string; alt: string; caption: string; width: number; height: number; position?: string };
 };
 
@@ -50,8 +43,6 @@ export const chapters: Chapter[] = [
       "Analysed focus group and interview data using [thematic analysis] to inform public health strategy and intervention design.",
       "Developed [500+ culturally tailored health education materials] across 3 campaigns; HPV vaccine inquiries [rose 25%] over the campaign period.",
     ],
-    methods: ["Focus groups", "Interviews", "Thematic analysis"],
-    photo: { src: "/photos/healthwatch-team.jpg", alt: "The Healthwatch Greenwich team at an outdoor community event, Sofiat fifth from left in a brown hijab", caption: "With the Healthwatch Greenwich team. Sofiat is fifth from the left.", width: 1170, height: 857, position: "50% 60%" },
   },
   {
     id: "nphcda",
@@ -59,13 +50,12 @@ export const chapters: Chapter[] = [
     organisation: "National Primary Health Care Development Agency (NPHCDA)",
     period: "July – October 2024",
     place: "Nigeria",
-    line: "Keeping the immunisation record for 10,000+ children.",
+    line: "Immunisation data for 10,000+ children.",
     points: [
       "Maintained and analysed data from an immunisation tracking system covering [10,000+ children], within a programme that saw a 5% rise in regional vaccination rates.",
       "Prepared data analysis and reports for [3 national rural health campaigns] on preventive care and disease surveillance.",
       "Contributed to health promotion materials for community outreach in underserved areas.",
     ],
-    methods: ["Immunisation data", "Reporting", "Disease surveillance"],
   },
   {
     id: "wand",
@@ -73,13 +63,12 @@ export const chapters: Chapter[] = [
     organisation: "WAND UK (Women’s Association for Networking and Development)",
     period: "May 2025 – present",
     place: "London",
-    line: "A weekly space for young women to be safe and be heard.",
+    line: "Weekly safeguarding and wellbeing workshops for young women.",
     points: [
       "Designed and delivered weekly safeguarding and wellbeing workshops for groups of [25+ young women], with a [15% improvement in safety outcomes].",
       "Managed a monthly caseload of [10+ vulnerable young people], referring them to mental health and social care services.",
       "Built youth engagement strategies aligned with safeguarding protocols.",
     ],
-    methods: ["Safeguarding", "Case management", "Youth engagement"],
     photo: { src: "/photos/workshop-flipchart.jpg", alt: "Young women writing ideas on a large sheet of paper during a workshop", caption: "Workshop session: writing up the group’s ideas.", width: 1170, height: 760, position: "50% 45%" },
   },
   {
@@ -88,13 +77,12 @@ export const chapters: Chapter[] = [
     organisation: "Young Mums Support Network",
     period: "October 2024 – April 2025",
     place: "London",
-    line: "Health information that young mothers can actually use.",
+    line: "Maternal and child health content for young mothers.",
     points: [
       "Created evidence-based maternal and child health content reaching [2,000+ people] on social media.",
       "Ran fortnightly workshops for [40+ young mothers] on pregnancy, postnatal care and early childhood development.",
       "Worked with a multidisciplinary team to identify service gaps and improve accessibility for vulnerable groups.",
     ],
-    methods: ["Health promotion", "Maternal health", "Workshop facilitation"],
     photo: { src: "/photos/workshop-table.jpg", alt: "Four people around a table writing notes during a community discussion", caption: "Community discussion around the table.", width: 1170, height: 478, position: "50% 50%" },
   },
 ];
@@ -121,7 +109,7 @@ export const education = [
     award: "BSc (Hons) Public Health, Upper Second-Class (2:1)",
     place: "University of Greenwich",
     period: "2025",
-    note: "Dissertation on education and attitudes towards HPV vaccination among Nigerian youth.",
+    note: "",
   },
   {
     award: "International Foundation in Health & Social Care",
