@@ -20,7 +20,7 @@ Only the Learning Support Assistant role and the MPH are current; never write "p
 
 Phone +44 7462 264362. Quantitative figures are CV-reported and quoted with the CV's own wording; bullets that no longer appear on the current CVs are removed from the site. Any first-person statement shown as her words must come from the CV text.
 
-**Not on the CVs, so unverified:** the publication and video links in "Writing & research" (supplied in the repository; their dates come from the Healthwatch URLs), and which organisation the two workshop photographs belong to.
+**Not on the CVs, so unverified:** the publication and video links in "Writing & research" (supplied in the repository; their dates come from the Healthwatch URLs). Both workshop photographs are confirmed as WAND UK workshops.
 
 ## Audience and success
 Hiring managers and research partners (delegated implementation assumption). Understand Sofiat's role, inspect relevant work and contact her easily.

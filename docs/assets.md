@@ -6,9 +6,9 @@ Everything shipped to visitors lives in `public/`. Originals live in `assets/sou
 
 | File | Size | Origin | Processing | Used for |
 | --- | --- | --- | --- | --- |
-| `public/photos/speaking.jpg` | 1096×1462 | `assets/source/speaking-event-original.jpg`: Sofiat speaking at a Healthwatch Greenwich community event | Cropped `crop=1096:1462:37:0` to remove baked-in black letterbox bars | Fieldwork lead photograph; social share image |
-| `public/photos/workshop-flipchart.jpg` | 1170×760 | `assets/source/workshop-flipchart-original.jpg` | Unaltered copy | WAND UK chapter |
-| `public/photos/workshop-table.jpg` | 1170×478 | `assets/source/workshop-table-original.jpg` (1170×611) | Cropped `crop=1170:478:0:0` to remove an Instagram profile icon | Young Mums Support Network chapter |
+| `public/photos/speaking.jpg` | 1096×1462 | `assets/source/speaking-event-original.jpg`: Sofiat speaking at a Healthwatch Greenwich community event | Cropped `crop=1096:1462:37:0` to remove baked-in black letterbox bars | Fieldwork lead photograph |
+| `public/photos/workshop-flipchart.jpg` | 1170×760 | `assets/source/workshop-flipchart-original.jpg` | Unaltered copy | WAND UK chapter (first photograph) |
+| `public/photos/workshop-table.jpg` | 1170×478 | `assets/source/workshop-table-original.jpg` (1170×611) | Cropped `crop=1170:478:0:0` to remove an Instagram profile icon | WAND UK chapter (second photograph) |
 | `public/photos/hpv-outreach.mp4` | 342×584, 6.4 s, ~480 KB | `assets/source/hpv-outreach-reel-original.mp4`: a screen recording of an Instagram reel from Healthwatch Greenwich | Cropped `crop=342:584:0:90` to remove the app interface; H.264 CRF 22, AAC 96 kbit/s, `faststart` | Healthwatch chapter clip |
 | `public/photos/hpv-outreach-poster.jpg` | 342×584 | Frame at 1.5 s of the clip above | `-ss 1.5 -frames:v 1` | Clip poster (shown before play) |
 | `public/photos/sofiat-portrait.jpg` | 800×800 | `assets/source/portrait-gemini-enhanced-original.jpg`: Sofiat's own portrait, enhanced by her with Gemini | Cropped square `crop=1170:1170:0:10,scale=800:800` so Gemini's corner mark is not shown | Contact section |

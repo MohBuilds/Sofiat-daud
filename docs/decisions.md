@@ -74,9 +74,12 @@ It used to be embedded as an HTML comment in every response. It now lives in [de
 **`DESIGN.md` and `PRODUCT.md` stay at the repository root.**
 The design tooling reads them from there; moving them into `docs/` would break it. They are linked from the README and the docs index.
 
+**Both workshop photographs belong to WAND UK.**
+Confirmed by Sofiat. They sit under the WAND chapter (a chapter can show any number of photographs), and the Young Mums chapter is text-only. Captions name WAND.
+
 ## Open questions
 
 - Add captions and a transcript to the outreach clip (see [accessibility.md](accessibility.md)).
 - Decide whether to host a redacted dissertation PDF.
 - Replace the CV PDFs when the CV changes; keep the file names (see [content-guide.md](content-guide.md)).
-- Set `NEXT_PUBLIC_SITE_URL` in Vercel (see [deployment.md](deployment.md)).
+- Optional: publish the Health Equity & Involvement CV as a third entry in the CV menu (one line in `src/content/site.ts`).

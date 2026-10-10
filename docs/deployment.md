@@ -20,7 +20,7 @@ There is no `vercel.json`: headers and redirects live in `next.config.ts`.
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | `https://www.sofiatdaud.online` | Vercel → Settings → Environment Variables → **Production** |
 
-It is optional (Vercel's `VERCEL_PROJECT_PRODUCTION_URL` is a fallback) but recommended: it makes the canonical link, the absolute social-card image URLs, `robots.txt` and `sitemap.xml` use the real domain. See [`.env.example`](../.env.example) and `src/lib/site-url.ts`.
+It is already set for Production. It is optional (Vercel's `VERCEL_PROJECT_PRODUCTION_URL` is a fallback) but recommended: it makes the canonical link, the absolute social-card image URLs, `robots.txt` and `sitemap.xml` use the real domain. See [`.env.example`](../.env.example) and `src/lib/site-url.ts`.
 
 ## Domain and DNS
 

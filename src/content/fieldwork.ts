@@ -23,7 +23,8 @@ export type Chapter = {
   /** One plain, CV-true line under the role. */
   line: string;
   points: string[];
-  photo?: ChapterPhoto;
+  /** Zero or more photographs, shown under the bullets. */
+  photos?: ChapterPhoto[];
 };
 
 export const chapters: Chapter[] = [
@@ -70,14 +71,24 @@ export const chapters: Chapter[] = [
       "Managed a monthly caseload of [10+ vulnerable young people], referring them to mental health and social care services.",
       "Built youth engagement strategies aligned with safeguarding protocols.",
     ],
-    photo: {
-      src: "/photos/workshop-flipchart.jpg",
-      alt: "Young women writing ideas on a large sheet of paper during a workshop",
-      caption: "Workshop session: writing up the group’s ideas.",
-      width: 1170,
-      height: 760,
-      position: "50% 45%",
-    },
+    photos: [
+      {
+        src: "/photos/workshop-flipchart.jpg",
+        alt: "Young women writing ideas on a large sheet of paper during a workshop",
+        caption: "A WAND UK workshop: writing up the group’s ideas.",
+        width: 1170,
+        height: 760,
+        position: "50% 45%",
+      },
+      {
+        src: "/photos/workshop-table.jpg",
+        alt: "Four people around a table writing notes during a community discussion",
+        caption: "A WAND UK workshop: discussion around the table.",
+        width: 1170,
+        height: 478,
+        position: "50% 50%",
+      },
+    ],
   },
   {
     id: "young-mums",
@@ -92,14 +103,6 @@ export const chapters: Chapter[] = [
       "Created evidence-based maternal and child health content reaching [2,000+ people] on social media.",
       "Ran fortnightly workshops for [40+ young mothers] on pregnancy, postnatal care and early childhood development.",
     ],
-    photo: {
-      src: "/photos/workshop-table.jpg",
-      alt: "Four people around a table writing notes during a community discussion",
-      caption: "Community discussion around the table.",
-      width: 1170,
-      height: 478,
-      position: "50% 50%",
-    },
   },
   {
     id: "lewisham",

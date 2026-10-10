@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { chapters, type Chapter } from "@/content/fieldwork";
+import { chapters, type Chapter, type ChapterPhoto } from "@/content/fieldwork";
 import { Clip } from "@/components/ui/clip";
 import { Coded } from "@/components/ui/coded";
 import { formatPeriod } from "@/lib/dates";
@@ -15,8 +15,11 @@ function Opener() {
 }
 
 function ChapterMedia({ chapter }: { chapter: Chapter }) {
-  if (!chapter.photo) return null;
-  const { src, alt, caption, width, height, position } = chapter.photo;
+  return <>{chapter.photos?.map(photo => <ChapterPhotoFigure key={photo.src} photo={photo} />)}</>;
+}
+
+function ChapterPhotoFigure({ photo }: { photo: ChapterPhoto }) {
+  const { src, alt, caption, width, height, position } = photo;
   return <figure className="chapter-photo" data-reveal>
     <div className="chapter-photo-frame" style={{ aspectRatio: `${width} / ${height}` }}><Image src={src} alt={alt} fill sizes="(max-width: 860px) 100vw, 856px" style={{ objectPosition: position }} /></div>
     <figcaption>{caption}</figcaption>

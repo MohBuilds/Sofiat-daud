@@ -41,13 +41,13 @@ Add an object to `chapters` in `src/content/fieldwork.ts`:
   place: "London",
   line: "One plain, CV-true line under the title.",
   points: ["Three bullets, from the CV. Wrap [figures] in brackets."],
-  photo: {                           // optional
+  photos: [{                         // optional; add more objects for more photos
     src: "/photos/your-file.jpg",
     alt: "What is in the photo, concretely",
     caption: "Where it was taken. Say where Sofiat is in group shots.",
     width: 1170, height: 760,        // the real pixel size: sets the aspect ratio
     position: "50% 45%",             // optional focal point for cropping
-  },
+  }],
 }
 ```
 
