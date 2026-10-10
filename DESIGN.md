@@ -1,204 +1,267 @@
 ---
-name: Sofiat Daud Portfolio
-description: Community-centred public health research on warm paper.
+name: Sofiat Daud — Field Notes
+description: A public health researcher's field notebook dyed in adire indigo; evidence coded out of community voices.
 colors:
-  notion-blue: "#0075de"
-  paper-warmth: "#f6f5f4"
-  pure-white: "#ffffff"
-  ink-black: "#000000"
-  charcoal: "#111111"
-  graphite: "#615d59"
-  sky-tint: "#e6f3fe"
-  marigold: "#ffb110"
-  midnight-ink: "#02093a"
-  line: "rgb(0 0 0 / 10%)"
-  line-strong: "rgb(0 0 0 / 18%)"
+  indigo: "#172a6e"
+  chalk-line: "#dfe6f7"
+  chalk: "#eef1f8"
+  chalk-2: "#b8c2e2"
+  cotton: "#f3f5fa"
+  ink: "#0c1330"
+  ink-2: "#48526f"
+  turmeric: "#f0b429"
+  line: "rgb(12 19 48 / 14%)"
+  line-indigo: "rgb(238 241 248 / 20%)"
 typography:
   display:
-    fontFamily: "Manrope, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(48px, 4.5vw, 68px)"
-    fontWeight: 700
-    lineHeight: 1.12
-    letterSpacing: "-.04em"
+    fontFamily: "Bricolage Grotesque, Arial Narrow, sans-serif"
+    fontSize: "96px"
+    fontWeight: 800
+    lineHeight: 0.92
+    letterSpacing: "-0.035em"
+    fontVariation: "\"wdth\" 100, \"opsz\" 96"
   headline:
-    fontFamily: "Manrope, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(36px, 3.5vw, 48px)"
+    fontFamily: "Bricolage Grotesque, Arial Narrow, sans-serif"
+    fontSize: "clamp(40px, 5vw, 68px)"
     fontWeight: 700
-    lineHeight: 1.15
-    letterSpacing: "-.035em"
+    lineHeight: 1
+    letterSpacing: "-0.035em"
+  statement:
+    fontFamily: "Bricolage Grotesque, Arial Narrow, sans-serif"
+    fontSize: "clamp(34px, 4.6vw, 66px)"
+    fontWeight: 600
+    lineHeight: 1.06
+    letterSpacing: "-0.035em"
   title:
-    fontFamily: "Manrope, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "28px"
-    fontWeight: 700
-    lineHeight: 1.25
-    letterSpacing: "-.03em"
+    fontFamily: "Bricolage Grotesque, Arial Narrow, sans-serif"
+    fontSize: "clamp(30px, 3.4vw, 50px)"
+    fontWeight: 600
+    lineHeight: 1.06
+    letterSpacing: "-0.03em"
+  title-sm:
+    fontFamily: "Bricolage Grotesque, Arial Narrow, sans-serif"
+    fontSize: "clamp(24px, 2.4vw, 34px)"
+    fontWeight: 600
+    lineHeight: 1.12
+    letterSpacing: "-0.025em"
+  lede:
+    fontFamily: "Bricolage Grotesque, Arial Narrow, sans-serif"
+    fontSize: "clamp(22px, 1.9vw, 28px)"
+    fontWeight: 400
+    lineHeight: 1.3
+    letterSpacing: "-0.01em"
   body:
     fontFamily: "Manrope, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "16px"
+    fontSize: "18px"
     fontWeight: 400
     lineHeight: 1.6
   label:
     fontFamily: "Manrope, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "14px"
+    fontSize: "15px"
     fontWeight: 700
+    lineHeight: 1.2
   caption:
     fontFamily: "Manrope, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "12px"
+    fontSize: "14px"
     fontWeight: 400
-  editorial:
-    fontFamily: "Georgia, Times New Roman, serif"
-    fontSize: "28px"
-    fontWeight: 400
-    lineHeight: 1.4
-    letterSpacing: "-.02em"
+    lineHeight: 1.45
 rounded:
-  cards: "12px"
-  buttons: "8px"
-  pills: "9999px"
+  none: "0px"
 spacing:
-  4: "4px"
-  8: "8px"
-  12: "12px"
-  16: "16px"
-  20: "20px"
-  24: "24px"
-  28: "28px"
-  32: "32px"
-  36: "36px"
-  40: "40px"
-  48: "48px"
-  56: "56px"
-  64: "64px"
-  76: "76px"
-  88: "88px"
-  96: "96px"
-  100: "100px"
+  gutter: "clamp(20px, 5vw, 72px)"
+  section: "clamp(96px, 10vw, 152px)"
+  column-gap: "24px"
+  bar: "72px"
+  bar-compact: "64px"
 components:
-  button-primary:
-    backgroundColor: "{colors.notion-blue}"
-    textColor: "{colors.pure-white}"
-    rounded: "{rounded.buttons}"
-    padding: "13px 20px"
+  action-solid:
+    backgroundColor: "{colors.turmeric}"
+    textColor: "{colors.ink}"
     typography: "{typography.label}"
-  button-primary-hover:
-    backgroundColor: "{colors.midnight-ink}"
-  button-secondary:
-    backgroundColor: "{colors.sky-tint}"
-    textColor: "{colors.midnight-ink}"
-    rounded: "{rounded.buttons}"
-    padding: "13px 20px"
-  project-card:
-    backgroundColor: "{colors.pure-white}"
-    textColor: "{colors.charcoal}"
-    rounded: "{rounded.cards}"
-    padding: "32px"
-  tag-neutral:
-    backgroundColor: "{colors.paper-warmth}"
-    textColor: "{colors.graphite}"
-    rounded: "{rounded.pills}"
-    padding: "4px 10px"
-  tag-blue:
-    backgroundColor: "{colors.sky-tint}"
-    textColor: "{colors.midnight-ink}"
-    rounded: "{rounded.pills}"
-    padding: "4px 10px"
+    rounded: "{rounded.none}"
+    padding: "0 22px"
+    height: "48px"
+  action-solid-hover:
+    backgroundColor: "{colors.chalk}"
+    textColor: "{colors.ink}"
+  action-line:
+    textColor: "{colors.chalk}"
+    typography: "{typography.label}"
+    rounded: "{rounded.none}"
+    padding: "0 22px"
+    height: "48px"
+  action-line-hover:
+    backgroundColor: "{colors.chalk}"
+    textColor: "{colors.indigo}"
+  bar-cv:
+    backgroundColor: "{colors.turmeric}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    padding: "0 16px"
+    height: "40px"
+  bar-cv-hover:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.chalk}"
+  clip-play:
+    backgroundColor: "{colors.turmeric}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    padding: "0 16px"
+    height: "44px"
+  bar-on-indigo:
+    backgroundColor: "{colors.indigo}"
+    textColor: "{colors.chalk}"
+    height: "{spacing.bar}"
+  bar-on-cotton:
+    backgroundColor: "{colors.cotton}"
+    textColor: "{colors.ink}"
+    height: "{spacing.bar}"
 ---
 
-# Design System: Sofiat Daud Portfolio
+# Design System: Sofiat Daud — Field Notes
 
 ## Overview
 
-**Creative North Star: “The Community Notebook”**
+**Creative North Star: "The Field Notebook, Dyed in Indigo"**
 
-The accepted Notion-inspired direction uses warm paper, clear ink typography, documentary photography and useful evidence. It feels approachable, orderly and editorial: quiet surfaces let Sofiat’s contribution and community voices lead. This replaces the previous forest-green direction under the user’s explicit replacement request of October 9, 2026.
+Sofiat's work is listening, so the page is her field notebook: adire eleko indigo fields carrying chalk resist motifs in framed squares, alternating with cool washed-cotton reading pages where her fieldwork is set out as evidence. The figures she reports in her CV are coded the way a transcript is coded in thematic analysis: a turmeric highlighter band laid under the phrase. The world refuses the card-grid portfolio and the Notion paper look; there are no cards, no tiles, no shadows and no rounded corners anywhere in the build.
 
-**Key Characteristics:** warm canvas; white hairline cards; blue actions; restrained amber highlights; midnight research panel; shared components; purposeful Framer Motion interactions.
+Density is editorial and generous. Fields are full-bleed bands of flat colour (indigo, cotton, turmeric) that the reader moves through in sequence: indigo hero, cotton voice and ledger, cotton fieldwork chapters, indigo writing, cotton education, turmeric contact, indigo footer. Real photographs only, always captioned; where a chapter has no photograph, the cloth stands in for it rather than a stock or generated image.
 
-Implementation sources are `src/app/globals.css`, `src/app/layout.tsx`, `src/components/portfolio.tsx` and `src/components/portfolio/`. Product facts remain governed by `PRODUCT.md` and source content. Independent finish review disposition: ship, with no blocking corrections. Accepted production screenshots: `.impeccable/review/desktop.png`, `mobile.png`, `desktop-hero.png` and `mobile-hero.png`.
+Motion is a reveal grammar, not decoration: the adire squares draw themselves in, the name rises line by line, photographs unmask, highlighter codes sweep under their phrases as they enter view. All of it is gated on `html.motion` (set only when the reader has no reduced-motion preference), and content is fully visible without it.
+
+**Key Characteristics:**
+- Flat layered colour fields; depth comes from field changes and 1–2px rules, never shadow.
+- Square corners on every surface, button and frame.
+- Bricolage Grotesque display (tight, heavy, negative tracking) over self-hosted Manrope text.
+- Turmeric is the one accent: highlighter codes, the primary action, the CV button, the contact field.
+- Adire cloth as the recurring signature, drawn as SVG line work in chalk on indigo.
+- Every fact is CV-sourced; captions name who is in each photograph.
 
 ## Colors
 
-The palette pairs warm neutral reading surfaces with blue navigation and a small number of confident tonal panels.
+A two-field palette, deep adire indigo against cool washed cotton, with a single turmeric accent and indigo-tinted inks.
 
 ### Primary
-- **Notion Blue**: primary actions, link hover, progress line and standard keyboard focus.
-- **Sky Tint**: secondary actions, active navigation, featured photo caption and blue tags.
+- **Adire Indigo** (`indigo`): the dyed field. Hero, the photo-less chapter cloth, the Writing section, the footer, the open mobile menu, the bar while it sits over any `[data-field="indigo"]` region, video backgrounds and the hero figcaption plate. Also the browser `theme-color`.
 
 ### Secondary
-- **Marigold**: contact panel, hero phrase highlight and text selection. It is not a general card background.
-- **Midnight Ink**: research panel, secondary-action ink and primary-action hover. Focus becomes marigold inside the midnight panel.
+- **Turmeric** (`turmeric`): the code colour. The highlighter band under coded phrases (`mark.code`), the solid primary action, the bar's CV button, the clip play button, the skip link, text selection, the active/hover underline in the bar, the mobile menu's CV link, and the whole Contact field. Also the focus-ring colour on indigo.
 
 ### Neutral
-- **Paper Warmth**: page, sticky header and neutral tags.
-- **Pure White**: document, project and publication cards; reversed action text.
-- **Charcoal**: primary text and monogram. **Graphite**: supporting copy and metadata.
-- **Ink Black**: selection text and the basis of translucent dividers. Hairlines use `line`; stronger separation uses `line-strong`.
+- **Washed Cotton** (`cotton`): the reading page; `body` background and the bar over light fields.
+- **Chalk** (`chalk`): primary text on indigo; hover fill for actions on indigo.
+- **Chalk Line** (`chalk-line`): the stroke colour of every rendered adire motif (hero, chapter cloth, writing band, footer band), always set at reduced opacity (.28–.34).
+- **Faded Chalk** (`chalk-2`): secondary text on indigo: role line, "now" line, figcaptions on indigo, writing kind/source, footer text.
+- **Indigo Ink** (`ink`): body text on cotton and turmeric; 2px structural rules (ledger, study list, chapter meta, contact grid); bullet dashes; focus ring on light fields.
+- **Faded Ink** (`ink-2`): secondary text on cotton: summaries, captions, methods lines, dates, notes.
+- **Cotton Rule** (`line`): 1px hairlines between rows and under the bar on cotton.
+- **Indigo Rule** (`line-indigo`): 1px hairlines on indigo (writing list, hero "now" rule, menu items, bar border).
 
-The supplied palette also exists in CSS as available reference colors, without active rendered roles: stone `#757575`, slate `#696969`, coral `#f64932`, saffron `#e89d01`, vermillion `#e32d14`, mocha `#b18164`, signal-blue `#097fe8`, sky-wash `#62aef0`. These are not additional active semantic colors and are deliberately absent from normative frontmatter.
+### Named Rules
+**The One Code Rule.** Turmeric marks only two things: the reader's next action and the figures coded from her CV. It never becomes a background tint, a tag colour or a decorative stripe; the Contact field is the single place it fills a section.
+
+**The Field Follows The Field Rule.** Any chrome over a surface takes that surface's colours. Mark every indigo region `data-field="indigo"` so the bar switches to indigo/chalk over it and focus rings turn turmeric inside it.
 
 ## Typography
 
-**Display and Body Font:** existing self-hosted Manrope, supplied locally at 400, 500 and 700 through `next/font/local`, with system sans fallbacks. **Editorial Font:** Georgia with Times New Roman and serif fallbacks. No proprietary NotionInter or Lyon Text assets were supplied. CSS names `--font-notioninter` and `--font-lyon-text` are reference aliases for these substitutes, not evidence those proprietary fonts are installed.
+**Display Font:** Bricolage Grotesque (Google, `opsz` and `wdth` axes; fallback Arial Narrow, sans-serif), exposed as `--font-display`.
+**Body Font:** Manrope, self-hosted at 400/500/700 (fallback ui-sans-serif, system-ui), exposed as `--font-text`.
 
-Manrope provides direct, readable UI typography; Georgia appears in the personal editorial quotation. Body copy remains 16px; metadata never falls below 12px.
+**Character:** A heavy, slightly quirky grotesque set tight for names, statements and headings, over a calm, open humanist sans for the evidence. The display face carries voice; Manrope carries fact.
 
 ### Hierarchy
-- **Display:** frontmatter hero ramp; 52px at widths ≤1050px, `clamp(40px, 10.5vw, 62px)` at ≤760px, 72px at ≥1440px. Highlighted phrase intentionally uses `.84em` of the hero size.
-- **Headline:** frontmatter section ramp; mobile sections 36px. Contact heading uses `clamp(36px, 3.8vw, 52px)`, 36px on mobile.
-- **Titles:** standard project 28px; featured project `clamp(30px, 2.8vw, 40px)`, mobile 28px. Publications 24px/1.35, mobile 22px; education heading 28px/1.3; dissertation 20px/1.5 at weight 500.
-- **Evidence:** 24px/1.3 bold tabular numbers, mobile 22px.
-- **Body:** 16px/1.6 by default. Hero introduction 18px/1.65 with 490px maximum width, changing to 16px at ≤1050px. Supporting section descriptions remain 16px.
-- **Labels:** 14px for actions, navigation, project roles, contributions, disclosure copy and education details; weights 400, 500 or 700 according to role.
-- **Metadata:** 12px for captions, tags, dates, location, evidence labels, access disclosure and footer; tags use 1.5 line height. Mobile header action is 12px; mobile wordmark 14px; monogram is 20px desktop/18px mobile.
-- **Editorial quotation:** 28px/1.4, mobile 26px.
+- **Display** (800, 96px / .92, -.035em, `opsz` 96): the hero name in two lines, and "Write to me." in Contact. Narrow screens: hero `clamp(52px, 15vw, 72px)`, contact `clamp(56px, 17vw, 96px)`. The chapter-cloth place line uses the same face and weight at `clamp(48px, 7vw, 96px)`.
+- **Headline** (700, clamp(40px, 5vw, 68px) / 1, -.035em): every section title (At a glance, Fieldwork, Writing & research, Education).
+- **Statement** (600, clamp(34px, 4.6vw, 66px) / 1.06, -.035em, balanced): the Voice quote. The contact email uses a sibling setting (600, clamp(26px, 5vw, 76px) / 1.05, -.03em).
+- **Title** (600, clamp(30px, 3.4vw, 50px) / 1.06, -.03em, balanced): chapter lines.
+- **Title Small** (600, clamp(24px, 2.4vw, 34px) / 1.12, -.025em): education awards and the clip report title (capped at 32px). Writing-list titles sit at 500, clamp(24px, 2.5vw, 36px) / 1.15.
+- **Lede** (400 display, clamp(22px, 1.9vw, 28px) / 1.3, max 30ch): the hero mission line; 19px on narrow screens.
+- **Body** (400, 18px / 1.6; 17px under 860px): reading copy. Chapter bullets 19px (17px narrow), max 62ch; voice summary 20px, max 60ch; contact lede 20px, max 46ch.
+- **Label** (700 or 500, 15–16px): action text (700 16px), bar links (500 15px), CV button, contact labels, ledger terms (700 16px), metadata lines (15px).
+- **Caption** (400, 14px / 1.45–1.5, `ink-2` or `chalk-2`): figcaptions under every photograph and the clip.
 
-The entire intentionally rendered size set is 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 36, 40, 48, 52, 62, 68 and 72px, plus the fluid ramps and `.84em` above. This is an intentional role-based scale, not a remnant of the old design. Reference-only CSS theme sizes 54px and 96px are available but currently unused; the theme’s 4px radius is likewise not an active portfolio shape.
+### Named Rules
+**The Sentence Case Rule.** No uppercase labels, no letter-spaced small caps, no kickers above headings. Hierarchy comes from the display/text split and from size, never from tracking or case.
+
+**The Tabular Dates Rule.** Dates in chapter meta and the study list use `font-variant-numeric: tabular-nums`.
 
 ## Layout
 
-Content is centred at a 1280px maximum with 48px side gutters, 32px at ≤1050px and 20px at ≤760px. Section rhythm is 96px desktop and 64px mobile. Sticky header height is 88px desktop/76px mobile; anchor scroll offsets are 110px/96px.
+A 12-column grid (`gap 24px`) inside a fluid gutter (`clamp(20px, 5vw, 72px)`); sections are separated by `clamp(96px, 10vw, 152px)` of vertical space or by a change of field. The fixed bar is 72px (64px under 860px) and `scroll-padding-top` is bar + 16px.
 
-Desktop hero uses 1.1fr/1fr columns and a fluid 32–72px gap. Selected work has two columns with 28px gap and a full-width featured card split .95fr/1.05fr. Research publications use two columns with 24px gap. About is two columns with 100px gap (56px at ≤1050px); contact uses 1.1fr/1fr with 64px gap. At ≤760px these layouts become single-column, headings stack and navigation becomes an expandable menu. Card padding is 32px desktop, 28px at ≤1050px, 24px mobile. Research padding is 48/36/24px; contact 56/40px, then 32px vertical and 24px horizontal on mobile.
+- **Hero:** full-viewport (`max(100svh, 720px)`) two-column field, 56fr copy / 44fr photograph. Copy is bottom-aligned; the photograph fills the right column full height, bleeding off the edge, with its caption on an indigo plate at bottom-left. The adire covers the copy column only, masked to recede behind the text (28% strength until 58%, full by 92%).
+- **Voice:** quote spans columns 1–10; summary offset to columns 6–12.
+- **Ledger / Study:** definition rows on a `3fr / 9fr` split under a 2px ink rule, 1px hairlines between rows.
+- **Fieldwork chapters:** a full-width media band (photograph or indigo cloth), then meta in columns 1–3 (1–4 under 1100px), sticky below the bar, and text in columns 5–12. Photographs are placed asymmetrically per chapter: inset to the gutter (Healthwatch, max 1170px), pushed right by a third (WAND), pulled left with a quarter-width right margin (Young Mums).
+- **Writing:** rows on a `3fr / 7fr / 2fr` grid (kind, title, source).
+- **Contact:** four-column detail grid under a 2px ink rule.
 
-Photography fills intentional crops with `object-fit: cover`; preserve source images and meaningful alt text. Mobile hero uses a 1.15 aspect ratio. Avoid forcing desktop crops into mobile without the established responsive treatment.
+**Breakpoints:** 1100px (bar links tighten to 20px, chapter meta widens), 860px (single column everywhere; bar collapses to the menu toggle; hero photograph moves first at 16:9 with its caption static below; body to 17px; contact grid to two columns), 520px (contact grid to one column).
 
 ## Elevation & Depth
 
-No shadows or gradients. Depth comes from paper/white contrast, 1px translucent borders, midnight and amber panels, and documentary imagery. Publication links move upward 4px on hover without acquiring a shadow. Focus outlines are accessibility states: 3px with 5px offset, blue normally, amber in the midnight section, charcoal in the amber panel.
+Flat. There is no `box-shadow` anywhere in the build. Depth is conveyed by layered fields of flat colour (indigo over cotton over turmeric), by the photograph sitting above the hero cloth (`z-index: 1`), and by rules: a 2px `ink` rule opens a structured list, 1px `line` / `line-indigo` hairlines divide its rows.
+
+### Named Rules
+**The Flat Cloth Rule.** No shadows, glows, blurs or gradients-as-depth. The only gradients in the system are the hero cloth's mask and the highlighter band, both functional.
 
 ## Shapes
 
-Cards and panels use 12px corners; actions, monogram and video use 8px. Tags and the hero highlight use pill corners. Cards clip their photos to their bounds. Dividers remain thin and restrained; avoid ornamental borders or floating glass surfaces.
+Square corners throughout (`0px`): actions, CV button, play button, photo frames, video, menu, skip link. Borders are 2px `currentColor` on line actions and 1–2px rules elsewhere. Photographs crop with `object-fit: cover` and a per-image `object-position` that keeps faces in frame. The recurring geometry is the adire square: 92-unit framed cells on a 100-unit grid.
 
 ## Components
 
-### Buttons
-`ActionLink` shares primary, secondary and text variants, 14px bold labels, 18px icons, 12px gap and 44px minimum height. Filled variants use 13px 20px padding. Primary blue turns midnight on hover; secondary sky turns white; text links turn blue. Icons move 2px right and 2px up. Press feedback scales to .98. External links disclose their new-tab behavior to assistive technology.
+### ActionLink (buttons)
+Tactile and plain-spoken: one link component whose icon always tells the truth about where it goes.
+- **Shape:** square (0px), min-height 48px, padding 0 22px, gap 10px, Manrope 700 16px, 2px border in `currentColor`.
+- **Kinds (icon is chosen by kind, never by taste):** `anchor` → ArrowDown (in-page jump); `external` → ArrowUpRight, adds `target="_blank"`, `rel="noopener noreferrer"` and sr-only "(opens in a new tab)"; `download` → Download, adds `download` and sr-only "(PDF download)"; `mail` → Mail. Icons are 18px, stroke 2, `aria-hidden`.
+- **Variants:** `solid` (turmeric fill, ink text; hover to chalk), `line` (transparent, 2px border; hover fills chalk with indigo text), `text` (no border or padding, min-height 44px, 2px underline offset 6px; hover thickens to 4px).
+- **Hover motion:** the icon nudges 2px toward its destination (down-right for in-page and downloads, up-right for external links).
 
-### Chips
-`Tag` is noninteractive metadata, 12px with 4px 10px padding. Neutral uses paper/graphite; blue uses sky/midnight. Do not imply filter behavior.
+### Coded marks (signature)
+Content strings in `content.ts` wrap CV figures in square brackets, e.g. `"[12 focus groups]"`; `Coded` renders each bracketed span as `<mark class="code" data-reveal>`. The mark is a turmeric band covering the lower half-em of the phrase (`background-position 0 92%`, size `100% .5em`, clone across line breaks), text colour inherited. With motion, the band sweeps from 0% to full width over 1s when the phrase enters view. Only figures and phrases that appear in the CV are coded.
 
-### Cards / Containers
-`ProjectCard` shares organization, title, description, role/date, evidence, contribution, method tags and expandable detail. White background, 12px corners, hairline border and responsive padding; featured photography has sky-tinted backing. Publication cards are white links inside midnight, using 28px desktop/24px mobile padding. Hero document uses a toolbar, photo and caption in the same flat card language.
+### Adire cloth (signature)
+An SVG of framed squares (`cols × rows`, each cell a 92-unit square with one motif) rotating through six motifs: olókun rings, stitched dots, ladder, river waves, crossed square with a seed, leaf spine. Motif choice is `(col*2 + row*3 + seed) % 6`. Stroke 1.25 non-scaling, squares at 55% stroke opacity, dots filled. Always `aria-hidden`, coloured `chalk-line` at .28–.34 opacity on indigo. Used as: the hero field (9×10), the photo-less chapter cloth (12×4, with the place and year set in display type), the Writing band (14×1) and the footer band (16×1). With motion, hero strokes draw in (`stroke-dashoffset` 1 → 0 over 1.8s, staggered 14ms per cell) and dots settle.
 
 ### Navigation
-Sticky paper header, compact monogram, subdued 14px desktop links; active section uses sky/midnight. Mobile toggle is 44px square and controls an inert collapsed navigation region. Escape closes it and restores toggle focus. A 2px blue progress line uses a spring and disappears with reduced motion.
+- **Bar:** fixed, 72px, name in display 700 21px at left, four section links (Manrope 500 15px), turmeric CV download button (40px). Over cotton it is cotton/ink with a 1px `line` border; over any indigo field it switches to indigo/chalk (probe 36px from the top), with a .3s colour transition.
+- **Current section:** the link whose section top has passed 35% of the viewport gets `aria-current="location"` and a 2px turmeric underline offset 8px (same as hover).
+- **Mobile (≤860px):** links and CV collapse to a 44px Menu/X toggle (`aria-expanded`, `aria-controls`). The menu is a full-screen indigo sheet below the bar, links in display 600 40px with indigo hairlines, CV link last in turmeric. It is `inert` when closed, locks body scroll when open, closes on Escape (returning focus to the toggle), on link click, and on resize past 860px.
 
-### Disclosure and motion
-`Disclosure` uses a 52px minimum-height trigger, 14px bold label and plus rotating 45 degrees. The collapsed region is hidden from assistive technology and inert. Height/opacity animate for .25s; rotation .2s. `Reveal` rises 18px or settles from scale .985 over .65s using `[.16, 1, .3, 1]`; hero card settles from 16px with a clip reveal over .8s. Shared `MotionConfig` respects the user’s reduced-motion setting; disclosure/menu durations become zero and CSS transitions/smooth scrolling are suppressed.
+### Clip player
+A clean poster with one turmeric "Play clip" button (Manrope 700 15px, 44px, top-left inset 12px). Native controls appear only after play starts, so they never cover the reel's own on-screen text; focus moves to the video. Video is 342:584 on an indigo background, `preload="none"`, labelled and described by its figcaption, which states that the spoken audio is not captioned. Max 260px wide under 860px.
 
-There are no input fields in the accepted portfolio. The original video explicitly discloses that captions and a transcript are unavailable; do not describe it as captioned. CV downloads preserve the existing PDF, whose older source facts can differ from the updated website.
+### Ledger rows and lists
+Definition-list rows (`dt` 700 16px, `dd` items wrapped with 32px gaps) under a 2px ink rule with 1px hairlines; chapter bullets use a 16×2px ink dash instead of a dot.
+
+### Figures
+Every photograph is a `<figure>` with a figcaption naming the setting and, where people appear, where Sofiat is in the frame. Alt text describes the scene concretely.
+
+### Portrait
+
+`public/photos/portrait.jpg` is the user-supplied 400×400 portrait. It appears only as an unframed square, never larger than its source: 132px above the hero name (96px, pinned top-right beside the name, at ≤860px) and 200px beside "Write to me." (104px on narrow screens, decorative `alt=""` there because the hero already names it). It never replaces the documentary photographs.
+
+### Motion grammar
+
+All motion uses `--ease: cubic-bezier(.16, 1, .3, 1)` and is gated on `html.motion`, which an inline head script adds only when `prefers-reduced-motion: no-preference`. Without it, everything is visible and static; under `reduce`, transitions are zeroed and smooth scrolling is off. Reveal-on-scroll uses `[data-reveal]` + `data-in` set by an IntersectionObserver (threshold .2, bottom margin -12%), which also reveals anything already scrolled past so nothing stays hidden above the reader. Grammar: hero name lines rise from below a clip (1.1s, second line +.12s); supporting hero copy settles up 12px (.9s, .45s delay); the hero photograph unmasks right-to-left (1.5s) while scaling from 1.14; chapter photographs open from a 6% inset clip (1.3s) and, where `animation-timeline: view()` is supported, drift subtly with scroll.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** reuse `ActionLink`, `Tag`, `SectionHeading`, `Disclosure`, `Reveal`, `Navigation` and `ProjectCard`.
-- **Do** preserve focus visibility, keyboard access, mobile reflow and reduced motion.
-- **Do** retain real photographs, contact details, source links and honest attribution. Activity counts describe participation and delivery, not measured health outcomes.
-- **Do** preserve ongoing Keele master's study since September 2026 without inventing a course title; associate the 2025 dissertation with the Greenwich BSc.
+- **Do** set CV figures in content as `[bracketed phrases]` and let `Coded` render them; quote the CV's own wording.
+- **Do** use `ActionLink` for every action and pick its `kind` by destination: ArrowDown for in-page anchors, ArrowUpRight for external (new tab), Download for PDFs, Mail for email.
+- **Do** mark every indigo region with `data-field="indigo"` so the bar and focus rings adapt.
+- **Do** caption every photograph and state where Sofiat is in group shots.
+- **Do** gate every animation on `.motion` and keep content visible by default.
+- **Do** keep focus visible: 3px outline offset 3px, `ink` on light fields, `turmeric` on indigo and in the menu; keep touch targets at least 44px.
+- **Do** use the adire cloth, not a placeholder image, where a chapter has no real photograph.
 
 ### Don't:
-- **Don't** reintroduce forest-green styling, shadows or gradients.
-- **Don't** claim NotionInter or Lyon Text are installed or supplied.
-- **Don't** shrink body copy below 16px or metadata below 12px.
-- **Don't** invent qualifications, endorsements, health outcomes, availability or video captions/transcripts.
+- **Don't** use shadows, rounded corners, cards or tiled grids of projects.
+- **Don't** spread turmeric beyond codes, primary actions and the Contact field.
+- **Don't** invent quotations, endorsements, statistics or qualifications; first-person words shown as hers must come from the CV, and the MPH is in progress, not completed.
+- **Don't** publish the AI-generated portrait or any generated image of Sofiat; real photographs only.
+- **Don't** add uppercase kickers or eyebrow labels above headings.
+- **Don't** let native video controls or overlays cover the clip's own on-screen text before play.

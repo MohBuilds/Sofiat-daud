@@ -1,83 +1,69 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Bricolage_Grotesque } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
+
 const manrope = localFont({
   src: [
     { path: "../../public/fonts/manrope-regular.ttf", weight: "400", style: "normal" },
     { path: "../../public/fonts/manrope-medium.ttf", weight: "500", style: "normal" },
     { path: "../../public/fonts/manrope-bold.ttf", weight: "700", style: "normal" },
   ],
-  variable: "--font-manrope",
+  variable: "--font-text",
   display: "swap",
 });
 
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  axes: ["opsz", "wdth"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const contract = `<!--
+THESIS: Sofiat's work is listening, so the page is her field notebook dyed in adire indigo: evidence coded out of community voices. It refuses the card-grid portfolio and the Notion paper look.
+OWN-WORLD: adire indigo fields with chalk resist motifs in framed squares; cool washed-cotton reading pages; turmeric highlighter codes on her figures; Bricolage Grotesque display over Manrope text; flat layered colour, no shadows, square corners.
+STORY: a recruiter knows who she is and what she does in one viewport, reads four coded fieldwork chapters, then downloads a CV or writes to her.
+FIRST VIEWPORT: indigo field with adire squares drawing in; name in two lines at 6rem on the left; role line, one-sentence mission, turmeric "See the fieldwork" and "Download CV"; the speaking photograph full height on the right, bleeding off the edge, captioned.
+FORM: Field Notes, user-pinned over the roll (own list position 1); seed 6a322ac2.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+-->`;
+
+const description = "Sofiat Daud is a public health researcher working in qualitative research, health inequalities and community engagement across London and Nigeria. Master of Public Health student at Keele University.";
+
 export const metadata: Metadata = {
-  metadataBase: process.env.NEXT_PUBLIC_SITE_URL ? new URL(process.env.NEXT_PUBLIC_SITE_URL) : undefined,
-  title: "Sofiat Daud — Public Health Research & Community Engagement",
-  description:
-    "Sofiat Daud is a public health researcher and community engagement practitioner, with experience in qualitative research, youth wellbeing and health education. Currently undertaking master's study at Keele University.",
-  keywords: [
-    "public health",
-    "health equity",
-    "youth empowerment",
-    "community health",
-    "research",
-    "health advocacy",
-    "HPV vaccination",
-    "maternal health",
-    "health education",
-    "Nigeria",
-    "UK",
-    "Healthwatch Greenwich",
-    "WAND UK",
-  ],
+  // Vercel sets VERCEL_PROJECT_PRODUCTION_URL on every build, so social images resolve to the live domain.
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000")),
+  title: "Sofiat Daud — Public Health Researcher",
+  description,
+  keywords: ["public health", "qualitative research", "health inequalities", "community engagement", "HPV vaccination", "thematic analysis", "Healthwatch Greenwich", "Keele University", "London", "Nigeria"],
   authors: [{ name: "Sofiat Daud" }],
-  creator: "Sofiat Daud",
-  publisher: "Sofiat Daud",
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
   openGraph: {
-    title: "Sofiat Daud — Public Health Research & Community Engagement",
-    description:
-      "Qualitative research, community engagement and health education across London and Nigeria. Explore Sofiat's research, experience and education.",
-    type: "website",
+    title: "Sofiat Daud — Public Health Researcher",
+    description,
+    type: "profile",
     locale: "en_GB",
-    siteName: "Sofiat Daud Portfolio",
-    images: [
-      {
-        url: "/sofiat_speaking.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Sofiat Daud - Public Health Professional",
-      },
-    ],
+    siteName: "Sofiat Daud",
+    images: [{ url: "/photos/speaking.jpg", width: 1096, height: 1462, alt: "Sofiat Daud speaking at a Healthwatch Greenwich community event" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sofiat Daud - Public Health Professional",
-    description:
-      "Bridging communities and health through research, education, and advocacy",
-    images: ["/sofiat_speaking.jpg"],
+    title: "Sofiat Daud — Public Health Researcher",
+    description,
+    images: ["/photos/speaking.jpg"],
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { themeColor: "#172a6e" };
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={manrope.variable}>
+    <html lang="en-GB" className={`${manrope.variable} ${bricolage.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: "if(matchMedia('(prefers-reduced-motion: no-preference)').matches)document.documentElement.classList.add('motion')" }} />
+      </head>
+      <body>
+        <div hidden dangerouslySetInnerHTML={{ __html: contract }} />
         {children}
       </body>
     </html>

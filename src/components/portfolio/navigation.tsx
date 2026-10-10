@@ -1,47 +1,63 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { ActionLink } from "./primitives";
+import { cvs } from "./content";
 
-const links = [{ label: "Selected work", href: "#work" }, { label: "Research", href: "#research" }, { label: "About", href: "#about" }];
+const links = [
+  { label: "Fieldwork", href: "#fieldwork" },
+  { label: "Writing", href: "#writing" },
+  { label: "Education", href: "#education" },
+  { label: "Contact", href: "#contact" },
+];
 
 export function Navigation() {
   const [open, setOpen] = useState(false);
+  const [onIndigo, setOnIndigo] = useState(true);
   const [active, setActive] = useState("");
   const toggle = useRef<HTMLButtonElement>(null);
-  const reduced = useReducedMotion();
-  const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, { stiffness: 180, damping: 35 });
+
+  // The bar takes the colour of whatever field it sits over, and marks the section being read.
   useEffect(() => {
-    const observer = new IntersectionObserver(entries => {
-      const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (visible) setActive(visible.target.id === "hero-section" ? "" : `#${visible.target.id}`);
-    }, { rootMargin: "-15% 0px -45% 0px", threshold: [0, 0.1, 0.3] });
-    for (const link of links) { const element = document.querySelector(link.href); if (element) observer.observe(element); }
-    const hero = document.getElementById("hero-section");
-    if (hero) observer.observe(hero);
-    const contact = document.getElementById("contact");
-    if (contact) observer.observe(contact);
-    return () => observer.disconnect();
+    const dark = Array.from(document.querySelectorAll<HTMLElement>("[data-field='indigo']"));
+    const sections = links.map(l => document.querySelector<HTMLElement>(l.href)).filter((e): e is HTMLElement => !!e);
+    const update = () => {
+      const probe = 36;
+      setOnIndigo(dark.some(el => { const r = el.getBoundingClientRect(); return r.top <= probe && r.bottom > probe; }));
+      const line = window.innerHeight * 0.35;
+      const current = sections.filter(el => el.getBoundingClientRect().top <= line).pop();
+      setActive(current ? `#${current.id}` : "");
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => { window.removeEventListener("scroll", update); window.removeEventListener("resize", update); };
   }, []);
+
   useEffect(() => {
     if (!open) return;
-    const close = (event: KeyboardEvent) => { if (event.key === "Escape") { setOpen(false); toggle.current?.focus(); } };
-    const resize = () => { if (window.innerWidth > 760) setOpen(false); };
-    window.addEventListener("keydown", close); window.addEventListener("resize", resize);
-    return () => { window.removeEventListener("keydown", close); window.removeEventListener("resize", resize); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); toggle.current?.focus(); } };
+    const onResize = () => { if (window.innerWidth > 860) setOpen(false); };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("resize", onResize);
+    return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", onKey); window.removeEventListener("resize", onResize); };
   }, [open]);
-  return <header id="top" className="site-header">
-    <div className="header-inner page-width">
-      <a className="wordmark" href="#top" aria-label="Sofiat Daud, back to top"><span className="wordmark-monogram" aria-hidden="true">sd.</span><span>Sofiat Daud</span></a>
-      <nav className="desktop-nav" aria-label="Main navigation">{links.map(link => <a key={link.href} href={link.href} className={active === link.href ? "is-active" : ""} aria-current={active === link.href ? "location" : undefined}>{link.label}</a>)}</nav>
-      <div className="header-actions"><ActionLink href="#contact" variant="secondary">Let’s talk</ActionLink><button ref={toggle} className="menu-toggle" aria-label={open ? "Close navigation" : "Open navigation"} aria-controls="mobile-navigation" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}</button></div>
+
+  return <header className={`bar${onIndigo || open ? " bar-on-indigo" : ""}`}>
+    <div className="bar-inner">
+      <a className="bar-name" href="#top">Sofiat Daud</a>
+      <nav className="bar-links" aria-label="Sections">
+        {links.map(l => <a key={l.href} href={l.href} aria-current={active === l.href ? "location" : undefined}>{l.label}</a>)}
+      </nav>
+      <a className="bar-cv" href={cvs[0].href} download="">CV<span className="sr-only"> (PDF download)</span></a>
+      <button ref={toggle} className="bar-toggle" aria-label={open ? "Close menu" : "Open menu"} aria-controls="menu" aria-expanded={open} onClick={() => setOpen(o => !o)}>
+        {open ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
+      </button>
     </div>
-    <motion.nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation" aria-hidden={!open} inert={!open} initial={false} animate={{ height: open ? "auto" : 0 }} transition={{ duration: reduced ? 0 : 0.25 }}>
-      <div className="page-width">{links.map(link => <a key={link.href} href={link.href} onClick={() => setOpen(false)}>{link.label}<ArrowUpRight size={20} aria-hidden="true" /></a>)}</div>
-    </motion.nav>
-    <motion.div className="reading-progress" style={{ scaleX: progress }} aria-hidden="true" />
+    <nav id="menu" className={`menu${open ? " is-open" : ""}`} aria-label="Menu" inert={!open}>
+      {links.map(l => <a key={l.href} href={l.href} onClick={() => setOpen(false)}>{l.label}</a>)}
+      <a href={cvs[0].href} download="" onClick={() => setOpen(false)}>Download CV<span className="sr-only"> (PDF)</span></a>
+    </nav>
   </header>;
 }
