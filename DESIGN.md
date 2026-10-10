@@ -120,15 +120,15 @@ components:
 
 Sofiat's work is listening, so the page is her field notebook: adire eleko indigo fields carrying chalk resist motifs in framed squares, alternating with cool washed-cotton reading pages where her fieldwork is set out as evidence. The figures she reports in her CV are coded the way a transcript is coded in thematic analysis: a turmeric highlighter band laid under the phrase. The world refuses the card-grid portfolio and the Notion paper look; there are no cards, no tiles, no shadows and no rounded corners anywhere in the build.
 
-Density is editorial and generous. Fields are full-bleed bands of flat colour (indigo, cotton, turmeric) that the reader moves through in sequence: indigo hero, cotton fieldwork (opening on its lead photograph), indigo writing, cotton skills and education, turmeric contact, indigo footer. Real documentary photographs are captioned. Roles without photographs remain text-only; the internship has no placeholder cloth or invented image.
+Density is editorial and generous. Fields are full-bleed bands of flat colour (indigo, cotton) that the reader moves through in sequence: indigo hero, cotton fieldwork (opening on its lead photograph), indigo writing, cotton education and skills, indigo contact and footer. The page begins and ends in the same cloth. Real documentary photographs are captioned. Roles without photographs remain text-only; the internship has no placeholder cloth or invented image.
 
 Motion is a reveal grammar, not decoration: the adire squares draw themselves in, the name rises line by line, photographs unmask, highlighter codes sweep under their phrases as they enter view. All of it is gated on `html.motion` (set only when the reader has no reduced-motion preference), and content is fully visible without it.
 
 **Key Characteristics:**
 - Flat layered colour fields; depth comes from field changes and 1–2px rules, never shadow.
-- Square corners on every surface, button and frame.
+- Square corners on every surface, button and frame, with one exception: the contact portrait is a circle.
 - Bricolage Grotesque display (tight, heavy, negative tracking) over self-hosted Manrope text.
-- Turmeric is the one accent: highlighter codes, the primary action, the CV button, the contact field.
+- Turmeric is the one accent and never a background field: highlighter codes, the primary action, the CV button, the contact email, copy buttons and the portrait ring.
 - Adire cloth as the recurring signature, drawn as SVG line work in chalk on indigo.
 - Every fact is CV-sourced; captions name who is in each photograph.
 
@@ -155,7 +155,7 @@ A two-field palette, deep adire indigo against cool washed cotton, with a single
 - **Indigo Rule** (`line-indigo`): 1px hairlines on indigo (writing list, menu items, bar border).
 
 ### Named Rules
-**The One Code Rule.** Turmeric marks only two things: the reader's next action and the figures coded from her CV. It never becomes a background tint, a tag colour or a decorative stripe; the Contact field is the single place it fills a section.
+**The One Code Rule.** Turmeric marks the reader's next action, the figures coded from her CV, and the few things worth finding on the contact page (email, copy buttons, portrait ring). It never becomes a background field, a tag colour or a decorative stripe. (It briefly filled the whole Contact section; on a full-bleed field it fought the indigo, so the field is now indigo and the yellow is the accent.)
 
 **The Field Follows The Field Rule.** Any chrome over a surface takes that surface's colours. Mark every indigo region `data-field="indigo"` so the bar switches to indigo/chalk over it and focus rings turn turmeric inside it.
 
@@ -168,7 +168,7 @@ A two-field palette, deep adire indigo against cool washed cotton, with a single
 
 ### Hierarchy
 - **Display** (800, 96px / .92, -.035em, `opsz` 96): the hero name in two lines, and "Write to me." in Contact. Narrow screens: hero `clamp(52px, 15vw, 72px)`, contact `clamp(56px, 17vw, 96px)`.
-- **Headline** (700, clamp(40px, 5vw, 68px) / 1, -.035em): every section title (Fieldwork, Writing & research, Skills, Education).
+- **Headline** (700, clamp(40px, 5vw, 68px) / 1, -.035em): every section title (Fieldwork, Writing & research, Education & skills).
 - **Contact email:** 600, clamp(26px, 5vw, 76px) / 1.05, -.03em. The former Voice statement is not rendered.
 - **Title** (600, clamp(30px, 3.4vw, 50px) / 1.06, -.03em, balanced): featured chapter line. Supporting headings use 600 clamp(28px, 2.5vw, 36px)/1.12, -.025em.
 - **Title Small** (600, clamp(24px, 2.4vw, 34px) / 1.12, -.025em): education awards and the clip report title (capped at 32px). Writing-list titles sit at 500, clamp(24px, 2.5vw, 36px) / 1.15.
@@ -189,8 +189,8 @@ One spine runs down the page. A 12-column grid (`gap 24px`) sits inside a fluid 
 - **Hero:** type-led, `max(88svh, 680px)`, outside the spine. Full-bleed adire cloth (16×9) at .36 opacity, softened by a radial mask only behind the copy; the name in two lines at 96px, a 20px bold role line ("Public health researcher · MPH student at Keele University"), the mission lede and two actions at bottom-left. No photograph.
 - **Fieldwork:** the title in the rail with a one-sentence lede in the column. The opener photograph (Sofiat speaking, cropped 16:9, 4:3 on narrow screens, caption beneath) sits in the reading column. Each of the four chapters repeats one pattern: role, organisation and dates in the rail (sticky), then the line, the contribution bullets and any media in the column, separated by 1px hairlines. The Healthwatch bullets sit beside the outreach clip (220px); WAND and Young Mums show their photograph under the bullets; the internship is text only.
 - **Writing & research (indigo):** the sticky title in the rail; each item is a title with one metadata line beneath and an icon at the right, separated by hairlines. The dissertation is the last item and opens as a native disclosure in place.
-- **Skills / Education:** the title in the rail; a 180px label column and a content column in the reading column, 1px hairlines between rows. Certifications sit under the study rows in two columns.
-- **Contact (turmeric):** a full-width field with the display title, lede, email and a four-column detail grid under a 1px rule. The portrait sits at the right of the title.
+- **Education & skills:** one compact section outside the rail: the title on its own line, then two balanced columns. Left: the three study entries (award, then institution and period, then the MPH modules). Right: Skills (a 96px label column and the items), then Certifications & memberships as a hairline-separated list with the detail inline. Sub-titles are 22px with a 1px ink rule above. The columns stack below 860px.
+- **Contact (indigo):** a full-width indigo field that mirrors the hero. The display title in chalk, the lede in `chalk-2`, the email in turmeric at display size with a copy button, and a four-column detail grid under a 1px chalk hairline. The portrait is a **circle** (200px, 104px on narrow screens) with a 3px turmeric ring offset 8px.
 
 **Type scale:** 68px section titles, 40px chapter lines, 28px item titles (writing, study), 18px body and bullets, 16px meta, 14px captions.
 
@@ -205,7 +205,7 @@ Flat. There is no `box-shadow` anywhere in the build. Depth is conveyed by layer
 
 ## Shapes
 
-Square corners throughout (`0px`): actions, CV button, play button, photo frames, video, menu, skip link. Borders are 2px `currentColor` on line actions and 1–2px rules elsewhere. Photographs crop with `object-fit: cover` and a per-image `object-position` that keeps faces in frame. The recurring geometry is the adire square: 92-unit framed cells on a 100-unit grid.
+Square corners throughout (`0px`): actions, CV button, play button, photo frames, video, menu, skip link. The single exception is the contact portrait, a circle, so it reads as a person rather than another photo frame. Borders are 2px `currentColor` on line actions and 1–2px rules elsewhere. Photographs crop with `object-fit: cover` and a per-image focal point.
 
 ## Components
 
@@ -223,7 +223,7 @@ The main part downloads the default CV; the chevron opens a list of every CV wit
 A 44px square outline button (56px beside the email) with a copy icon. It wipes to ink and shows a tick for 2s after copying. Used for the email address and phone number in Contact.
 
 ### Timeline
-Roles over time under the lead photograph: a 300px label column (role bold, organisation and short period beneath) and a track, with a year axis (first month, each January, "now"). Bars are 10px high ink rectangles (16px on hover); the current role ends in a 6px turmeric tip. Rows link to their chapters. Stacked on narrow screens.
+Roles over time under the lead photograph, **full width** (not in the reading column): a label column (26% of the width, 300-360px; role bold, organisation and short period beneath) and a track, with a year axis (first month, each January, "now"). Bars are 10px high ink rectangles (16px on hover); the current role ends in a 6px turmeric tip. Rows link to their chapters. Stacked on narrow screens.
 
 ### Scroll progress
 A 2px turmeric line under the top bar that scales with page scroll. CSS only (`animation-timeline: scroll()`), enabled only with `html.motion`, so it disappears for reduced motion and in browsers without support.
@@ -250,7 +250,7 @@ Every photograph is a `<figure>` with a figcaption naming the setting and, where
 
 ### Portrait
 
-`public/photos/sofiat-portrait.jpg` is Sofiat's own portrait photograph (800×800), enhanced by her with Gemini and cropped square to remove Gemini's corner mark; provenance is embedded in the file. It appears only beside “Write to me.” at 200px desktop/104px mobile, with descriptive alt text. It was kept out of the hero by choice.
+`public/photos/sofiat-portrait.jpg` is Sofiat's own portrait photograph (800×800), enhanced by her with Gemini and cropped square to remove Gemini's corner mark; provenance is embedded in the file. It appears only in the Contact section, as a circle with a turmeric ring, with descriptive alt text. It was kept out of the hero by choice.
 
 ### Motion grammar
 
@@ -258,9 +258,9 @@ All motion uses `--ease: cubic-bezier(.16, 1, .3, 1)` and is gated on `html.moti
 
 ## Theme
 
-Light is the designed default. A quiet sun/moon button in the bar (`ThemeToggle`, 18px icon, 70% opacity until hover, `aria-pressed`, label "Dark mode") switches to a subtle dark theme by setting `data-theme="dark"` on `<html>`. The choice is stored in `localStorage` (`theme`) and applied by an inline head script before first paint, so there is no flash. It never follows `prefers-color-scheme` on its own.
+Light is the designed default. A quiet sun/moon button in the bar (`ThemeToggle`, 18px icon, 70% opacity until hover, `aria-pressed`, label "Dark mode") switches to dark by setting `data-theme="dark"` on `<html>`. The choice is stored in `localStorage` (`theme`) and applied by an inline head script before first paint, so there is no flash. It never follows `prefers-color-scheme` on its own. The change **fades** (0.45s) through a temporary `theme-fading` class, and snaps instantly for visitors who prefer reduced motion.
 
-Dark deepens only the pale reading pages and the bar over them: `cotton` becomes `#0b1230`, `ink` `#e8ecf8`, `ink-2` `#a9b3d3`, `line` 16% chalk. The indigo fields (hero, Writing, footer, menu) and the turmeric Contact block are identical in both themes; Contact re-pins `ink` to `on-turmeric` (`#0c1330`) so its text stays dark. Anything printed on turmeric (primary action, bar CV button, Play clip, skip link, text selection) uses `on-turmeric`, never `ink`. In dark the highlighter band becomes a thin underline so chalk text never sits on turmeric, photographs dim slightly (`brightness(.9)`), and `color-scheme: dark` themes native controls and the scrollbar. Measured text contrast in dark passes 4.5:1 (3:1 large) on every text node.
+Dark changes the whole page, not just the reading pages: `cotton` becomes `#0b1230`, `indigo` deepens from `#172a6e` to `#0f1e5c`, `ink` `#e8ecf8`, `ink-2` `#a9b3d3`, `line` 16% chalk. Because the indigo fields deepen too, the hero, Writing, Contact and footer visibly respond when you toggle, instead of staying identical while only the cotton sections change. Turmeric is the same in both themes. Anything printed on turmeric (primary action, bar CV button, Play clip, skip link, text selection) uses `on-turmeric`, never `ink`. In dark the highlighter band becomes a thin underline so chalk text never sits on turmeric, photographs dim slightly (`brightness(.9)`), and `color-scheme: dark` themes native controls and the scrollbar. Measured text contrast passes 4.5:1 (3:1 large) on every text node in both themes.
 
 ## Do's and Don'ts
 
@@ -276,10 +276,10 @@ Dark deepens only the pale reading pages and the bar over them: `cotton` becomes
 - **Do** keep the dissertation as a native `<details>` disclosure inside Writing: the row stays visible (kind, title, "Summary"), the body holds question, method, findings, recommendation and limits taken from the dissertation itself, and the full text is offered on request rather than hosted.
 
 ### Don't:
-- **Don't** use shadows, rounded corners, cards or tiled grids of projects.
-- **Don't** spread turmeric beyond codes, primary actions and the Contact field.
+- **Don't** use shadows, rounded corners (the contact portrait is the one exception), cards or tiled grids of projects.
+- **Don't** use turmeric as a background field or spread it beyond codes, primary actions, the contact email and the portrait ring.
 - **Don't** invent quotations, endorsements, statistics or qualifications; first-person words shown as hers must come from the CV, and the MPH is in progress, not completed.
 - **Don't** publish an image of Sofiat generated from scratch; portraits must be her own photograph (an enhanced version is acceptable, with its provenance recorded).
 - **Don't** add uppercase kickers or eyebrow labels above headings.
 - **Don't** let native video controls or overlays cover the clip's own on-screen text before play.
-- **Don't** let the dark theme touch the indigo bands or the turmeric contact block, and don't follow the system setting automatically: light is the designed default.
+- **Don't** follow the system colour setting automatically: light is the designed default, and dark is opt-in.

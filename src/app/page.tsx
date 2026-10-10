@@ -4,7 +4,6 @@ import { Contact } from "@/components/sections/contact";
 import { Education } from "@/components/sections/education";
 import { Fieldwork } from "@/components/sections/fieldwork";
 import { Hero } from "@/components/sections/hero";
-import { Skills } from "@/components/sections/skills";
 import { Writing } from "@/components/sections/writing";
 import { RevealObserver } from "@/components/ui/reveal-observer";
 import { getCvFiles } from "@/lib/cv-files";
@@ -18,7 +17,6 @@ export default function Home() {
       <Hero cvs={cvs} />
       <Fieldwork />
       <Writing />
-      <Skills />
       <Education />
       <Contact />
     </main>

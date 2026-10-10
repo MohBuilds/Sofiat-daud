@@ -11,7 +11,7 @@ A critique of the previous Notion-style design scored it 4/10 on aesthetics: a c
 The event photo that used to fill half the hero was busy (a stone wall and unrelated banners), she was a tenth of the frame, and it was the weakest image on the page. The hero is type and cloth; the first photograph opens the Fieldwork section, cropped to the speakers and captioned. The portrait lives in the Contact section by choice.
 
 **Light by default, with an opt-in dark theme.**
-Light is the designed look. A quiet toggle switches to a subtle dark theme that only deepens the pale reading pages; indigo bands and the turmeric Contact block are identical in both. The site never follows the operating-system setting on its own, so a recruiter always sees the intended design first.
+Light is the designed look. A quiet toggle switches to dark, which deepens the cotton pages and the indigo fields together so the whole page visibly responds (an earlier version left the indigo bands identical, which made the toggle look half-finished). The switch fades. The site never follows the operating-system setting on its own, so a recruiter always sees the intended design first.
 
 **Dates have one source.**
 After the CV audit showed the site calling two ended roles "present", each role now stores `start` and `end` months. The displayed period and the timeline are both derived from them (`src/lib/dates.ts`), so a date cannot disagree with itself.
@@ -24,6 +24,12 @@ LinkedIn and WhatsApp cropped the tall event photo badly. `opengraph-image.tsx` 
 
 **Buttons are one family with a quiet motion.**
 A fill wipes in on hover, the icon sits in a square cap and a click presses 1px. It is CSS only, applies only where hover exists, and is zeroed for reduced motion. Gimmicks (custom cursor, parallax, typing effects) were considered and rejected as cheapening a research profile.
+
+**Education, skills and certifications are one section.**
+They were three stacked sections, each with a big title in the left rail and a short list on the right, which left a third of the page empty. They are now one "Education & skills" block in two balanced columns, and the whole page's vertical rhythm was tightened (the page is about 650px shorter). The timeline is full width for the same reason.
+
+**Contact is indigo, and the portrait is a circle.**
+The Contact section used to be a full-bleed turmeric field. It was bright against the indigo hero and the cotton pages and fought both. It is now the same indigo as the hero, so the page opens and closes in the same cloth, and turmeric becomes an accent (the email, the copy buttons, a ring round the portrait). The portrait is a circle, the one round shape on a page of squares, so it reads as a person rather than another photo frame.
 
 **One grid for every section.**
 Titles and metadata sit in a left rail; all reading text starts at the same x position. This removed the "text all over the page" feeling. New sections should reuse `.split`, `.col-rail` and `.col-main`.

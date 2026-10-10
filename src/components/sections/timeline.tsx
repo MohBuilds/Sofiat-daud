@@ -14,8 +14,8 @@ export function Timeline() {
   const years: { label: string; left: number }[] = [];
   for (let year = Math.floor(first / 12) + 1; year * 12 <= nowIndex; year++) years.push({ label: String(year), left: at(year * 12) });
 
-  return <div className="split timeline-wrap">
-    <div className="col-main">
+  return <div className="timeline-wrap">
+    <div>
       <div className="timeline-axis" aria-hidden="true">
         <span />
         <div className="timeline-scale">

@@ -4,7 +4,7 @@ import { ActionLink } from "@/components/ui/action-link";
 import { CopyButton } from "@/components/ui/copy-button";
 
 export function Contact() {
-  return <section id="contact" className="contact" aria-labelledby="contact-heading">
+  return <section id="contact" className="contact" data-field="indigo" aria-labelledby="contact-heading">
     <div className="contact-head">
       <h2 id="contact-heading" className="contact-title">Write to me.</h2>
       <div className="contact-portrait"><Image src="/photos/sofiat-portrait.jpg" alt="Portrait of Sofiat Daud" width={800} height={800} sizes="(max-width: 860px) 104px, 200px" /></div>

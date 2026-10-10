@@ -46,7 +46,7 @@ Optional environment variables are described in [`.env.example`](.env.example).
 │   ├── app/               # Routes and metadata: layout, page, robots, sitemap, icon, share card, globals.css
 │   ├── components/
 │   │   ├── layout/        # Navigation, theme toggle, footer
-│   │   ├── sections/      # Hero, Fieldwork, Writing, Skills, Education, Contact
+│   │   ├── sections/      # Hero, Fieldwork, Writing, Education (with skills), Contact
 │   │   └── ui/            # ActionLink, CvMenu, CopyButton, Adire cloth, Coded marks, Clip player, reveal observer
 │   ├── content/           # All words and facts: site, fieldwork, writing, profile
 │   ├── fonts/             # Self-hosted Manrope + its licence

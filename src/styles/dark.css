@@ -1,10 +1,11 @@
 /* ---------- Dark theme refinements ---------- */
 [data-theme="dark"] { scrollbar-color: var(--chalk-2) var(--cotton); }
-/* The turmeric contact block keeps its dark ink in both themes. */
-[data-theme="dark"] .contact { --ink: var(--on-turmeric); }
 /* Chalk text must not sit on the turmeric band, so the highlighter becomes an underline. */
 [data-theme="dark"] mark.code { background-size: 100% .2em; background-position: 0 100%; }
 [data-theme="dark"].motion mark.code[data-reveal]:not([data-in]) { background-size: 0% .2em; }
 [data-theme="dark"] :is(.opener-frame, .chapter-photo-frame, .contact-portrait) img { filter: brightness(.9) contrast(1.02); }
 [data-theme="dark"] .bar:not(.bar-on-indigo) .cv-bar { --wipe: var(--chalk); --wipe-text: var(--indigo); }
 [data-theme="dark"] .clip-play:hover { background: var(--chalk); color: var(--indigo); }
+
+/* Switching theme fades instead of snapping. ThemeToggle adds the class for half a second and never under reduced motion. */
+.theme-fading, .theme-fading *, .theme-fading *::before, .theme-fading *::after { transition: background-color .45s ease, color .45s ease, border-color .45s ease, fill .45s ease, stroke .45s ease, outline-color .45s ease, filter .45s ease !important; }

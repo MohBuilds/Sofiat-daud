@@ -65,42 +65,47 @@
 .dissertation-facts li { position: relative; padding-left: 28px; }
 .dissertation-facts li::before { content: ""; position: absolute; left: 0; top: .8em; width: 14px; height: 2px; background: var(--chalk-2); }
 
-/* ---------- Skills and Education ---------- */
-.skills { padding-top: var(--space-section); }
-.education { padding: clamp(80px, 9vw, 128px) 0 var(--space-section); }
-.ledger { border-top: 1px solid var(--line); }
-.ledger-row { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--line); }
-.ledger dt { padding-top: 2px; font-size: 16px; font-weight: 700; }
-.ledger dd { display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 18px; }
+/* ---------- Education and skills: one compact section, two columns under one heading ---------- */
+.education { padding: clamp(64px, 6vw, 96px) var(--gutter); }
+.education-title { margin-bottom: clamp(28px, 3vw, 44px); }
+.education-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(40px, 7vw, 112px); align-items: start; }
+.sub-title { margin: 0 0 6px; padding-top: 16px; border-top: 1px solid var(--ink); font: 600 22px/1.2 var(--display); letter-spacing: -.02em; }
+.education-col .sub-title:not(:first-child) { margin-top: 44px; }
 
-.study { margin: 0 0 64px; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-.study li { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; padding: 28px 0; border-bottom: 1px solid var(--line); }
-.study-when { padding-top: 4px; color: var(--ink-2); font-size: 16px; font-variant-numeric: tabular-nums; }
-.study h3 { font: 600 clamp(22px, 2vw, 28px)/1.15 var(--display); letter-spacing: -.025em; }
-.study-place { margin-top: 6px; font-weight: 500; }
-.study-note { max-width: 62ch; margin-top: 10px; color: var(--ink-2); font-size: 16px; }
-.credentials h3 { margin-bottom: 18px; font-size: 18px; font-weight: 700; line-height: 1.3; }
-.credentials ul { padding: 0; list-style: none; columns: 2; column-gap: 48px; }
-.credentials li { break-inside: avoid; padding-bottom: 18px; }
-.credentials li span { display: block; }
-.credential-detail { color: var(--ink-2); font-size: 15px; }
+.study { margin: 0; padding: 0; list-style: none; }
+.study li { padding: 20px 0; border-bottom: 1px solid var(--line); }
+.study li:last-child { border-bottom: 0; }
+.study h4 { font: 600 20px/1.25 var(--text); letter-spacing: -.01em; }
+.study-meta { margin-top: 4px; color: var(--ink-2); font-size: 16px; }
+.study-note { margin-top: 8px; color: var(--ink-2); font-size: 15px; line-height: 1.5; }
 
-/* ---------- Contact ---------- */
-.contact { background: var(--turmeric); color: var(--ink); padding: var(--space-section) var(--gutter) clamp(72px, 8vw, 112px); }
-.contact :focus-visible { outline-color: var(--ink); }
+.ledger { margin: 0; }
+.ledger-row { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.ledger dt { padding-top: 1px; font-size: 15px; font-weight: 700; }
+.ledger dd { display: flex; flex-wrap: wrap; gap: 2px 20px; font-size: 17px; }
+
+.credentials { margin: 0; padding: 0; list-style: none; }
+.credentials li { padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 16px; line-height: 1.45; }
+.credentials li:last-child { border-bottom: 0; }
+.credential-detail { color: var(--ink-2); font-size: 14px; }
+
+/* ---------- Contact: an indigo field, so the page begins and ends in the same cloth. Turmeric is the accent. ---------- */
+.contact { background: var(--indigo); color: var(--chalk); padding: var(--space-section) var(--gutter) clamp(64px, 7vw, 96px); }
 .contact-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; }
-.contact-portrait { flex: none; width: 200px; aspect-ratio: 1; overflow: hidden; }
+/* The portrait is the one round shape on the page, ringed in turmeric. */
+.contact-portrait { flex: none; width: 200px; aspect-ratio: 1; margin: 11px; border-radius: 50%; overflow: hidden; outline: 3px solid var(--turmeric); outline-offset: 8px; }
 .contact-portrait img { width: 100%; height: 100%; object-fit: cover; }
 .contact-title { font: 800 96px/.94 var(--display); font-variation-settings: "opsz" 96; letter-spacing: -.035em; }
-.contact-lede { max-width: 46ch; margin: 28px 0 48px; font-size: 20px; }
+.contact-lede { max-width: 46ch; margin: 28px 0 48px; color: var(--chalk-2); font-size: 20px; }
 .contact-email-row { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 24px; }
 .contact-email-row .copy-button { width: 56px; height: 56px; }
 .contact-phone { display: flex; align-items: center; gap: 12px; }
-.contact-email { display: inline-block; font: 600 clamp(26px, 5vw, 76px)/1.05 var(--display); letter-spacing: -.03em; text-decoration: underline 3px; text-underline-offset: .14em; overflow-wrap: anywhere; }
+.contact-email { display: inline-block; color: var(--turmeric); font: 600 clamp(26px, 5vw, 76px)/1.05 var(--display); letter-spacing: -.03em; text-decoration: underline 3px; text-underline-offset: .14em; overflow-wrap: anywhere; }
 .contact-email:hover { text-decoration-thickness: 6px; }
-.contact-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 80px; padding-top: 24px; border-top: 1px solid rgb(12 19 48 / 35%); }
+.contact .copy-button { color: var(--turmeric); --wipe: var(--turmeric); --wipe-text: var(--on-turmeric); }
+.contact-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 80px; padding-top: 24px; border-top: 1px solid var(--line-indigo); }
 .contact-grid > div { display: flex; flex-direction: column; align-items: flex-start; }
-.contact-label { margin-bottom: 6px; font-size: 15px; font-weight: 700; }
+.contact-label { margin-bottom: 6px; color: var(--chalk-2); font-size: 15px; font-weight: 700; }
 .contact-grid a:not(.action) { min-height: 44px; display: inline-flex; align-items: center; }
 
 /* ---------- Footer ---------- */

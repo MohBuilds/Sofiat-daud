@@ -41,7 +41,7 @@ Plain CSS with custom properties. `src/app/globals.css` imports the files in `sr
 4. `cv-menu.css`: the CV split button and its list
 5. `hero.css`: the hero and its entrance motion
 6. `layout.css`: the page grid
-7. `sections.css`: Fieldwork, Writing, Skills, Education, Contact, Footer
+7. `sections.css`: Fieldwork, Writing, Education and skills, Contact, Footer
 8. `timeline.css`: the roles-over-time chart
 9. `responsive.css`: breakpoints at 1100px, 860px and 520px
 10. `reduced-motion.css`
@@ -68,7 +68,7 @@ Content is visible by default. Motion is an enhancement gated on a class:
 
 ## Theme
 
-Light is the designed default. The `ThemeToggle` button sets `data-theme="dark"` on `<html>` and stores `localStorage.theme`. The same inline script in `layout.tsx` restores it before first paint, so there is no flash. The site never follows the operating-system setting on its own. Dark only deepens the pale reading pages; indigo bands and the turmeric Contact block are identical in both themes.
+Light is the designed default. The `ThemeToggle` button sets `data-theme="dark"` on `<html>` and stores `localStorage.theme`. The same inline script in `layout.tsx` restores it before first paint, so there is no flash. The site never follows the operating-system setting on its own. Dark deepens the cotton pages and the indigo fields together (`--indigo` goes from #172a6e to #0f1e5c), so the whole page responds; turmeric is unchanged. The switch fades for half a second through a temporary `theme-fading` class, unless the visitor prefers reduced motion.
 
 ## Content conventions
 

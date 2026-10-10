@@ -18,14 +18,15 @@
   --text: var(--font-text), ui-sans-serif, system-ui, sans-serif;
 
   --gutter: clamp(20px, 5vw, 72px);
-  --space-section: clamp(96px, 10vw, 152px);
+  --space-section: clamp(80px, 8vw, 120px);
   --ease: cubic-bezier(.16, 1, .3, 1);
   --bar: 72px;
   color-scheme: light;
 }
 
-/* Subtle dark: only the pale reading pages and the bar deepen. Indigo bands and the turmeric contact block are unchanged. */
+/* Dark: the cotton pages become deep navy and the indigo fields deepen with them, so toggling changes the hero too. Turmeric is unchanged. */
 :root[data-theme="dark"] {
+  --indigo: #0f1e5c;
   --cotton: #0b1230;
   --ink: #e8ecf8;
   --ink-2: #a9b3d3;

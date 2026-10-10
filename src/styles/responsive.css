@@ -38,11 +38,12 @@
   .clip { max-width: 260px; }
   .chapter-photo { margin-top: 36px; }
   .writing-list a, .dissertation > summary { padding: 22px 0; }
-  .ledger-row, .study li { grid-template-columns: 1fr; gap: 6px; }
-  .credentials ul { columns: 1; }
+  .education-grid { grid-template-columns: 1fr; gap: 40px; }
+  .education-col .sub-title:not(:first-child) { margin-top: 36px; }
+  .ledger-row { grid-template-columns: 1fr; gap: 4px; }
   .contact-title { font-size: clamp(56px, 17vw, 96px); }
   .contact-lede { font-size: 18px; }
-  .contact-portrait { width: 104px; }
+  .contact-portrait { width: 104px; margin: 8px; outline-offset: 6px; }
   .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 56px; row-gap: 32px; }
 }
 
