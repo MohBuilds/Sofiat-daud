@@ -35,7 +35,9 @@ Add an object to `chapters` in `src/content/fieldwork.ts`:
   id: "short-slug",                  // used for the CSS class and aria-labelledby
   role: "Job title",
   organisation: "Organisation name",
-  period: "Month YYYY – Month YYYY",   // copy the CV dates exactly; use "present" only for a current role
+  organisationShort: "Short name",   // used in the timeline
+  start: "YYYY-MM",                  // copy the CV dates exactly
+  end: "YYYY-MM",                    // leave this line out only for a role that is current
   place: "London",
   line: "One plain, CV-true line under the title.",
   points: ["Three bullets, from the CV. Wrap [figures] in brackets."],
@@ -49,7 +51,7 @@ Add an object to `chapters` in `src/content/fieldwork.ts`:
 }
 ```
 
-Order in the array is the order on the page. Roles without a photo stay text-only.
+Order in the array is the order on the page. Roles without a photo stay text-only. The displayed period ("February – September 2025") and the timeline are both **derived from `start` and `end`**, so there is no second date to keep in sync. A role with no `end` shows "present" and gets the turmeric tip on the timeline.
 
 ## Add a photograph
 
@@ -60,7 +62,7 @@ Order in the array is the order on the page. Roles without a photo stay text-onl
 
 ## Replace a CV
 
-Overwrite the PDF in `public/cv/` **keeping the file name**, so existing links keep working. If you rename it, update `cvs` in `src/content/site.ts` and the `/resume.pdf` redirect in `next.config.ts`. Export from the source document with a text layer and tags so it is readable by screen readers.
+Overwrite the PDF in `public/cv/` **keeping the file name**, so existing links keep working. The CV menu reads each file's size at build time, so nothing else needs editing; just update `cvUpdated` in `src/content/site.ts` (the "Updated October 2026" line). To add a CV to the menu, add it to `cvs` in the same file; the first entry is the one-click default. If you rename it, update `cvs` in `src/content/site.ts` and the `/resume.pdf` redirect in `next.config.ts`. Export from the source document with a text layer and tags so it is readable by screen readers.
 
 ## Edit the dissertation summary
 

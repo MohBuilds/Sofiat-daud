@@ -1,8 +1,9 @@
-import { cvs } from "@/content/site";
+import type { CvFile } from "@/content/site";
 import { ActionLink } from "@/components/ui/action-link";
 import { Adire } from "@/components/ui/adire";
+import { CvMenu } from "@/components/ui/cv-menu";
 
-export function Hero() {
+export function Hero({ cvs }: { cvs: CvFile[] }) {
   return <section id="top" className="hero" data-field="indigo" aria-labelledby="hero-name">
     <Adire cols={16} rows={9} className="hero-adire" />
     <div className="hero-inner">
@@ -12,7 +13,7 @@ export function Hero() {
         <p className="hero-line">I listen to communities in London and Nigeria, and turn what they tell me into research and culturally tailored health education.</p>
         <div className="actions">
           <ActionLink href="#fieldwork" variant="solid">See the fieldwork</ActionLink>
-          <ActionLink href={cvs[0].href} kind="download">Download CV</ActionLink>
+          <CvMenu files={cvs} label="Download CV" variant="hero" placement="up" />
         </div>
       </div>
     </div>

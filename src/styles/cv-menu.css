@@ -1,0 +1,37 @@
+/* ---------- CV split button: one-click download plus a list of every CV ---------- */
+.cv-split { position: relative; display: inline-flex; align-items: stretch; }
+.cv-main, .cv-toggle { display: inline-flex; align-items: center; border: 0; background: none; color: inherit; font: 700 15px/1 var(--text); text-decoration: none; transition: color .35s var(--ease), border-color .35s var(--ease), transform .15s var(--ease); }
+.cv-main { gap: 12px; padding: 0 14px 0 16px; }
+.cv-icon { display: grid; place-items: center; }
+.cv-toggle { justify-content: center; width: 40px; padding: 0; }
+.cv-toggle svg { transition: transform .35s var(--ease); }
+.cv-split[data-open] .cv-toggle svg { transform: rotate(180deg); }
+.cv-split[data-open] .cv-toggle::before, .cv-split[data-done] .cv-main::before { transform: none; }
+.cv-split[data-open] .cv-toggle, .cv-split[data-done] .cv-main { color: var(--wipe-text); }
+
+/* In the bar: solid turmeric, small. */
+.cv-bar { --wipe: var(--on-turmeric); --wipe-text: var(--chalk); }
+.bar-on-indigo .cv-bar { --wipe: var(--chalk); --wipe-text: var(--indigo); }
+.cv-bar .cv-main, .cv-bar .cv-toggle { min-height: 40px; background: var(--turmeric); color: var(--on-turmeric); }
+.cv-bar .cv-toggle { border-left: 1px solid rgb(12 19 48 / 28%); }
+
+/* In the hero: outline, the same size and icon cap as the other hero button. */
+.cv-hero { --wipe: var(--chalk); --wipe-text: var(--indigo); color: var(--chalk); }
+.cv-hero .cv-main, .cv-hero .cv-toggle { min-height: 48px; border: 2px solid currentColor; font-size: 16px; }
+.cv-hero .cv-main { gap: 0; padding: 0 0 0 22px; }
+.cv-hero .cv-icon { width: 48px; margin-left: 20px; align-self: stretch; border-left: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
+.cv-hero .cv-toggle { width: 48px; margin-left: -2px; }
+
+/* The list. A solid surface with a hairline border: no shadow. */
+.cv-panel { position: absolute; z-index: 20; width: min(340px, 86vw); background: var(--cotton); color: var(--ink); border: 1px solid var(--line-strong); }
+.cv-panel:not([hidden]) { display: block; }
+.motion .cv-panel:not([hidden]) { animation: settle .28s var(--ease) both; }
+.cv-split[data-placement="down"] .cv-panel { top: calc(100% + 8px); right: 0; }
+.cv-split[data-placement="up"] .cv-panel { bottom: calc(100% + 8px); left: 0; }
+.cv-panel ul { margin: 0; padding: 0; list-style: none; }
+.cv-panel :focus-visible { outline-color: var(--ink); outline-offset: -3px; }
+.cv-item { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 14px 18px; border-bottom: 1px solid var(--line); text-decoration: none; transition: background-color .2s, color .2s; }
+.cv-item:hover, .cv-item:focus-visible { background: var(--ink); color: var(--cotton); }
+.cv-item-title { display: block; font-size: 16px; font-weight: 700; }
+.cv-item-meta { display: block; margin-top: 3px; font-size: 13px; opacity: .72; font-variant-numeric: tabular-nums; }
+.cv-note { margin: 0; padding: 10px 18px; color: var(--ink-2); font-size: 13px; }

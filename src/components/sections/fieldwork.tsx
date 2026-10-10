@@ -2,6 +2,8 @@ import Image from "next/image";
 import { chapters, type Chapter } from "@/content/fieldwork";
 import { Clip } from "@/components/ui/clip";
 import { Coded } from "@/components/ui/coded";
+import { formatPeriod } from "@/lib/dates";
+import { Timeline } from "./timeline";
 
 function Opener() {
   return <div className="split opener">
@@ -33,8 +35,8 @@ function ChapterClip() {
 }
 
 function ChapterEntry({ chapter }: { chapter: Chapter }) {
-  return <article className={`split chapter chapter-${chapter.id}`} aria-labelledby={`${chapter.id}-line`}>
-    <div className="chapter-meta"><p className="chapter-role">{chapter.role}</p><p>{chapter.organisation}</p><p className="chapter-when">{chapter.period} · {chapter.place}</p></div>
+  return <article id={`role-${chapter.id}`} className={`split chapter chapter-${chapter.id}`} aria-labelledby={`${chapter.id}-line`}>
+    <div className="chapter-meta"><p className="chapter-role">{chapter.role}</p><p>{chapter.organisation}</p><p className="chapter-when">{formatPeriod(chapter.start, chapter.end)} · {chapter.place}</p></div>
     <div className="col-main">
       <h3 id={`${chapter.id}-line`}>{chapter.line}</h3>
       {chapter.id === "healthwatch"
@@ -52,6 +54,7 @@ export function Fieldwork() {
       <p className="section-lede col-main">Community research, health education and support across London and Nigeria.</p>
     </div>
     <Opener />
+    <Timeline />
     {chapters.map(c => <ChapterEntry key={c.id} chapter={c} />)}
   </section>;
 }

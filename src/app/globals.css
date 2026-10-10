@@ -2,9 +2,11 @@
 @import "../styles/tokens.css";
 @import "../styles/base.css";
 @import "../styles/components.css";
+@import "../styles/cv-menu.css";
 @import "../styles/hero.css";
 @import "../styles/layout.css";
 @import "../styles/sections.css";
+@import "../styles/timeline.css";
 @import "../styles/responsive.css";
 @import "../styles/reduced-motion.css";
 @import "../styles/dark.css";

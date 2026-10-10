@@ -21,13 +21,15 @@ src/content/*.ts  ──►  src/components/sections/*.tsx  ──►  src/app/p
 | `src/app/` | Routes and metadata: `layout.tsx`, `page.tsx`, `robots.ts`, `sitemap.ts`, `icon.svg` (the favicon), `globals.css` |
 | `src/components/sections/` | One file per page section. Server components. |
 | `src/components/layout/` | Page chrome: `navigation.tsx`, `theme-toggle.tsx` (both client), `site-footer.tsx` |
-| `src/components/ui/` | Reusable pieces: `action-link`, `adire`, `coded`, `clip` (client), `reveal-observer` (client) |
+| `src/components/ui/` | Reusable pieces: `action-link`, `adire`, `coded`, `cv-menu` (client), `copy-button` (client), `clip` (client), `reveal-observer` (client) |
 | `src/content/` | All copy and facts, typed. `site.ts` (name, metadata, contact, CVs), `fieldwork.ts`, `writing.ts`, `profile.ts` (skills, education, credentials) |
 | `src/styles/` | The stylesheet, split by concern (below) |
 | `src/fonts/` | Manrope TTFs and their licence, bundled by `next/font/local` (not served from `public/`) |
 | `src/lib/site-url.ts` | Resolves the public origin once, for canonical links, social images, robots and the sitemap |
+| `src/lib/dates.ts` | Turns `start`/`end` months into the displayed period and the timeline positions, so a date has one source |
+| `src/lib/cv-files.ts` | Reads each CV PDF's size at build time (server only) for the CV menu |
 
-Only four components run in the browser: `Navigation` (mobile menu, active section, bar colour), `ThemeToggle`, `Clip` (play button, then native controls) and `RevealObserver`. Everything else is rendered at build time.
+Only six components run in the browser: `Navigation` (mobile menu, active section, bar colour), `ThemeToggle`, `CvMenu` (split download button), `CopyButton`, `Clip` (play button, then native controls) and `RevealObserver`. Everything else is rendered at build time.
 
 ## Styling
 
@@ -35,13 +37,15 @@ Plain CSS with custom properties. `src/app/globals.css` imports the files in `sr
 
 1. `tokens.css`: colour, type and spacing tokens, and the dark-theme overrides
 2. `base.css`: reset, document defaults, focus ring, skip link
-3. `components.css`: actions, highlighter marks, adire cloth, top bar, theme toggle
-4. `hero.css`: the hero and its entrance motion
-5. `layout.css`: the page grid
-6. `sections.css`: Fieldwork, Writing, Skills, Education, Contact, Footer
-7. `responsive.css`: breakpoints at 1100px, 860px and 520px
-8. `reduced-motion.css`
-9. `dark.css`: dark-theme refinements
+3. `components.css`: the action/button family, copy button, highlighter marks, adire cloth, top bar and scroll-progress line
+4. `cv-menu.css`: the CV split button and its list
+5. `hero.css`: the hero and its entrance motion
+6. `layout.css`: the page grid
+7. `sections.css`: Fieldwork, Writing, Skills, Education, Contact, Footer
+8. `timeline.css`: the roles-over-time chart
+9. `responsive.css`: breakpoints at 1100px, 860px and 520px
+10. `reduced-motion.css`
+11. `dark.css`: dark-theme refinements
 
 Keep that order when adding files: later files win.
 
@@ -71,6 +75,20 @@ Light is the designed default. The `ThemeToggle` button sets `data-theme="dark"`
 - **Highlighted figures**: in `fieldwork.ts`, wrap a phrase in square brackets, e.g. `"[12 focus groups]"`. `Coded` renders it as a highlighter mark.
 - **Empty strings** are allowed where a field is optional (a date, a credential detail, an education note) and the UI omits them.
 - Content files are plain typed objects. Add a field to the type first, then to the data, then to the section.
+
+## Buttons and download
+
+Every action goes through one family (`ActionLink`, `CvMenu`, `CopyButton`): a fill wipes in from the left on hover (only on devices that can hover), a 1px press on click, and the icon sits in a square cap on solid and outline buttons. The wipe colour comes from two custom properties, `--wipe` and `--wipe-text`, set per context (indigo fields use chalk, light pages use ink).
+
+`CvMenu` is a split button: the main part downloads the default CV (the first entry in `cvs`) in one click; the chevron opens a list of every CV with its type and size. It is a plain disclosure (not an ARIA menu), so Tab, Enter and Escape behave as expected. After a download the icon becomes a tick and a live region announces it. `CopyButton` does the same for the email address and phone number.
+
+## Timeline
+
+`Timeline` draws roles over time from the same `start`/`end` months as the chapters. Bars are decorative; each row is a real link to its chapter (`#role-<id>`) and carries the role, organisation and period as text. The chart runs from the earliest role to the month of the build.
+
+## Share card and icons
+
+`src/app/opengraph-image.tsx` generates the 1200x630 link-preview card at build time (name, role and domain over the adire cloth, set in Manrope). `src/app/apple-icon.tsx` generates the home-screen icon, and `src/app/icon.svg` is the favicon. There is no static share image to maintain.
 
 ## Metadata and SEO
 

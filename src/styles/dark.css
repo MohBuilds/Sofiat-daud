@@ -6,5 +6,5 @@
 [data-theme="dark"] mark.code { background-size: 100% .2em; background-position: 0 100%; }
 [data-theme="dark"].motion mark.code[data-reveal]:not([data-in]) { background-size: 0% .2em; }
 [data-theme="dark"] :is(.opener-frame, .chapter-photo-frame, .contact-portrait) img { filter: brightness(.9) contrast(1.02); }
-[data-theme="dark"] .bar:not(.bar-on-indigo) .bar-cv:hover { background: var(--chalk); color: var(--indigo); }
+[data-theme="dark"] .bar:not(.bar-on-indigo) .cv-bar { --wipe: var(--chalk); --wipe-text: var(--indigo); }
 [data-theme="dark"] .clip-play:hover { background: var(--chalk); color: var(--indigo); }

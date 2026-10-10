@@ -12,6 +12,7 @@
   --on-turmeric: #0c1330;
   --line: rgb(12 19 48 / 14%);
   --line-indigo: rgb(238 241 248 / 20%);
+  --line-strong: rgb(12 19 48 / 26%);
 
   --display: var(--font-display), "Arial Narrow", sans-serif;
   --text: var(--font-text), ui-sans-serif, system-ui, sans-serif;
@@ -29,5 +30,6 @@
   --ink: #e8ecf8;
   --ink-2: #a9b3d3;
   --line: rgb(238 241 248 / 16%);
+  --line-strong: rgb(238 241 248 / 32%);
   color-scheme: dark;
 }

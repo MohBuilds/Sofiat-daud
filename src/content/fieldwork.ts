@@ -13,7 +13,12 @@ export type Chapter = {
   id: string;
   role: string;
   organisation: string;
-  period: string;
+  /** Short name for the timeline. */
+  organisationShort: string;
+  /** First month, "YYYY-MM". The displayed period is derived from start and end. */
+  start: string;
+  /** Last month, "YYYY-MM"; leave out for a role that is current. */
+  end?: string;
   place: string;
   /** One plain, CV-true line under the role. */
   line: string;
@@ -26,7 +31,9 @@ export const chapters: Chapter[] = [
     id: "healthwatch",
     role: "Peer Researcher",
     organisation: "Healthwatch Greenwich & Southeast Cancer Alliance",
-    period: "February – September 2025",
+    organisationShort: "Healthwatch Greenwich",
+    start: "2025-02",
+    end: "2025-09",
     place: "London",
     line: "Listening for the barriers to HPV vaccination.",
     points: [
@@ -39,7 +46,9 @@ export const chapters: Chapter[] = [
     id: "nphcda",
     role: "Public Health Summer Intern",
     organisation: "National Primary Health Care Development Agency (NPHCDA)",
-    period: "June – October 2024",
+    organisationShort: "NPHCDA",
+    start: "2024-06",
+    end: "2024-10",
     place: "Abuja, Nigeria",
     line: "Immunisation data for 10,000+ children.",
     points: [
@@ -51,7 +60,9 @@ export const chapters: Chapter[] = [
     id: "wand",
     role: "Youth Worker",
     organisation: "WAND UK (Women’s Association for Networking and Development)",
-    period: "May – September 2025",
+    organisationShort: "WAND UK",
+    start: "2025-05",
+    end: "2025-09",
     place: "London",
     line: "Weekly safeguarding and wellbeing workshops for young women.",
     points: [
@@ -72,7 +83,9 @@ export const chapters: Chapter[] = [
     id: "young-mums",
     role: "Work Placement, Health Promotion",
     organisation: "Young Mums Support Network",
-    period: "September 2024 – June 2025",
+    organisationShort: "Young Mums Support Network",
+    start: "2024-09",
+    end: "2025-06",
     place: "London",
     line: "Maternal and child health content for young mothers.",
     points: [
@@ -92,7 +105,8 @@ export const chapters: Chapter[] = [
     id: "lewisham",
     role: "Learning Support Assistant",
     organisation: "Lewisham College, Additional Learning Support",
-    period: "February 2026 – present",
+    organisationShort: "Lewisham College",
+    start: "2026-02",
     place: "London",
     line: "One-to-one and small-group support for students with additional learning needs.",
     points: [

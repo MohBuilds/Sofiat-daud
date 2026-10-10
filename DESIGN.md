@@ -211,10 +211,22 @@ Square corners throughout (`0px`): actions, CV button, play button, photo frames
 
 ### ActionLink (buttons)
 Tactile and plain-spoken: one link component whose icon always tells the truth about where it goes.
-- **Shape:** square (0px), min-height 48px, padding 0 22px, gap 10px, Manrope 700 16px, 2px border in `currentColor`.
+- **Shape:** square (0px), min-height 48px, Manrope 700 16px, 2px border in `currentColor`. Solid and line buttons carry the icon in a **square cap**: a 48px cell on the right, separated by a 1px divider (30% of the text colour), with the label at 22px from the left edge.
 - **Kinds (icon is chosen by kind, never by taste):** `anchor` → ArrowDown (in-page jump); `external` → ArrowUpRight, adds `target="_blank"`, `rel="noopener noreferrer"` and sr-only "(opens in a new tab)"; `download` → Download, adds `download` and sr-only "(PDF download)"; `mail` → Mail. Icons are 18px, stroke 2, `aria-hidden`.
-- **Variants:** `solid` (turmeric fill, ink text; hover to chalk), `line` (transparent, 2px border; hover fills chalk with indigo text), `text` (no border or padding, min-height 44px, 2px underline offset 6px; hover thickens to 4px).
-- **Hover motion:** the icon nudges 2px toward its destination (down-right for in-page and downloads, up-right for external links).
+- **Variants:** `solid` (turmeric fill, ink text), `line` (transparent, 2px border) and `text` (no border or padding, min-height 44px, 2px underline offset 6px; hover thickens to 4px).
+- **Hover:** a fill **wipes in from the left** (0.5s, `--ease`), only where hover exists. `solid` wipes to chalk; `line` wipes to ink on light pages and to chalk on indigo, flipping the text to match (`--wipe`, `--wipe-text`). The icon moves 3px down (in-page and downloads), 2px up-right (external) or scales slightly (mail). A click presses the button down 1px.
+
+### CvMenu (split download button)
+The main part downloads the default CV; the chevron opens a list of every CV with type and size and "Updated October 2026". Two variants: `bar` (solid turmeric, 40px, list opens down and right-aligned) and `hero` (outline, 48px, same icon cap as the other hero button, list opens up). The list is a solid cotton surface with a 1px `line-strong` border (no shadow); items invert to ink on hover and focus. After a download the main button fills and the icon becomes a tick for 2.4s. On narrow screens the bar button is replaced by both CVs in the mobile menu.
+
+### CopyButton
+A 44px square outline button (56px beside the email) with a copy icon. It wipes to ink and shows a tick for 2s after copying. Used for the email address and phone number in Contact.
+
+### Timeline
+Roles over time under the lead photograph: a 300px label column (role bold, organisation and short period beneath) and a track, with a year axis (first month, each January, "now"). Bars are 10px high ink rectangles (16px on hover); the current role ends in a 6px turmeric tip. Rows link to their chapters. Stacked on narrow screens.
+
+### Scroll progress
+A 2px turmeric line under the top bar that scales with page scroll. CSS only (`animation-timeline: scroll()`), enabled only with `html.motion`, so it disappears for reduced motion and in browsers without support.
 
 ### Coded marks (signature)
 Content strings in `src/content/fieldwork.ts` wrap CV figures in square brackets, e.g. `"[12 focus groups]"`; `Coded` renders each bracketed span as `<mark class="code" data-reveal>`. The mark is a turmeric band covering the lower half-em of the phrase (`background-position 0 92%`, size `100% .5em`, clone across line breaks), text colour inherited. With motion, the band sweeps from 0% to full width over 1s when the phrase enters view. Only figures and phrases that appear in the CV are coded.

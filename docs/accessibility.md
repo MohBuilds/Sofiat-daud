@@ -10,6 +10,9 @@ The target is WCAG 2.2 AA. This records what is built in, how it was checked, an
 | Keyboard | "Skip to content" link; every control is a real link or button; visible 3px focus ring (ink on light fields, turmeric on indigo); touch targets at least 44px |
 | Mobile menu | Opens as an overlay; the page behind is made `inert`; focus moves into the menu and is trapped; Escape closes it and returns focus to the toggle; background scroll is locked while open |
 | Disclosure | The dissertation uses a native `<details>`/`<summary>`: keyboard and screen-reader support with no script |
+| CV menu | A disclosure of plain links (not an ARIA menu): Tab and Enter open and move through it, Escape closes and returns focus to the toggle, focus leaving or an outside click closes it. A download announces "CV downloaded" through a live region |
+| Copy buttons | Real buttons with a spoken label ("Copy email address"); copying announces "email address copied" through a live region |
+| Timeline | The bars are decorative (`aria-hidden`); each row is a link whose text carries the role, organisation and period, in chronological order |
 | Links | External links announce "(opens in a new tab)"; downloads announce "(PDF download)"; the icon always matches the destination (arrow-down for in-page, arrow-up-right for external, download for PDFs) |
 | Images | Meaningful `alt` text; captions say where Sofiat is in group shots; decorative cloth is `aria-hidden` |
 | Motion | Content is visible without animation. Animation is only enabled when the visitor has not asked for reduced motion, and `prefers-reduced-motion` also zeroes transitions and smooth scrolling |

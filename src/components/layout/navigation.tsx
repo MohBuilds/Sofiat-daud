@@ -2,7 +2,8 @@
 
 import { Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { cvs, site } from "@/content/site";
+import { site, type CvFile } from "@/content/site";
+import { CvMenu } from "@/components/ui/cv-menu";
 import { ThemeToggle } from "./theme-toggle";
 
 const links = [
@@ -12,7 +13,7 @@ const links = [
   { label: "Contact", href: "#contact" },
 ];
 
-export function Navigation() {
+export function Navigation({ cvs }: { cvs: CvFile[] }) {
   const [open, setOpen] = useState(false);
   const [onIndigo, setOnIndigo] = useState(true);
   const [active, setActive] = useState("");
@@ -71,14 +72,18 @@ export function Navigation() {
         {links.map(l => <a key={l.href} href={l.href} aria-current={active === l.href ? "location" : undefined}>{l.label}</a>)}
       </nav>
       <ThemeToggle />
-      <a className="bar-cv" href={cvs[0].href} download="">CV<span className="sr-only"> (PDF download)</span></a>
+      <div className="bar-cv"><CvMenu files={cvs} variant="bar" /></div>
       <button ref={toggle} className="bar-toggle" aria-label={open ? "Close menu" : "Open menu"} aria-controls="menu" aria-expanded={open} onClick={() => setOpen(o => !o)}>
         {open ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
       </button>
     </div>
     <nav ref={menu} id="menu" className={`menu${open ? " is-open" : ""}`} aria-label="Menu" inert={!open}>
       {links.map(l => <a key={l.href} href={l.href} onClick={() => setOpen(false)}>{l.label}</a>)}
-      <a href={cvs[0].href} download="" onClick={() => setOpen(false)}>Download CV<span className="sr-only"> (PDF)</span></a>
+      <div className="menu-cvs">
+        {cvs.map((cv, index) => <a key={cv.href} className={index === 0 ? "menu-cv menu-cv-primary" : "menu-cv"} href={cv.href} download="" onClick={() => setOpen(false)}>
+          {index === 0 ? "Download CV" : cv.label}<span className="sr-only"> (PDF download)</span>
+        </a>)}
+      </div>
     </nav>
   </header>;
 }

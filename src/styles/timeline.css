@@ -1,0 +1,26 @@
+/* ---------- Timeline: roles over time, drawn from the same dates as the chapters ---------- */
+.timeline-wrap { margin-bottom: clamp(48px, 5vw, 72px); }
+.timeline-axis, .timeline a { display: grid; grid-template-columns: 300px minmax(0, 1fr); column-gap: 24px; }
+.timeline-axis { margin-bottom: 6px; color: var(--ink-2); font-size: 13px; font-variant-numeric: tabular-nums; }
+.timeline-scale { position: relative; height: 18px; }
+.timeline-scale span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+.timeline-scale span:first-child { transform: none; }
+.timeline-scale span:last-child { transform: translateX(-100%); }
+.timeline { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.timeline li { border-bottom: 1px solid var(--line); }
+.timeline a { align-items: center; padding: 12px 0; text-decoration: none; }
+.timeline-label { display: grid; gap: 2px; min-width: 0; }
+.timeline-role { font-size: 15px; font-weight: 700; line-height: 1.25; }
+.timeline-meta { color: var(--ink-2); font-size: 13px; font-variant-numeric: tabular-nums; }
+.timeline-track { position: relative; height: 28px; }
+.timeline-track i { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); }
+.timeline-bar { position: absolute; top: 50%; height: 10px; background: var(--ink); transform: translateY(-50%); transition: height .3s var(--ease); }
+.timeline-bar[data-current]::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 6px; background: var(--turmeric); }
+.timeline a:hover .timeline-bar, .timeline a:focus-visible .timeline-bar { height: 16px; }
+.timeline a:hover .timeline-role { text-decoration: underline 2px var(--turmeric); text-underline-offset: .18em; }
+
+@media (max-width: 860px) {
+  .timeline-axis, .timeline a { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
+  .timeline-axis > :first-child { display: none; }
+  .timeline a { padding: 14px 0; }
+}

@@ -39,13 +39,11 @@ export const metadata: Metadata = {
     type: "profile",
     locale: site.locale,
     siteName: site.name,
-    images: [{ ...site.shareImage }],
   },
   twitter: {
     card: "summary_large_image",
     title: site.title,
     description: site.description,
-    images: [site.shareImage.url],
   },
 };
 

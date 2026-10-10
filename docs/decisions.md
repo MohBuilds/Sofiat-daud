@@ -13,6 +13,18 @@ The event photo that used to fill half the hero was busy (a stone wall and unrel
 **Light by default, with an opt-in dark theme.**
 Light is the designed look. A quiet toggle switches to a subtle dark theme that only deepens the pale reading pages; indigo bands and the turmeric Contact block are identical in both. The site never follows the operating-system setting on its own, so a recruiter always sees the intended design first.
 
+**Dates have one source.**
+After the CV audit showed the site calling two ended roles "present", each role now stores `start` and `end` months. The displayed period and the timeline are both derived from them (`src/lib/dates.ts`), so a date cannot disagree with itself.
+
+**A CV menu, not a single CV button.**
+She keeps more than one CV. The bar and hero buttons are a split button: one click downloads the default (research) CV, and the chevron lists every CV with its size. File sizes are read from the PDFs at build time so the labels never go stale. The third CV (Health Equity & Involvement) is deliberately not published until she says so.
+
+**A generated share card instead of a photo.**
+LinkedIn and WhatsApp cropped the tall event photo badly. `opengraph-image.tsx` renders a typographic 1200x630 card (name, role, domain on the cloth) at build time. It cannot go out of date or crop wrongly.
+
+**Buttons are one family with a quiet motion.**
+A fill wipes in on hover, the icon sits in a square cap and a click presses 1px. It is CSS only, applies only where hover exists, and is zeroed for reduced motion. Gimmicks (custom cursor, parallax, typing effects) were considered and rejected as cheapening a research profile.
+
 **One grid for every section.**
 Titles and metadata sit in a left rail; all reading text starts at the same x position. This removed the "text all over the page" feeling. New sections should reuse `.split`, `.col-rail` and `.col-main`.
 

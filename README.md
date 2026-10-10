@@ -17,7 +17,7 @@ The design idea is a field notebook dyed in adire indigo: her fieldwork is set o
 | Hosting | Vercel |
 | Runtime | Node 24 (`.nvmrc`, `engines`) |
 
-The page is statically rendered. Only four small components run in the browser: the navigation, the theme toggle, the video player and the scroll-reveal observer.
+The page is statically rendered. Only six small components run in the browser: the navigation, the theme toggle, the CV menu, the copy button, the video player and the scroll-reveal observer.
 
 ## Getting started
 
@@ -43,14 +43,14 @@ Optional environment variables are described in [`.env.example`](.env.example).
 ```text
 .
 ├── src/
-│   ├── app/               # Routes and metadata: layout, page, robots, sitemap, icon, globals.css
+│   ├── app/               # Routes and metadata: layout, page, robots, sitemap, icon, share card, globals.css
 │   ├── components/
 │   │   ├── layout/        # Navigation, theme toggle, footer
 │   │   ├── sections/      # Hero, Fieldwork, Writing, Skills, Education, Contact
-│   │   └── ui/            # ActionLink, Adire cloth, Coded marks, Clip player, reveal observer
+│   │   └── ui/            # ActionLink, CvMenu, CopyButton, Adire cloth, Coded marks, Clip player, reveal observer
 │   ├── content/           # All words and facts: site, fieldwork, writing, profile
 │   ├── fonts/             # Self-hosted Manrope + its licence
-│   ├── lib/               # site-url.ts: the one place the public origin is resolved
+│   ├── lib/               # site-url (public origin), dates (periods from the CV), cv-files (sizes at build)
 │   └── styles/            # tokens, base, components, hero, layout, sections, responsive, dark
 ├── public/                # Only what ships: cv/ (PDFs) and photos/ (web-ready images, video)
 ├── assets/source/         # Original, unprocessed photos and video (not served)
