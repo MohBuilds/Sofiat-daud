@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
+import { getSiteUrl } from "@/lib/site-url";
 
 const manrope = localFont({
   src: [
@@ -30,10 +31,12 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 -->`;
 
 const description = "Sofiat Daud is a public health researcher working in qualitative research, health inequalities and community engagement across London and Nigeria. Master of Public Health student at Keele University.";
+const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
   // Vercel sets VERCEL_PROJECT_PRODUCTION_URL on every build, so social images resolve to the live domain.
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000")),
+  metadataBase: siteUrl ?? new URL("http://localhost:3000"),
+  ...(siteUrl ? { alternates: { canonical: siteUrl.href } } : {}),
   title: "Sofiat Daud — Public Health Researcher",
   description,
   keywords: ["public health", "qualitative research", "health inequalities", "community engagement", "HPV vaccination", "thematic analysis", "Healthwatch Greenwich", "Keele University", "London", "Nigeria"],

@@ -16,6 +16,7 @@ export function Navigation() {
   const [onIndigo, setOnIndigo] = useState(true);
   const [active, setActive] = useState("");
   const toggle = useRef<HTMLButtonElement>(null);
+  const menu = useRef<HTMLElement>(null);
 
   // The bar takes the colour of whatever field it sits over, and marks the section being read.
   useEffect(() => {
@@ -36,17 +37,35 @@ export function Navigation() {
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); toggle.current?.focus(); } };
+    const background = Array.from(document.querySelectorAll<HTMLElement>("main, footer"));
+    const previousInert = background.map(element => element.inert);
+    const previousOverflow = document.body.style.overflow;
+    background.forEach(element => { element.inert = true; });
+    menu.current?.querySelector<HTMLAnchorElement>("a")?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { setOpen(false); toggle.current?.focus(); }
+      if (e.key !== "Tab") return;
+      const controls = [toggle.current, ...Array.from(menu.current?.querySelectorAll<HTMLAnchorElement>("a") ?? [])].filter((element): element is HTMLButtonElement | HTMLAnchorElement => element !== null);
+      const index = controls.indexOf(document.activeElement as HTMLButtonElement | HTMLAnchorElement);
+      if (index < 0 || (!e.shiftKey && index === controls.length - 1) || (e.shiftKey && index === 0)) {
+        e.preventDefault();
+        (e.shiftKey ? controls.at(-1) : controls[0])?.focus();
+      }
+    };
     const onResize = () => { if (window.innerWidth > 860) setOpen(false); };
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
     window.addEventListener("resize", onResize);
-    return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", onKey); window.removeEventListener("resize", onResize); };
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      background.forEach((element, index) => { element.inert = previousInert[index]; });
+      window.removeEventListener("keydown", onKey); window.removeEventListener("resize", onResize);
+    };
   }, [open]);
 
   return <header className={`bar${onIndigo || open ? " bar-on-indigo" : ""}`}>
     <div className="bar-inner">
-      <a className="bar-name" href="#top">Sofiat Daud</a>
+      <a className="bar-name" href="#top" onClick={() => setOpen(false)}>Sofiat Daud</a>
       <nav className="bar-links" aria-label="Sections">
         {links.map(l => <a key={l.href} href={l.href} aria-current={active === l.href ? "location" : undefined}>{l.label}</a>)}
       </nav>
@@ -55,7 +74,7 @@ export function Navigation() {
         {open ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
       </button>
     </div>
-    <nav id="menu" className={`menu${open ? " is-open" : ""}`} aria-label="Menu" inert={!open}>
+    <nav ref={menu} id="menu" className={`menu${open ? " is-open" : ""}`} aria-label="Menu" inert={!open}>
       {links.map(l => <a key={l.href} href={l.href} onClick={() => setOpen(false)}>{l.label}</a>)}
       <a href={cvs[0].href} download="" onClick={() => setOpen(false)}>Download CV<span className="sr-only"> (PDF)</span></a>
     </nav>

@@ -10,9 +10,9 @@ function Hero() {
   return <section id="top" className="hero" data-field="indigo" aria-labelledby="hero-name">
     <Adire cols={9} rows={10} className="hero-adire" />
     <div className="hero-copy">
-      <div className="hero-portrait"><Image src="/photos/portrait.jpg" alt="Portrait of Sofiat Daud" width={400} height={400} priority sizes="132px" /></div>
       <h1 id="hero-name" className="hero-name"><span className="line"><span>Sofiat</span></span><span className="line"><span>Daud</span></span></h1>
-      <p className="hero-role">Public health researcher · Qualitative research · Health inequalities</p>
+      <p className="hero-role">Public health researcher</p>
+      <p className="hero-specialties">Qualitative research · Health inequalities · Community engagement</p>
       <p className="hero-line">I listen to communities in London and Nigeria, and turn what they tell me into research and culturally tailored health education.</p>
       <div className="actions">
         <ActionLink href="#fieldwork" variant="solid">See the fieldwork</ActionLink>
@@ -27,24 +27,18 @@ function Hero() {
   </section>;
 }
 
-function Voice() {
-  return <section className="voice" aria-labelledby="voice-quote">
-    <h2 id="voice-quote" className="voice-quote">Reducing health inequalities by putting <mark className="code" data-reveal>community voice</mark> at the centre of services.</h2>
-    <p className="voice-summary"><Coded text={summary} /></p>
-  </section>;
-}
-
 function Glance() {
   return <section id="glance" className="glance" aria-labelledby="glance-heading">
-    <h2 id="glance-heading" className="section-title">At a glance</h2>
+    <h2 id="glance-heading" className="section-title">Research practice</h2>
+    <p className="glance-summary"><Coded text={summary} /></p>
     <dl className="ledger">
-      {glance.map(row => <div key={row.term} className="ledger-row"><dt>{row.term}</dt><dd>{row.detail.map(d => <span key={d}>{d}</span>)}</dd></div>)}
+      {glance.filter(row => row.term !== "Studying" && row.term !== "Degree").map(row => <div key={row.term} className="ledger-row"><dt>{row.term}</dt><dd>{row.detail.map(d => <span key={d}>{d}</span>)}</dd></div>)}
     </dl>
   </section>;
 }
 
 function ChapterMedia({ chapter }: { chapter: Chapter }) {
-  if (!chapter.photo) return <div className="chapter-cloth" data-field="indigo"><Adire cols={12} rows={4} seed={2} /><p>{chapter.place}, {chapter.period.slice(-4)}</p></div>;
+  if (!chapter.photo) return null;
   const { src, alt, caption, width, height, position } = chapter.photo;
   return <figure className="chapter-photo" data-reveal>
     <div className="chapter-photo-frame" style={{ aspectRatio: `${width} / ${height}` }}><Image src={src} alt={alt} fill sizes="(max-width: 860px) 100vw, 90vw" style={{ objectPosition: position }} /></div>
@@ -52,18 +46,30 @@ function ChapterMedia({ chapter }: { chapter: Chapter }) {
   </figure>;
 }
 
+function ChapterIdentity({ chapter }: { chapter: Chapter }) {
+  return <div className="chapter-meta"><p className="chapter-role">{chapter.role}</p><p>{chapter.organisation}</p><p className="chapter-when">{chapter.period} · {chapter.place}</p></div>;
+}
+
+function ChapterPoints({ chapter }: { chapter: Chapter }) {
+  return <ul className="chapter-points">{chapter.points.map(point => <li key={point}><Coded text={point} /></li>)}</ul>;
+}
+
 function Chapter({ chapter }: { chapter: Chapter }) {
+  if (chapter.id !== "healthwatch") return <article className={`chapter chapter-supporting chapter-${chapter.id}`} aria-labelledby={`${chapter.id}-line`}>
+    <div className="chapter-supporting-content"><ChapterIdentity chapter={chapter} /><h3 id={`${chapter.id}-line`}>{chapter.line}</h3><ChapterPoints chapter={chapter} /></div>
+    <ChapterMedia chapter={chapter} />
+  </article>;
+
   return <article className={`chapter chapter-${chapter.id}`} aria-labelledby={`${chapter.id}-line`}>
+    <div className="chapter-body chapter-introduction">
+      <ChapterIdentity chapter={chapter} />
+      <div className="chapter-text"><h3 id={`${chapter.id}-line`}>{chapter.line}</h3><ActionLink href={writing[0].href} kind="external" variant="text">Read the research report</ActionLink></div>
+    </div>
     <ChapterMedia chapter={chapter} />
     <div className="chapter-body">
-      <div className="chapter-meta">
-        <p className="chapter-role">{chapter.role}</p>
-        <p>{chapter.organisation}</p>
-        <p className="chapter-when">{chapter.period} · {chapter.place}</p>
-      </div>
       <div className="chapter-text">
-        <h3 id={`${chapter.id}-line`}>{chapter.line}</h3>
-        <ul>{chapter.points.map(p => <li key={p}><Coded text={p} /></li>)}</ul>
+        <h4>My contribution</h4>
+        <ChapterPoints chapter={chapter} />
         <p className="chapter-methods">{chapter.methods.join(" · ")}</p>
         {chapter.id === "healthwatch" && <div className="chapter-extra">
           <figure className="clip">
@@ -86,9 +92,10 @@ function Fieldwork() {
   return <section id="fieldwork" className="fieldwork" aria-labelledby="fieldwork-heading">
     <div className="fieldwork-head">
       <h2 id="fieldwork-heading" className="section-title">Fieldwork</h2>
-      <p>Four roles across London and Nigeria, research roles first. Highlighted phrases are the figures reported in my CV.</p>
+      <p>Community research, health education and support across London and Nigeria.</p>
     </div>
     {chapters.map(c => <Chapter key={c.id} chapter={c} />)}
+    <p className="fieldwork-source">Project figures are reported in my CV.</p>
   </section>;
 }
 
@@ -153,10 +160,9 @@ export default function Portfolio() {
     <Navigation />
     <main id="main" tabIndex={-1}>
       <Hero />
-      <Voice />
-      <Glance />
       <Fieldwork />
       <Writing />
+      <Glance />
       <Education />
       <Contact />
     </main>

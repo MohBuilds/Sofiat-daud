@@ -4,46 +4,242 @@
   "title": "Design System: Sofiat Daud — Field Notes",
   "extensions": {
     "colorMeta": {
-      "indigo": { "role": "primary", "displayName": "Adire Indigo", "canonical": "oklch(31.7% 0.120 267.1)", "tonalRamp": ["#030725", "#13214c", "#2a3e77", "#435ca5", "#627fca", "#89a3e5", "#b1c8ff", "#dceeff"] },
-      "turmeric": { "role": "secondary", "displayName": "Turmeric", "canonical": "oklch(80.4% 0.156 82.5)", "tonalRamp": ["#170700", "#381f00", "#5c3b00", "#825800", "#a57a11", "#c49f57", "#e4c58b", "#ffebbf"] },
-      "cotton": { "role": "neutral", "displayName": "Washed Cotton", "canonical": "oklch(97.0% 0.007 268.5)", "tonalRamp": ["#0a0b0e", "#242529", "#404246", "#5f6165", "#808287", "#a3a5aa", "#c7c9ce", "#eceef3"] },
-      "chalk": { "role": "neutral", "displayName": "Chalk", "canonical": "oklch(95.8% 0.010 267.4)", "tonalRamp": ["#090b0f", "#23252a", "#404247", "#5f6167", "#808288", "#a2a5ab", "#c6c9d0", "#ebeef5"] },
-      "chalk-line": { "role": "neutral", "displayName": "Chalk Line", "canonical": "oklch(92.5% 0.024 267.9)", "tonalRamp": ["#070b15", "#202531", "#3c424f", "#5b6170", "#7c8291", "#9ea5b5", "#c2c9da", "#e7eeff"] },
-      "chalk-2": { "role": "neutral", "displayName": "Faded Chalk", "canonical": "oklch(81.7% 0.046 271.6)", "tonalRamp": ["#05091e", "#1d233c", "#39415b", "#58607c", "#78819f", "#9aa4c3", "#bec8e8", "#e3edff"] },
-      "ink": { "role": "neutral", "displayName": "Indigo Ink", "canonical": "oklch(19.9% 0.058 270.2)", "tonalRamp": ["#040723", "#1a2341", "#364061", "#546083", "#7581a6", "#97a4cb", "#bac8f0", "#dfedff"] },
-      "ink-2": { "role": "neutral", "displayName": "Faded Ink", "canonical": "oklch(44.2% 0.050 269.6)", "tonalRamp": ["#040920", "#1b233d", "#37415d", "#56607e", "#7681a1", "#98a4c5", "#bcc8ea", "#e1eeff"] },
-      "line": { "role": "neutral", "displayName": "Cotton Rule", "canonical": "rgb(12 19 48 / 14%)" },
-      "line-indigo": { "role": "neutral", "displayName": "Indigo Rule", "canonical": "rgb(238 241 248 / 20%)" }
+      "indigo": {
+        "role": "primary",
+        "displayName": "Adire Indigo",
+        "canonical": "oklch(31.7% 0.120 267.1)",
+        "tonalRamp": [
+          "#030725",
+          "#13214c",
+          "#2a3e77",
+          "#435ca5",
+          "#627fca",
+          "#89a3e5",
+          "#b1c8ff",
+          "#dceeff"
+        ]
+      },
+      "turmeric": {
+        "role": "secondary",
+        "displayName": "Turmeric",
+        "canonical": "oklch(80.4% 0.156 82.5)",
+        "tonalRamp": [
+          "#170700",
+          "#381f00",
+          "#5c3b00",
+          "#825800",
+          "#a57a11",
+          "#c49f57",
+          "#e4c58b",
+          "#ffebbf"
+        ]
+      },
+      "cotton": {
+        "role": "neutral",
+        "displayName": "Washed Cotton",
+        "canonical": "oklch(97.0% 0.007 268.5)",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#242529",
+          "#404246",
+          "#5f6165",
+          "#808287",
+          "#a3a5aa",
+          "#c7c9ce",
+          "#eceef3"
+        ]
+      },
+      "chalk": {
+        "role": "neutral",
+        "displayName": "Chalk",
+        "canonical": "oklch(95.8% 0.010 267.4)",
+        "tonalRamp": [
+          "#090b0f",
+          "#23252a",
+          "#404247",
+          "#5f6167",
+          "#808288",
+          "#a2a5ab",
+          "#c6c9d0",
+          "#ebeef5"
+        ]
+      },
+      "chalk-line": {
+        "role": "neutral",
+        "displayName": "Chalk Line",
+        "canonical": "oklch(92.5% 0.024 267.9)",
+        "tonalRamp": [
+          "#070b15",
+          "#202531",
+          "#3c424f",
+          "#5b6170",
+          "#7c8291",
+          "#9ea5b5",
+          "#c2c9da",
+          "#e7eeff"
+        ]
+      },
+      "chalk-2": {
+        "role": "neutral",
+        "displayName": "Faded Chalk",
+        "canonical": "oklch(81.7% 0.046 271.6)",
+        "tonalRamp": [
+          "#05091e",
+          "#1d233c",
+          "#39415b",
+          "#58607c",
+          "#78819f",
+          "#9aa4c3",
+          "#bec8e8",
+          "#e3edff"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Indigo Ink",
+        "canonical": "oklch(19.9% 0.058 270.2)",
+        "tonalRamp": [
+          "#040723",
+          "#1a2341",
+          "#364061",
+          "#546083",
+          "#7581a6",
+          "#97a4cb",
+          "#bac8f0",
+          "#dfedff"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Faded Ink",
+        "canonical": "oklch(44.2% 0.050 269.6)",
+        "tonalRamp": [
+          "#040920",
+          "#1b233d",
+          "#37415d",
+          "#56607e",
+          "#7681a1",
+          "#98a4c5",
+          "#bcc8ea",
+          "#e1eeff"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Cotton Rule",
+        "canonical": "rgb(12 19 48 / 14%)"
+      },
+      "line-indigo": {
+        "role": "neutral",
+        "displayName": "Indigo Rule",
+        "canonical": "rgb(238 241 248 / 20%)"
+      }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "Hero name in two lines and 'Write to me.'; clamp(52px, 15vw, 72px) hero / clamp(56px, 17vw, 96px) contact under 860px. Chapter-cloth place line at clamp(48px, 7vw, 96px)." },
-      "headline": { "displayName": "Section Title", "purpose": "At a glance, Fieldwork, Writing & research, Education." },
-      "statement": { "displayName": "Statement", "purpose": "Voice quote; contact email uses 600 clamp(26px, 5vw, 76px)." },
-      "title": { "displayName": "Chapter Line", "purpose": "One-line summary heading of each fieldwork chapter." },
-      "title-sm": { "displayName": "Item Title", "purpose": "Education awards, clip report title (to 32px); writing titles at 500 clamp(24px, 2.5vw, 36px)." },
-      "lede": { "displayName": "Mission Line", "purpose": "Hero one-sentence mission, max 30ch; 19px under 860px." },
-      "body": { "displayName": "Reading Copy", "purpose": "18px (17px under 860px); chapter bullets 19px, voice summary and contact lede 20px." },
-      "label": { "displayName": "Label", "purpose": "Actions (700 16px), bar links (500 15px), contact labels, metadata lines. Sentence case only." },
-      "caption": { "displayName": "Caption", "purpose": "Figcaptions under every photograph and the clip." }
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero name and Contact title, responsive as documented; no chapter-cloth title. Portrait only in Contact."
+      },
+      "headline": {
+        "displayName": "Section Title",
+        "purpose": "Fieldwork, Writing & research, Research practice and Education."
+      },
+      "title": {
+        "displayName": "Chapter Line",
+        "purpose": "Featured heading; supporting headings 600 clamp(28px,2.5vw,36px)/1.12."
+      },
+      "title-sm": {
+        "displayName": "Item Title",
+        "purpose": "Education awards, clip report title (to 32px); writing titles at 500 clamp(24px, 2.5vw, 36px)."
+      },
+      "lede": {
+        "displayName": "Mission Line",
+        "purpose": "Hero one-sentence mission, max 30ch; 19px under 860px."
+      },
+      "body": {
+        "displayName": "Reading Copy",
+        "purpose": "18px reading copy/17px mobile; featured bullets 19px/17px mobile, supporting bullets 17px; Research practice summary max 65ch; contact lede 20px/18px mobile."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Actions 700 16px, bar links 500 15px, supporting metadata 14px; hero role 700 20px/18px mobile, specialties 15px."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Figcaptions under every photograph and the clip."
+      }
     },
     "shadows": [],
     "motion": [
-      { "name": "ease", "value": "cubic-bezier(.16, 1, .3, 1)", "purpose": "The single easing for every transition and animation." },
-      { "name": "gate", "value": "html.motion", "purpose": "Added by an inline head script only when prefers-reduced-motion: no-preference; all animation selectors start with .motion. Content is visible without it." },
-      { "name": "reduced", "value": "transition-duration: 0s; scroll-behavior: auto", "purpose": "prefers-reduced-motion: reduce." },
-      { "name": "reveal", "value": "[data-reveal] + data-in via IntersectionObserver (threshold .2, rootMargin 0 0 -12% 0)", "purpose": "Scroll reveals; anything already scrolled past is revealed too." },
-      { "name": "rise", "value": "translateY(105%) -> 0, 1.1s, .1s / .22s delay", "purpose": "Hero name lines rising from a clip." },
-      { "name": "settle", "value": "opacity 0, translateY(12px) -> rest, .9s, .45s delay", "purpose": "Supporting hero copy; adire dots." },
-      { "name": "unmask", "value": "clip-path inset(0 0 0 100%) -> inset(0), 1.5s; image scale 1.14 -> 1 over 2.4s", "purpose": "Hero photograph." },
-      { "name": "draw", "value": "stroke-dashoffset 1 -> 0, 1.8s, 14ms stagger per cell", "purpose": "Hero adire squares drawing in." },
-      { "name": "code-sweep", "value": "background-size 0% -> 100% .5em, 1s, .15s delay", "purpose": "Highlighter codes on entering view." },
-      { "name": "photo-open", "value": "clip-path inset(6%) -> inset(0), 1.3s; scroll-linked drift scale 1.12 -> 1.04 where animation-timeline: view() is supported", "purpose": "Chapter photographs." },
-      { "name": "icon-nudge", "value": "translate(2px, 2px) or translate(2px, -2px) for target=_blank, .25s", "purpose": "Action icons move toward their destination on hover." }
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "The single easing for every transition and animation."
+      },
+      {
+        "name": "gate",
+        "value": "html.motion",
+        "purpose": "Initial script enables motion for no-preference; RevealObserver dynamically toggles html.motion on preference changes. Content visible without the gate."
+      },
+      {
+        "name": "reduced",
+        "value": "animation:none; transition-duration:0s; scroll-behavior:auto",
+        "purpose": "prefers-reduced-motion: reduce."
+      },
+      {
+        "name": "reveal",
+        "value": "[data-reveal] + data-in via IntersectionObserver (threshold .2, rootMargin 0 0 -12% 0)",
+        "purpose": "Scroll reveals; anything already scrolled past is revealed too."
+      },
+      {
+        "name": "rise",
+        "value": "translateY(105%) -> 0, 1.1s, .1s / .22s delay",
+        "purpose": "Hero name lines rising from a clip."
+      },
+      {
+        "name": "settle",
+        "value": "opacity 0, translateY(12px) -> rest, .9s, .45s delay",
+        "purpose": "Supporting hero copy; adire dots."
+      },
+      {
+        "name": "unmask",
+        "value": "clip-path inset(0 0 0 100%) -> inset(0), 1.5s; image scale 1.14 -> 1 over 2.4s",
+        "purpose": "Hero photograph."
+      },
+      {
+        "name": "draw",
+        "value": "stroke-dashoffset 1 -> 0, 1.8s, 14ms stagger per cell",
+        "purpose": "Hero adire squares drawing in."
+      },
+      {
+        "name": "code-sweep",
+        "value": "background-size 0% -> 100% .5em, 1s, .15s delay",
+        "purpose": "Highlighter codes on entering view."
+      },
+      {
+        "name": "photo-open",
+        "value": "clip-path inset(6%) -> inset(0), 1.3s; scroll-linked drift scale 1.12 -> 1.04 where animation-timeline: view() is supported",
+        "purpose": "Chapter photographs."
+      },
+      {
+        "name": "icon-nudge",
+        "value": "translate(2px, 2px) or translate(2px, -2px) for target=_blank, .25s",
+        "purpose": "Action icons move toward their destination on hover."
+      }
     ],
     "breakpoints": [
-      { "name": "wide-tighten", "value": "1100px" },
-      { "name": "single-column", "value": "860px" },
-      { "name": "phone", "value": "520px" }
+      {
+        "name": "wide-tighten",
+        "value": "1100px"
+      },
+      {
+        "name": "single-column",
+        "value": "860px"
+      },
+      {
+        "name": "phone",
+        "value": "520px"
+      }
     ]
   },
   "components": [
@@ -82,14 +278,14 @@
       "name": "Navigation Bar",
       "kind": "nav",
       "refersTo": "bar-on-indigo",
-      "description": "Fixed 72px bar; indigo/chalk over indigo fields, cotton/ink over cotton. Current section gets a turmeric underline.",
+      "description": "Fixed 72px bar; indigo/chalk over indigo fields, cotton/ink over cotton. Current section gets a turmeric underline. Mobile menu focuses first link, traps Tab with toggle, makes main/footer inert and restores state on close; sheet scrolls on short viewports.",
       "html": "<header class=\"ds-bar\"><a class=\"ds-bar-name\" href=\"#top\">Sofiat Daud</a><nav class=\"ds-bar-links\"><a href=\"#fieldwork\" aria-current=\"location\">Fieldwork</a><a href=\"#writing\">Writing</a><a href=\"#education\">Education</a><a href=\"#contact\">Contact</a></nav><a class=\"ds-bar-cv\" href=\"/cv.pdf\" download>CV</a></header>",
       "css": ".ds-bar { display: flex; align-items: center; gap: 32px; height: 72px; padding: 0 40px; background: var(--indigo, #172a6e); color: var(--chalk, #eef1f8); border-bottom: 1px solid rgb(238 241 248 / 20%); } .ds-bar-name { margin-right: auto; color: inherit; font: 700 21px/1 var(--display, 'Bricolage Grotesque', 'Arial Narrow', sans-serif); letter-spacing: -.02em; text-decoration: none; } .ds-bar-links { display: flex; gap: 28px; } .ds-bar-links a { color: inherit; font: 500 15px/1 var(--text, Manrope, system-ui, sans-serif); padding: 10px 0; text-decoration: none; } .ds-bar-links a:hover, .ds-bar-links a[aria-current] { text-decoration: underline 2px #f0b429; text-underline-offset: 8px; } .ds-bar a:focus-visible { outline: 3px solid #f0b429; outline-offset: 3px; } .ds-bar-cv { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; background: #f0b429; color: #0c1330; font: 700 15px/1 var(--text, Manrope, system-ui, sans-serif); text-decoration: none; } .ds-bar-cv:hover { background: #eef1f8; color: #172a6e; }"
     },
     {
       "name": "Adire Cloth",
       "kind": "custom",
-      "description": "Signature SVG of framed squares, each with one resist motif (rings, dots, ladder, waves, crossed seed, leaf), stroked in chalk-line at ~.34 opacity on indigo. Always aria-hidden.",
+      "description": "Chalk-line motifs in hero (.1 desktop/.06 mobile), Writing and footer; aria-hidden. Never a placeholder for a photo-less role.",
       "html": "<div class=\"ds-cloth\"><svg viewBox=\"0 0 300 100\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"92\" height=\"92\"/><circle cx=\"50\" cy=\"50\" r=\"12\"/><circle cx=\"50\" cy=\"50\" r=\"25\"/><circle cx=\"50\" cy=\"50\" r=\"38\"/><rect x=\"104\" y=\"4\" width=\"92\" height=\"92\"/><path d=\"M132 12V88M168 12V88M132 20H168M132 35H168M132 50H168M132 65H168M132 80H168\"/><rect x=\"204\" y=\"4\" width=\"92\" height=\"92\"/><path d=\"M210 26q10 -9 20 0t20 0t20 0t20 0M210 42q10 -9 20 0t20 0t20 0t20 0M210 58q10 -9 20 0t20 0t20 0t20 0M210 74q10 -9 20 0t20 0t20 0t20 0\"/></svg></div>",
       "css": ".ds-cloth { background: var(--indigo, #172a6e); padding: 16px; } .ds-cloth svg { display: block; width: 100%; height: auto; color: var(--chalk-line, #dfe6f7); opacity: .34; fill: none; stroke: currentColor; stroke-width: 1.25; } .ds-cloth rect { stroke-opacity: .55; } .ds-cloth:hover svg { opacity: .5; transition: opacity .3s cubic-bezier(.16,1,.3,1); }"
     },
@@ -104,14 +300,14 @@
     {
       "name": "Ledger Row",
       "kind": "card",
-      "description": "Definition-list row on a 3fr/9fr split under a 2px ink rule with 1px hairlines; the system's substitute for cards.",
+      "description": "Condensed Research practice rows after Writing without duplicate education.",
       "html": "<dl class=\"ds-ledger\"><div class=\"ds-ledger-row\"><dt>Methods</dt><dd><span>Focus group facilitation</span><span>Interviewing</span><span>Thematic analysis</span></dd></div><div class=\"ds-ledger-row\"><dt>Languages</dt><dd><span>English (fluent)</span><span>Yoruba (native)</span></dd></div></dl>",
       "css": ".ds-ledger { margin: 0; border-top: 2px solid var(--ink, #0c1330); background: var(--cotton, #f3f5fa); color: var(--ink, #0c1330); font-family: var(--text, Manrope, system-ui, sans-serif); } .ds-ledger-row { display: grid; grid-template-columns: minmax(140px, 3fr) 9fr; gap: 24px; padding: 20px 0; border-bottom: 1px solid rgb(12 19 48 / 14%); } .ds-ledger dt { font-weight: 700; font-size: 16px; } .ds-ledger dd { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 32px; font-size: 18px; } .ds-ledger-row:hover dt { text-decoration: underline 2px #f0b429; text-underline-offset: 6px; }"
     }
   ],
   "narrative": {
     "northStar": "The Field Notebook, Dyed in Indigo",
-    "overview": "Sofiat's work is listening, so the page is her field notebook: adire eleko indigo fields carrying chalk resist motifs in framed squares, alternating with cool washed-cotton reading pages where her fieldwork is set out as evidence. The figures she reports in her CV are coded the way a transcript is coded in thematic analysis: a turmeric highlighter band laid under the phrase. The world refuses the card-grid portfolio and the Notion paper look; there are no cards, no tiles, no shadows and no rounded corners anywhere in the build.\n\nDensity is editorial and generous. Fields are full-bleed bands of flat colour (indigo, cotton, turmeric) that the reader moves through in sequence: indigo hero, cotton voice and ledger, cotton fieldwork chapters, indigo writing, cotton education, turmeric contact, indigo footer. Real photographs only, always captioned; where a chapter has no photograph, the cloth stands in for it rather than a stock or generated image.\n\nMotion is a reveal grammar, not decoration: the adire squares draw themselves in, the name rises line by line, photographs unmask, highlighter codes sweep under their phrases as they enter view. All of it is gated on `html.motion` (set only when the reader has no reduced-motion preference), and content is fully visible without it.",
+    "overview": "**Creative North Star: \"The Field Notebook, Dyed in Indigo\"**\n\nSofiat's work is listening, so the page is her field notebook: adire eleko indigo fields carrying chalk resist motifs in framed squares, alternating with cool washed-cotton reading pages where her fieldwork is set out as evidence. The figures she reports in her CV are coded the way a transcript is coded in thematic analysis: a turmeric highlighter band laid under the phrase. The world refuses the card-grid portfolio and the Notion paper look; there are no cards, no tiles, no shadows and no rounded corners anywhere in the build.\n\nDensity is editorial and generous. Fields are full-bleed bands of flat colour (indigo, cotton, turmeric) that the reader moves through in sequence: indigo hero, cotton fieldwork, indigo writing, cotton Research practice, cotton education, turmeric contact, indigo footer. Real documentary photographs are captioned. Roles without photographs remain text-only; the internship has no placeholder cloth or invented image.\n\nMotion is a reveal grammar, not decoration: the adire squares draw themselves in, the name rises line by line, photographs unmask, highlighter codes sweep under their phrases as they enter view. All of it is gated on `html.motion` (set only when the reader has no reduced-motion preference), and content is fully visible without it.",
     "keyCharacteristics": [
       "Flat layered colour fields; depth comes from field changes and 1–2px rules, never shadow.",
       "Square corners on every surface, button and frame.",
@@ -121,11 +317,31 @@
       "Every fact is CV-sourced; captions name who is in each photograph."
     ],
     "rules": [
-      { "name": "The One Code Rule", "body": "Turmeric marks only two things: the reader's next action and the figures coded from her CV. It never becomes a background tint, a tag colour or a decorative stripe; the Contact field is the single place it fills a section.", "section": "colors" },
-      { "name": "The Field Follows The Field Rule", "body": "Any chrome over a surface takes that surface's colours. Mark every indigo region `data-field=\"indigo\"` so the bar switches to indigo/chalk over it and focus rings turn turmeric inside it.", "section": "colors" },
-      { "name": "The Sentence Case Rule", "body": "No uppercase labels, no letter-spaced small caps, no kickers above headings. Hierarchy comes from the display/text split and from size, never from tracking or case.", "section": "typography" },
-      { "name": "The Tabular Dates Rule", "body": "Dates in chapter meta and the study list use `font-variant-numeric: tabular-nums`.", "section": "typography" },
-      { "name": "The Flat Cloth Rule", "body": "No shadows, glows, blurs or gradients-as-depth. The only gradients in the system are the hero cloth's mask and the highlighter band, both functional.", "section": "elevation" }
+      {
+        "name": "The One Code Rule",
+        "body": "Turmeric marks only two things: the reader's next action and the figures coded from her CV. It never becomes a background tint, a tag colour or a decorative stripe; the Contact field is the single place it fills a section.",
+        "section": "colors"
+      },
+      {
+        "name": "The Field Follows The Field Rule",
+        "body": "Any chrome over a surface takes that surface's colours. Mark every indigo region `data-field=\"indigo\"` so the bar switches to indigo/chalk over it and focus rings turn turmeric inside it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "No uppercase labels, no letter-spaced small caps, no kickers above headings. Hierarchy comes from the display/text split and from size, never from tracking or case.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Dates Rule",
+        "body": "Dates in chapter meta and the study list use `font-variant-numeric: tabular-nums`.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Cloth Rule",
+        "body": "No shadows, glows, blurs or gradients-as-depth. The only gradients in the system are the hero cloth's mask and the highlighter band, both functional.",
+        "section": "elevation"
+      }
     ],
     "dos": [
       "**Do** set CV figures in content as `[bracketed phrases]` and let `Coded` render them; quote the CV's own wording.",
@@ -134,7 +350,9 @@
       "**Do** caption every photograph and state where Sofiat is in group shots.",
       "**Do** gate every animation on `.motion` and keep content visible by default.",
       "**Do** keep focus visible: 3px outline offset 3px, `ink` on light fields, `turmeric` on indigo and in the menu; keep touch targets at least 44px.",
-      "**Do** use the adire cloth, not a placeholder image, where a chapter has no real photograph."
+      "Do retain text-only internship and shared compact supporting-role entries.",
+      "Do lead mobile with identity before photography and expose the featured report immediately.",
+      "Do update motion gating dynamically with the reduced-motion preference."
     ],
     "donts": [
       "**Don't** use shadows, rounded corners, cards or tiled grids of projects.",

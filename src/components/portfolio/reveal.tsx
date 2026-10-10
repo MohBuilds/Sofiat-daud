@@ -5,6 +5,14 @@ import { useEffect } from "react";
 /** Marks [data-reveal] elements once they enter view. Content is visible by default; CSS only animates when <html> carries .motion. */
 export function RevealObserver() {
   useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: no-preference)");
+    const updateMotion = () => document.documentElement.classList.toggle("motion", preference.matches);
+    updateMotion();
+    preference.addEventListener("change", updateMotion);
+    return () => preference.removeEventListener("change", updateMotion);
+  }, []);
+
+  useEffect(() => {
     const items = document.querySelectorAll<HTMLElement>("[data-reveal]");
     if (!("IntersectionObserver" in window)) { items.forEach(el => (el.dataset.in = "true")); return; }
     const observer = new IntersectionObserver(entries => {
