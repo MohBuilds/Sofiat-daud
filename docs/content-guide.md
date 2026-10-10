@@ -35,7 +35,7 @@ Add an object to `chapters` in `src/content/fieldwork.ts`:
   id: "short-slug",                  // used for the CSS class and aria-labelledby
   role: "Job title",
   organisation: "Organisation name",
-  period: "Month YYYY – present",
+  period: "Month YYYY – Month YYYY",   // copy the CV dates exactly; use "present" only for a current role
   place: "London",
   line: "One plain, CV-true line under the title.",
   points: ["Three bullets, from the CV. Wrap [figures] in brackets."],

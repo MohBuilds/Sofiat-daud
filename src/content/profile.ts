@@ -1,7 +1,7 @@
 export type SkillRow = { term: string; detail: string[] };
 
 export const skills: SkillRow[] = [
-  { term: "Methods", detail: ["Focus group facilitation", "Interviewing", "Thematic analysis", "Survey development", "Epidemiology"] },
+  { term: "Methods", detail: ["Qualitative research", "Focus group facilitation", "Interviewing", "Thematic analysis", "Survey development", "Epidemiology"] },
   { term: "Tools", detail: ["SPSS", "Microsoft Excel (Advanced)", "PowerPoint", "Word"] },
   { term: "Languages", detail: ["English (fluent)", "Yoruba (native)"] },
 ];
@@ -16,7 +16,7 @@ export const education: EducationEntry[] = [
     note: "Modules: Applied Epidemiology · Health Promotion · Health Protection Function of Public Health · Global Health · Community Action Targeting Health Inequalities · Research Dissertation",
   },
   {
-    award: "BSc (Hons) Public Health, Upper Second-Class (2:1)",
+    award: "BSc (Hons) Public Health",
     place: "University of Greenwich",
     period: "2025",
     note: "",

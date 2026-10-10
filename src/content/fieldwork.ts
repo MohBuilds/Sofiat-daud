@@ -26,7 +26,7 @@ export const chapters: Chapter[] = [
     id: "healthwatch",
     role: "Peer Researcher",
     organisation: "Healthwatch Greenwich & Southeast Cancer Alliance",
-    period: "February 2025 – present",
+    period: "February – September 2025",
     place: "London",
     line: "Listening for the barriers to HPV vaccination.",
     points: [
@@ -37,22 +37,21 @@ export const chapters: Chapter[] = [
   },
   {
     id: "nphcda",
-    role: "Public Health Intern",
+    role: "Public Health Summer Intern",
     organisation: "National Primary Health Care Development Agency (NPHCDA)",
-    period: "July – October 2024",
-    place: "Nigeria",
+    period: "June – October 2024",
+    place: "Abuja, Nigeria",
     line: "Immunisation data for 10,000+ children.",
     points: [
       "Maintained and analysed data from an immunisation tracking system covering [10,000+ children], within a programme that saw a 5% rise in regional vaccination rates.",
       "Prepared data analysis and reports for [3 national rural health campaigns] on preventive care and disease surveillance.",
-      "Contributed to health promotion materials for community outreach in underserved areas.",
     ],
   },
   {
     id: "wand",
     role: "Youth Worker",
     organisation: "WAND UK (Women’s Association for Networking and Development)",
-    period: "May 2025 – present",
+    period: "May – September 2025",
     place: "London",
     line: "Weekly safeguarding and wellbeing workshops for young women.",
     points: [
@@ -71,15 +70,14 @@ export const chapters: Chapter[] = [
   },
   {
     id: "young-mums",
-    role: "Health Promotion Volunteer",
+    role: "Work Placement, Health Promotion",
     organisation: "Young Mums Support Network",
-    period: "October 2024 – April 2025",
+    period: "September 2024 – June 2025",
     place: "London",
     line: "Maternal and child health content for young mothers.",
     points: [
       "Created evidence-based maternal and child health content reaching [2,000+ people] on social media.",
       "Ran fortnightly workshops for [40+ young mothers] on pregnancy, postnatal care and early childhood development.",
-      "Worked with a multidisciplinary team to identify service gaps and improve accessibility for vulnerable groups.",
     ],
     photo: {
       src: "/photos/workshop-table.jpg",
@@ -89,5 +87,18 @@ export const chapters: Chapter[] = [
       height: 478,
       position: "50% 50%",
     },
+  },
+  {
+    id: "lewisham",
+    role: "Learning Support Assistant",
+    organisation: "Lewisham College, Additional Learning Support",
+    period: "February 2026 – present",
+    place: "London",
+    line: "One-to-one and small-group support for students with additional learning needs.",
+    points: [
+      "Provide one-to-one and small-group support to students with additional learning needs, helping them access the curriculum and work more independently in lessons.",
+      "Adapt learning materials and support strategies with teaching staff to match each student’s individual needs and support plan.",
+      "Promote student wellbeing and engagement, following safeguarding procedures and referring concerns to the appropriate college teams.",
+    ],
   },
 ];
